@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { AlertTriangle, CalendarDays } from "lucide-react";
+import { AlertTriangle, CalendarDays, ExternalLink } from "lucide-react";
 import { OperatorLogo } from "@/components/ui/OperatorLogo";
 import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 import { buildCancellationBulletin } from "@/lib/utils/announcement-bulletin";
+import { selectUnverifiedSources } from "@/lib/utils/announcement-source-status";
 import { toTrDate } from "@/lib/utils/istanbul-date";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 import type { OperatorAnnouncement, TripDisruption } from "@/lib/types/announcement";
@@ -15,6 +16,14 @@ interface CancellationBoardProps {
   disruptions: TripDisruption[];
   schedules: ScheduleCardDto[];
 }
+
+/** Son deneme saatini İstanbul saatine göre kısa biçimde yazar. */
+const CHECK_TIME_FORMATTER = new Intl.DateTimeFormat("tr-TR", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Europe/Istanbul",
+});
 
 function isCancellationAnnouncement(a: OperatorAnnouncement): boolean {
   if (!a.sourceVerified) return false;
@@ -40,7 +49,15 @@ export function CancellationBoard({
   schedules,
 }: CancellationBoardProps) {
   const sourceHealth = useAnnouncementStore((s) => s.sourceHealth);
+  const coverage = useAnnouncementStore((s) => s.coverage);
   const today = toTrDate();
+
+  /**
+   * KULLANICI KURALI: Kaynağa erişilemediğinde liste sessizce boş kalmamalı.
+   * Erişilemeyen firma "doğrulanamadı" olarak gösterilir; aksi hâlde kullanıcı
+   * "iptal yok" sanır. Uydurma iptal üretilmez, eksik olduğu söylenir.
+   */
+  const unverified = useMemo(() => selectUnverifiedSources(coverage), [coverage]);
 
   const active = useMemo(() => {
     const seen = new Set<string>();
@@ -79,7 +96,7 @@ export function CancellationBoard({
     return map;
   }, [disruptions, scheduleById]);
 
-  if (active.length === 0) return null;
+  if (active.length === 0 && unverified.length === 0) return null;
 
   return (
     <section
@@ -90,12 +107,19 @@ export function CancellationBoard({
         <header className="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-rose-600 dark:bg-rose-800 text-white">
           <div className="flex items-center gap-1.5 min-w-0">
             <AlertTriangle size={13} className="shrink-0" aria-hidden />
-            <span className="text-[10.5px] font-black uppercase tracking-wider">
+            <span className="text-[10.5px] font-black uppercase tracking-wider truncate">
               İptal Seferler
             </span>
-            <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-black/25 shrink-0">
-              {active.length} duyuru
-            </span>
+            {active.length > 0 && (
+              <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-black/25 shrink-0">
+                {active.length} duyuru
+              </span>
+            )}
+            {unverified.length > 0 && (
+              <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-300 text-amber-950 shrink-0">
+                {unverified.length} doğrulanamadı
+              </span>
+            )}
           </div>
           <span className="flex items-center gap-1 text-[10px] font-mono font-bold shrink-0">
             <CalendarDays size={11} aria-hidden />
@@ -104,6 +128,11 @@ export function CancellationBoard({
         </header>
 
         <div className="divide-y divide-rose-200/70 dark:divide-rose-900/50">
+          {active.length === 0 && (
+            <p className="px-2.5 py-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+              Bugün doğrulanmış iptal duyurusu yok.
+            </p>
+          )}
           {active.map((announcement) => {
             const bulletin = buildCancellationBulletin(announcement);
             const matchedTrips = confirmedTripsByAnnouncement.get(announcement.id) ?? [];
@@ -189,6 +218,56 @@ export function CancellationBoard({
             );
           })}
         </div>
+
+        {unverified.length > 0 && (
+          <div className="border-t border-amber-300/70 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 px-2.5 py-2">
+            <p className="text-[9.5px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              Doğrulanamayan kaynaklar — iptal bilgisi eksik olabilir
+            </p>
+            <ul className="mt-1 space-y-1.5">
+              {unverified.map((source) => {
+                const checkedMs = source.checkedAt ? Date.parse(source.checkedAt) : NaN;
+                const checkedLabel = Number.isNaN(checkedMs)
+                  ? null
+                  : CHECK_TIME_FORMATTER.format(new Date(checkedMs));
+                return (
+                  <li key={source.operator} className="flex items-start gap-1.5">
+                    <OperatorLogo operator={source.operator} size="sm" showName={false} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-[11px] font-black text-slate-900 dark:text-white">
+                          {source.operator}
+                        </span>
+                        <span className="text-[8.5px] font-bold uppercase tracking-wider px-1 py-0.5 rounded bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">
+                          Doğrulanamadı
+                        </span>
+                        {source.url && (
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-blue-700 dark:text-blue-300 underline underline-offset-2"
+                          >
+                            Resmî site
+                            <ExternalLink size={9} aria-hidden />
+                          </a>
+                        )}
+                      </div>
+                      <p className="text-[10px] leading-snug text-amber-900/90 dark:text-amber-100/90 font-semibold">
+                        {source.reason}
+                        {checkedLabel ? ` Son deneme: ${checkedLabel}.` : ""}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-1 text-[9px] leading-snug text-amber-800/80 dark:text-amber-200/80 font-semibold">
+              Kaynağa erişilemediği için bu firmaların iptal duyurusu yok sayılmaz; bilgi
+              doğrulanamadı olarak işaretlendi. Güncel iptaller için resmî siteye bakın.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

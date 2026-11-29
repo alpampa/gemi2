@@ -19,7 +19,7 @@ kaldırıldı; tek kaynak bu tablodur.
 
 | Operatör | Duyuru kaynağı | Kontrol yöntemi | Sıklık | Hata davranışı |
 | --- | --- | --- | --- | --- |
-| Şehir Hatları | sehirhatlari.istanbul/tr/iptal-seferler | HTTP tarama (canlı) + snapshot | 00:05 TR gecelik; istek anında arşiv taze ise arşivden | Snapshot'a düşer, duyuru "bayat" etiketlenir |
+| Şehir Hatları | sehirhatlari.istanbul/tr/iptal-seferler | HTTP tarama (canlı) + snapshot | 00:05 TR gecelik; istek anında arşiv taze ise arşivden | Erişilemezse iptal listesinde "doğrulanamadı" bloğunda gösterilir; kaynak 5 dk backoff'a alınır |
 | Dentur Avrasya | denturavrasya.com/tr-TR/duyurular | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
 | Mavi Marmara | mavimarmara.net | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
 | Turyol | turyol.com/Home/AktifPopupDuyurulari | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
@@ -79,5 +79,15 @@ sayfaların erişim tarihi), Dentur (JSON `generatedAt`).
 
 - Şehir Hatları/Mavi Marmara sayfaları Vercel'den 403 dönebilir: engel
   AŞILMAZ; resmî açık veri/İBB GTFS veya işletmeci izni yolu benimsenmelidir.
+  **Kanıt (29.11.2026):** aynı istek/UA yerel makineden HTTP 200, Vercel
+  (`fra1`) ve GitHub Actions runner'ından HTTP 403. Yani engel kod/başlık
+  değil, kaynak tarafındaki IP/ASN kuralıdır; başlık veya bir vekil sunucu
+  (proxy) eklemek çözüm değildir (ve kural gereği denenmez).
+  **Davranış:** canlı tarama başarısız olduğunda iptal listesi sessizce boş
+  kalmaz; `CancellationBoard` içinde firma adı, kısa neden ("Resmî site
+  isteği reddetti (HTTP 403)"), son deneme saati ve resmî site bağlantısı ile
+  "Doğrulanamadı" bloğu gösterilir. Başarısız kaynak 5 dakika boyunca
+  yeniden denenmez (`live-scan-cache`), böylece her istemci yoklamasında
+  10-16 sn'lik proxy beklemesi oluşmaz.
 - Kalıcı depo (KV) ve dakikalık izlemeye yönelik barındırma kararları kullanıcıda
   (bkz. DUZELTME_RAPORU.md, Faz 3.4).

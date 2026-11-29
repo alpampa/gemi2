@@ -75,7 +75,7 @@ export async function GET() {
       if (liveReport?.status === "SCANNED" && liveAnnouncements) {
         coverage.push({
           ...liveReport,
-          checkedAt: live ? new Date(live.at).toISOString() : undefined,
+          checkedAt: liveReport.checkedAt ?? (live ? new Date(live.at).toISOString() : undefined),
         });
         rawAnnouncements.push(...liveAnnouncements);
         continue;

@@ -639,6 +639,11 @@ export interface OperatorScanReport {
   note?: string;
   latencyMs?: number;
   via?: "direct" | SourceProxy;
+  /**
+   * Bu kaynağın en son DENENDİĞİ an (ISO). Backoff nedeniyle atlanan kaynakta
+   * eski an korunur; böylece "son kontrol" etiketi gerçeği söyler.
+   */
+  checkedAt?: string;
 }
 
 export async function scrapeAllAnnouncements(options?: {

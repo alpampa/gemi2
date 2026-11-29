@@ -15,6 +15,7 @@ import {
 import { useLanguageStore } from "@/store/useLanguageStore";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 import { OPERATOR_REGISTRY } from "@/lib/data/operator-registry";
+import { describeSourceFetchError } from "@/lib/utils/announcement-source-status";
 
 export interface SourceFreshnessMeta {
   generatedAt?: string;
@@ -294,6 +295,10 @@ export function ServiceDataTrustBar({
                               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                                 <CheckCircle2 size={10} /> Canlı Doğrulandı
                               </span>
+                            ) : cov?.status === "FAILED" ? (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30">
+                                <AlertTriangle size={10} /> Doğrulanamadı
+                              </span>
                             ) : isFallback ? (
                               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                                 <AlertTriangle size={10} /> Kayıtlı Yedek
@@ -305,7 +310,9 @@ export function ServiceDataTrustBar({
                             )}
                           </div>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                            {cov?.note || op.statusNote}
+                            {cov?.status === "FAILED"
+                              ? describeSourceFetchError(cov.error)
+                              : cov?.note || op.statusNote}
                           </p>
                           <p className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">
                             {checkedLabel
