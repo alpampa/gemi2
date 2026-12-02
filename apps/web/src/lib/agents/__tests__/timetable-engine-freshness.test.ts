@@ -8,6 +8,13 @@ import { BOSTANCI_SEHIRHATLARI_VERIFIED_AT } from "@/lib/data/bostanci-sehirhatl
 
 describe("getLiveOrOfficialSchedules — tazelik kapısı", () => {
   /**
+   * NEDEN 30 sn: bu dosya tüm resmî tarifeyi (binlerce kayıt) 4 kez işleyen
+   * entegrasyon testidir. 39 test dosyası paralel koşarken CPU çekişmesi
+   * altında ilk tur 5 sn'lik varsayılanı aşıyor ve test YANLIŞ ALARM
+   * veriyordu (iddialar değil, süre düşüyordu). Süre artırmak doğrulamayı
+   * zayıflatmaz; yalnızca gürültülü zaman aşımını kaldırır.
+   */
+  /**
    * Veri setindeki EN YENİ doğrulama damgası (ms).
    *
    * NEDEN: gizleme eşiği 45 gün. Test duvar saatine göre koşarsa, paket
@@ -39,7 +46,7 @@ describe("getLiveOrOfficialSchedules — tazelik kapısı", () => {
         expect(trip.verifiedAt).toBeTruthy();
       }
     }
-  });
+  }, 30_000);
 
   it("doğrulama süresi dolmuş sefer yayımlanmaz", async () => {
     const latest = await latestVerifiedAtMs();
@@ -71,7 +78,7 @@ describe("getLiveOrOfficialSchedules — tazelik kapısı", () => {
     // Tarihi BİLİNMEYEN kayıtlar kanıtsız silinmez (UNKNOWN olarak yayımlanır).
     const undated = beyond.schedules.filter((t) => t.freshnessLevel === "UNKNOWN");
     expect(undated.length).toBe(quality.undatedCount);
-  });
+  }, 30_000);
 
   it("veri kalitesi özeti sayıları tutarlıdır", async () => {
     const res = await getLiveOrOfficialSchedules();
@@ -82,7 +89,7 @@ describe("getLiveOrOfficialSchedules — tazelik kapısı", () => {
     expect(q.undatedCount).toBe(
       res.schedules.filter((t) => t.freshnessLevel === "UNKNOWN").length,
     );
-  });
+  }, 30_000);
 
   it("Bostancı tarifesi bugünkü doğrulama damgasını taşır", async () => {
     // "Tazelik" takvime göre değişen bir olgudur: gerçek saatle koşulursa bu
@@ -98,5 +105,5 @@ describe("getLiveOrOfficialSchedules — tazelik kapısı", () => {
       expect(trip.verifiedAt).toBe(BOSTANCI_SEHIRHATLARI_VERIFIED_AT);
       expect(trip.freshnessLevel).toBe("FRESH");
     }
-  });
+  }, 30_000);
 });

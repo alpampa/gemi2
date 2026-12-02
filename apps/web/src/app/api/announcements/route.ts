@@ -23,12 +23,14 @@ export const maxDuration = 60;
 /**
  * Yerel toplayıcının doğrulaması ne kadar süre "geçerli" sayılır?
  *
- * Yerel toplayıcı 15 dakikada bir çalışır ve her başarılı çalışma repoya
- * commit + Vercel deploy tetikler. 90 dakika, art arda 4-6 turu kapsar:
- * geçici bir ağ/deploy sorunu veriyi "doğrulanamadı"ya düşürmez, ama toplayıcı
- * gerçekten durduysa eski damga güncelmiş gibi sunulmaz.
+ * Yerel toplayıcı 15 dakikada bir çalışır; içerik değişmediğinde en geç 45
+ * dakikada bir "canlıyım" damgası commit edilir (bkz. collect-announcements.mjs
+ * heartbeat seyreltmesi). 120 dakika, 45 dk heartbeat + 15 dk tur + deploy
+ * gecikmesinin güvenli üstüdür: geçici bir ağ/deploy sorunu veriyi
+ * "doğrulanamadı"ya düşürmez, ama toplayıcı gerçekten durduysa eski damga
+ * güncelmiş gibi sunulmaz.
  */
-const STORED_VERIFICATION_MAX_AGE_MS = 90 * 60 * 1000;
+const STORED_VERIFICATION_MAX_AGE_MS = 120 * 60 * 1000;
 
 export async function GET() {
   try {

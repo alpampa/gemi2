@@ -41,6 +41,11 @@ yalnız işletim sisteminin güven deposu da kullanılır).
 Her 15 dakikada bir çalıştırın — böylece yeni bir iptal duyurusu en geç 15
 dakikada yayına yansır.
 
+**Commit/deploy seli koruması:** İçerik (duyurular + kaynak durumu) değişmediyse
+toplayıcı yalnız zaman damgası için commit atmaz; en geç 45 dakikada bir
+"canlıyım" damgası (heartbeat) commit eder. Böylece günde ~96 deploy yerine
+en fazla ~32 deploy oluşur ve Vercel günlük dağıtım sınırına dayanmaz.
+
 1. `taskschd.msc` → **Create Task** (Create Basic Task değil).
 2. **General:** "Run whether user is logged on or not" işaretle.
 3. **Triggers:** New → Daily, **Repeat every 15 minutes** for 1 day, süresiz.

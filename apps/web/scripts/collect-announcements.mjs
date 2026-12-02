@@ -18,6 +18,7 @@
  * yalnızca resmî sayfalar geldiği gibi ayrıştırılır.
  */
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,6 +38,34 @@ function run(command, args, options = {}) {
     const detail = result.error ? ` (${result.error.message})` : "";
     throw new Error(`Komut başarısız: ${command} ${args.join(" ")}${detail}`);
   }
+}
+
+/**
+ * Git çağrıları `shell: false` ile çalışır.
+ *
+ * NEDEN: Windows'ta `shell: true` argümanları tırnaklamadan `cmd.exe`'ye
+ * geçirir; `chore(duyuru): ...` gibi parantezli commit mesajı cmd sözdizimi
+ * hatası verir ve commit sessizce düşer. Argümanları doğrudan git.exe'ye
+ * vermek komut enjeksiyonunu da kapatır.
+ */
+function runGit(args, options = {}) {
+  const result = spawnSync("git", args, {
+    cwd: options.cwd ?? REPO_ROOT,
+    stdio: "inherit",
+    shell: false,
+  });
+  if (result.status !== 0) {
+    const detail = result.error ? ` (${result.error.message})` : "";
+    throw new Error(`git ${args.join(" ")} başarısız${detail}`);
+  }
+}
+
+function gitCapture(args) {
+  return spawnSync("git", args, {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    shell: false,
+  });
 }
 
 /**
@@ -74,40 +103,99 @@ if (!PUSH) {
 }
 
 console.log("\n→ Değişiklik var mı?");
-const status = spawnSync(
-  "git",
-  [
-    "status",
-    "--porcelain",
-    "--",
-    "apps/web/src/lib/agents/data-snapshots/announcements.json",
-  ],
-  { cwd: REPO_ROOT, encoding: "utf8", shell: process.platform === "win32" }
-);
+const status = gitCapture([
+  "status",
+  "--porcelain",
+  "--",
+  "apps/web/src/lib/agents/data-snapshots/announcements.json",
+]);
 
 if (!status.stdout.trim()) {
   console.log("Değişiklik yok — commit atlandı.");
   process.exit(0);
 }
 
-run("git", ["add", "apps/web/src/lib/agents/data-snapshots/announcements.json"], {
-  cwd: REPO_ROOT,
-});
-run(
-  "git",
-  [
-    "commit",
-    "-m",
-    "chore(duyuru): yerel toplayici ile resmi duyurular guncellendi",
-  ],
-  { cwd: REPO_ROOT }
+const SNAPSHOT_REL = "apps/web/src/lib/agents/data-snapshots/announcements.json";
+
+/**
+ * HEARTBEAT SEYRELTME (neden var):
+ *
+ * Üretici her turda `generatedAt`/`fetchedAt` damgalarını yeniler; 15 dakikada
+ * bir çalıştırıldığında bu, günde ~96 commit ve ~96 Vercel deploy demektir
+ * (Hobby planının günlük dağıtım sınırına dayanır). Oysa içerik değişmediyse
+ * yeni damga tek başına yayına değer katmaz.
+ *
+ * KURAL:
+ *  - İçerik (duyurular + kapsam durumu) DEĞİŞTİYSE → her zaman commit.
+ *  - Yalnız damga değiştiyse → son commit 45 dakikadan yeniyse atla,
+ *    değilse "canlıyım" damgası için yine de commit et.
+ *
+ * Neden 45 dk: üretim, yerel doğrulamayı son 120 dakika içinde alınmışsa
+ * geçerli sayar (`STORED_VERIFICATION_MAX_AGE_MS`). 45 dk heartbeat + 15 dk
+ * tur aralığı + ~2 dk deploy, 120 dk sınırının güvenli içinde kalır.
+ */
+function canonicalContent(snapshot) {
+  const clone = JSON.parse(JSON.stringify(snapshot));
+  delete clone.generatedAt;
+  for (const source of clone.sources ?? []) delete source.fetchedAt;
+  for (const item of clone.coverage ?? []) {
+    // Turdan tura değişen operasyonel telemetri "içerik değişikliği" değildir:
+    // yalnız gecikme/vekil yolu değişti diye commit atılmaz. Durum (SCANNED/
+    // FAILED) ve duyuru sayısı içerikte kalır; gerçek değişiklik yakalanır.
+    delete item.checkedAt;
+    delete item.latencyMs;
+    delete item.via;
+    delete item.error;
+  }
+  return JSON.stringify(clone);
+}
+
+function readJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+const HEARTBEAT_INTERVAL_MS = 45 * 60 * 1000;
+const previousShow = gitCapture(["show", `HEAD:${SNAPSHOT_REL}`]);
+const previousSnapshot = previousShow.status === 0 ? readJson(previousShow.stdout) : null;
+const nextSnapshot = readJson(
+  readFileSync(path.join(REPO_ROOT, SNAPSHOT_REL), "utf8")
 );
+
+const contentChanged =
+  !previousSnapshot ||
+  !nextSnapshot ||
+  canonicalContent(previousSnapshot) !== canonicalContent(nextSnapshot);
+
+if (!contentChanged) {
+  const previousAgeMs = Date.now() - Date.parse(previousSnapshot.generatedAt ?? "");
+  if (Number.isFinite(previousAgeMs) && previousAgeMs < HEARTBEAT_INTERVAL_MS) {
+    runGit(["checkout", "--", SNAPSHOT_REL]);
+    console.log(
+      "İçerik değişmedi ve son damga 45 dakikadan yeni — heartbeat commit atlandı."
+    );
+    process.exit(0);
+  }
+  console.log("İçerik değişmedi ama damga eski — heartbeat commit ediliyor.");
+} else {
+  console.log("İçerik değişti — commit ediliyor.");
+}
+
+runGit(["add", SNAPSHOT_REL]);
+runGit([
+  "commit",
+  "-m",
+  "chore(duyuru): yerel toplayici ile resmi duyurular guncellendi",
+]);
 
 console.log("\n→ Push ediliyor...");
 const push = spawnSync("git", ["push", "origin", "HEAD:main"], {
   cwd: REPO_ROOT,
   stdio: "inherit",
-  shell: process.platform === "win32",
+  shell: false,
 });
 if (push.status !== 0) {
   console.error(
