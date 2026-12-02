@@ -16,6 +16,7 @@
     "icons": "node scripts/generate-icons.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "report:announcements": "node scripts/report-announcement-coverage.mjs",
+    "collect:announcements": "node scripts/collect-announcements.mjs",
     "audit:mobile": "node scripts/mobile-audit.mjs",
     "audit:daemon": "node scripts/audit-daemon.mjs"
   },

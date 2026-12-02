@@ -71,6 +71,46 @@ describe("buildCancellationBulletin — tarih başta + iptal maddeleri", () => {
     expect(b.items.some((i) => i.includes("tarifeleri"))).toBe(false);
   });
 
+  it("REGRESYON 02.12.2026: uğrama iptalleri + 'Boğaz Turu' maddesi eksiksiz aktarılır", () => {
+    // GÖVDE: resmî sayfadan (sehirhatlari.istanbul/tr/iptal-seferler) alınan
+    // 02.12.2026 tarihli duyurunun AYNEN metni. Kullanıcı bu içeriği resmî
+    // sayfada görürken uygulama göstermediği için bildirildi; parser'ın bu
+    // satırların HİÇBİRİNİ düşürmemesi gerekir.
+    const a = ann({
+      id: "sh-status-02.12.2026",
+      title: "İptal Seferler — 02.12.2026",
+      publishedAt: "02.12.2026",
+      body: [
+        "02.12.2026",
+        "Değerli yolcularımız,",
+        "Elverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir.",
+        "Rumeli Kavağı-Eminönü seferlerinin Emirgan uğraması",
+        "Çengelköy-Kabataş Hattı seferinin Kuzguncuk uğraması",
+        "Bostancı-Moda-Karaköy-Kabataş Hattı seferlerinin Moda uğraması",
+        "Büyükada-Sedef Adası Hattı seferleri",
+        "Çengelköy-İstinye Ring Hattı seferlerinin Emirgan uğraması",
+        "Boğaz Turu",
+        "Bilgilerinize sunarız.",
+      ].join("\n"),
+    });
+
+    const b = buildCancellationBulletin(a, NOW);
+    expect(b.date).toBe("02.12.2026");
+    expect(b.reason).toBe(
+      "Elverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir."
+    );
+    expect(b.items).toEqual([
+      "Rumeli Kavağı-Eminönü seferlerinin Emirgan uğraması",
+      "Çengelköy-Kabataş Hattı seferinin Kuzguncuk uğraması",
+      "Bostancı-Moda-Karaköy-Kabataş Hattı seferlerinin Moda uğraması",
+      "Büyükada-Sedef Adası Hattı seferleri",
+      "Çengelköy-İstinye Ring Hattı seferlerinin Emirgan uğraması",
+      "Boğaz Turu",
+    ]);
+    expect(b.text).not.toContain("Bilgilerinize");
+    expect(b.text).not.toContain("Değerli yolcularımız");
+  });
+
   it("Mavi Marmara: tarihsiz kayıt bülten tarihi olarak o günü kullanır", () => {
     const a = ann({
       operator: "Mavi Marmara",

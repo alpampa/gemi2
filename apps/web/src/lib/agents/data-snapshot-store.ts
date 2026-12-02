@@ -55,6 +55,24 @@ export function getStoredAnnouncements(): OperatorAnnouncement[] {
   return selectStoredAnnouncements(announcementsRaw);
 }
 
+/**
+ * "BUGÜN + KAYNAK TARİHLİ" süzgeci.
+ *
+ * Neden ayrı fonksiyon: canlı tarama başarısız olduğunda (ör. resmî sayfa
+ * veri merkezi IP'lerine bot doğrulaması gösterdiğinde) arşivdeki bugünkü
+ * doğrulanmış duyurular kullanılır. Bu kurtarma yalnız `publishedAt === bugün`
+ * ve kaynak tarihli kayıtlarla sınırlıdır; dünün iptali asla "bugün" sayılmaz.
+ * Saf fonksiyon → takvimden bağımsız test edilebilir.
+ */
+export function selectTodaySourceAnnouncements(
+  announcements: readonly OperatorAnnouncement[] | undefined | null,
+  todayTr: string
+): OperatorAnnouncement[] {
+  return (announcements ?? []).filter(
+    (a) => a.publishedAt === todayTr && (!a.publishedAtSource || a.publishedAtSource === "SOURCE")
+  );
+}
+
 export function getStoredAnnouncementsMeta() {
   return {
     generatedAt: announcementsRaw?.generatedAt,

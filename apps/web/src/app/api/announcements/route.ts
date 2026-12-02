@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getStoredAnnouncements, getStoredAnnouncementsMeta } from "@/lib/agents/data-snapshot-store";
+import { getStoredAnnouncements, getStoredAnnouncementsMeta, selectTodaySourceAnnouncements } from "@/lib/agents/data-snapshot-store";
 import { OPERATOR_SCAN_COVERAGE, type OperatorScanReport } from "@/lib/agents/announcements-agent";
 import { getLiveScan } from "@/lib/agents/live-scan-cache";
 import { matchAnnouncementsToTrips } from "@/lib/agents/announcement-trip-matcher";
@@ -82,6 +82,34 @@ export async function GET() {
       }
 
       const fallbackList = archived?.announcements ?? storedByOperator.get(entry.operator);
+
+      /**
+       * ARŞİV KURTARMASI (neden var):
+       * Canlı tarama başarısız olduğunda (ör. Şehir Hatları sayfası veri
+       * merkezi IP'lerine Cloudflare bot doğrulaması gösteriyor) elimizdeki
+       * BUGÜN tarihli, kaynaktan doğrulanmış duyurular yok sayılıyordu.
+       * Sonuç: doğru veri arşivde dururken arayüz "doğrulanamadı" diyordu.
+       *
+       * KURAL KORUNUR: yalnız `publishedAt === todayTr` ve kaynak tarihli
+       * (`SOURCE`) kayıtlar kullanılır. Dünün iptali asla "bugün" sayılmaz;
+       * bu yüzden arşiv kurtarması yarın kendiliğinden devre dışı kalır.
+       */
+      const todayVerified = selectTodaySourceAnnouncements(fallbackList, todayTr);
+
+      if (todayVerified.length > 0 && (!live || liveReport?.status === "FAILED")) {
+        const verifiedAt = archived?.fetchedAt ?? health?.lastOkAt;
+        coverage.push({
+          operator: entry.operator,
+          status: "SCANNED",
+          url: archived?.sourceUrl ?? entry.url,
+          announcementCount: todayVerified.length,
+          usedFallback: true,
+          checkedAt: verifiedAt,
+          note: `Canlı tarama bu turda yapılamadı; ${verifiedAt ? new Date(verifiedAt).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) : "son"} itibarıyla doğrulanmış bugünkü duyurular gösteriliyor.`,
+        });
+        rawAnnouncements.push(...todayVerified);
+        continue;
+      }
       if (fallbackList && fallbackList.length > 0) {
         coverage.push({
           operator: entry.operator,

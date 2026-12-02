@@ -112,7 +112,7 @@ export function extractCancellationReason(
 }
 
 const ROUTE_HINT =
-  /hatt|uğra|iskele|sefer|ada|köy|karaköy|kabataş|bostancı|moda|beşiktaş|eminönü|üsküdar|kadıköy|bakırköy|avcılar|büyükada|heybeli|burgaz|kınalı|sirkeci|ortaköy|bebek|anadolu|sarıyer|rumeli|çengelköy|kanlıca|kuzguncuk|üsküdar|harem|adalar/i;
+  /hatt|uğra|iskele|sefer|ada|köy|karaköy|kabataş|bostancı|moda|beşiktaş|eminönü|üsküdar|kadıköy|bakırköy|avcılar|büyükada|heybeli|burgaz|kınalı|sirkeci|ortaköy|bebek|anadolu|sarıyer|rumeli|çengelköy|kanlıca|kuzguncuk|üsküdar|harem|adalar|turu|turları|gezi/i;
 
 /**
  * İptal edilen sefer/hat maddeleri. Öncelik resmî "İptal Seferler:" listesi;

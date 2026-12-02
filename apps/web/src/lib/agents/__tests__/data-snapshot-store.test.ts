@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getStoredAnnouncementsMeta,
   selectStoredAnnouncements,
+  selectTodaySourceAnnouncements,
   type AnnouncementsSnapshotFile,
 } from "@/lib/agents/data-snapshot-store";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
@@ -76,6 +77,37 @@ describe("selectStoredAnnouncements — snapshot yayın sözleşmesi", () => {
     expect(
       selectStoredAnnouncements({ generatedAt: "2026-10-29T14:20:00.000Z", sources: [] })
     ).toEqual([]);
+  });
+});
+
+describe("selectTodaySourceAnnouncements — arşiv kurtarması sözleşmesi", () => {
+  /**
+   * NEDEN: canlı tarama veri merkezi IP'lerinden 403 alırken arşivdeki
+   * BUGÜN tarihli doğrulanmış duyuru kullanılır. Kurtarma gevşek olursa
+   * dünün iptali "bugün" gibi gösterilir; bu test o sınırı kilitler.
+   */
+  it("yalnız bugünün kaynak tarihli kaydı seçilir", () => {
+    const picked = selectTodaySourceAnnouncements(
+      [
+        record({ id: "today", publishedAt: "02.12.2026", publishedAtSource: "SOURCE" }),
+        record({ id: "yesterday", publishedAt: "01.12.2026", publishedAtSource: "SOURCE" }),
+      ],
+      "02.12.2026"
+    );
+    expect(picked.map((a) => a.id)).toEqual(["today"]);
+  });
+
+  it("kaynak tarihi doğrulanmamış (SCAN_DAY) kayıt kurtarmaya girmez", () => {
+    const picked = selectTodaySourceAnnouncements(
+      [record({ id: "scan-day", publishedAt: "02.12.2026", publishedAtSource: "SCAN_DAY" })],
+      "02.12.2026"
+    );
+    expect(picked).toEqual([]);
+  });
+
+  it("boş/eksik liste çökmez", () => {
+    expect(selectTodaySourceAnnouncements(undefined, "02.12.2026")).toEqual([]);
+    expect(selectTodaySourceAnnouncements([], "02.12.2026")).toEqual([]);
   });
 });
 

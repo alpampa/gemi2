@@ -19,7 +19,7 @@ kaldırıldı; tek kaynak bu tablodur.
 
 | Operatör | Duyuru kaynağı | Kontrol yöntemi | Sıklık | Hata davranışı |
 | --- | --- | --- | --- | --- |
-| Şehir Hatları | sehirhatlari.istanbul/tr/iptal-seferler | HTTP tarama (canlı) + snapshot | 00:05 TR gecelik; istek anında arşiv taze ise arşivden | Erişilemezse iptal listesinde "doğrulanamadı" bloğunda gösterilir; kaynak 5 dk backoff'a alınır |
+| Şehir Hatları | sehirhatlari.istanbul/tr/iptal-seferler | HTTP tarama (canlı) + yerel toplayıcı + snapshot | 15 dk (yerel toplayıcı, TR ağı); 00:05 TR gecelik | Erişilemezse iptal listesinde "doğrulanamadı" bloğunda gösterilir; kaynak 5 dk backoff'a alınır |
 | Dentur Avrasya | denturavrasya.com/tr-TR/duyurular | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
 | Mavi Marmara | mavimarmara.net | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
 | Turyol | turyol.com/Home/AktifPopupDuyurulari | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
