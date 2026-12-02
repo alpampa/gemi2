@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getStoredAnnouncementsMeta,
   selectStoredAnnouncements,
+  selectStoredSourceVerifications,
   selectTodaySourceAnnouncements,
   type AnnouncementsSnapshotFile,
 } from "@/lib/agents/data-snapshot-store";
@@ -108,6 +109,53 @@ describe("selectTodaySourceAnnouncements — arşiv kurtarması sözleşmesi", (
   it("boş/eksik liste çökmez", () => {
     expect(selectTodaySourceAnnouncements(undefined, "02.12.2026")).toEqual([]);
     expect(selectTodaySourceAnnouncements([], "02.12.2026")).toEqual([]);
+  });
+});
+
+describe("selectStoredSourceVerifications — firma bazlı doğrulama damgası", () => {
+  function withCoverage(
+    status: "SCANNED" | "FAILED" | "NO_SOURCE",
+    fetchedAt = "2026-12-02T10:33:57.808Z"
+  ): AnnouncementsSnapshotFile {
+    return {
+      generatedAt: fetchedAt,
+      coverage: [
+        {
+          operator: "Şehir Hatları",
+          status,
+          url: "https://sehirhatlari.istanbul/tr/iptal-seferler",
+          announcementCount: 0,
+        },
+      ],
+      sources: [
+        {
+          operator: "Şehir Hatları",
+          fetchedAt,
+          sourceUrl: "https://sehirhatlari.istanbul/tr/iptal-seferler",
+          announcements: [],
+        },
+      ],
+    };
+  }
+
+  it("başarılı taramanın gerçek çekim damgası okunur", () => {
+    const [v] = selectStoredSourceVerifications(withCoverage("SCANNED"));
+    expect(v).toEqual({
+      operator: "Şehir Hatları",
+      fetchedAt: "2026-12-02T10:33:57.808Z",
+      status: "SCANNED",
+    });
+  });
+
+  it("durumu FAILED olan kayıt 'doğrulandı' diye sunulmaz", () => {
+    const [v] = selectStoredSourceVerifications(withCoverage("FAILED"));
+    expect(v.status).toBe("FAILED");
+  });
+
+  it("kapsam raporu olmayan kayıt damga üretmez (uydurma yok)", () => {
+    const snap = withCoverage("SCANNED");
+    snap.coverage = [];
+    expect(selectStoredSourceVerifications(snap)).toEqual([]);
   });
 });
 

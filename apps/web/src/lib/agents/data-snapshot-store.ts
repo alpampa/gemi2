@@ -87,3 +87,39 @@ export function getStoredAnnouncementCountByOperator(): Record<string, number> {
   }
   return counts;
 }
+
+export interface StoredSourceVerification {
+  operator: string;
+  /** Snapshot'ın bu firmayı çektiği gerçek an. */
+  fetchedAt: string;
+  /** O çekimin sonucu (FAILED ise "doğrulandı" sayılmaz). */
+  status: OperatorScanReport["status"];
+}
+
+/**
+ * Snapshot'taki firma bazlı doğrulama damgaları.
+ *
+ * NEDEN: canlı tarama veri merkezi IP'lerinden engellendiğinde (Şehir Hatları
+ * Cloudflare bot doğrulaması) Türkiye'deki yerel toplayıcının ürettiği snapshot
+ * tek güvenilir kanıttır. Bu fonksiyon "hangi firma, ne zaman, başarıyla
+ * doğrulandı?" sorusunu yanıtlar; tarih uydurmaz, yalnız dosyadaki damgayı
+ * okur. Saf fonksiyon → takvimden bağımsız test edilebilir.
+ */
+export function selectStoredSourceVerifications(
+  snapshot: AnnouncementsSnapshotFile | undefined
+): StoredSourceVerification[] {
+  const statusByOperator = new Map(
+    (snapshot?.coverage ?? []).map((c) => [c.operator, c.status])
+  );
+  const out: StoredSourceVerification[] = [];
+  for (const s of snapshot?.sources ?? []) {
+    const status = statusByOperator.get(s.operator);
+    if (!status || !s.fetchedAt) continue;
+    out.push({ operator: s.operator, fetchedAt: s.fetchedAt, status });
+  }
+  return out;
+}
+
+export function getStoredSourceVerifications(): StoredSourceVerification[] {
+  return selectStoredSourceVerifications(announcementsRaw);
+}

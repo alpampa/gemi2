@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { getStoredAnnouncements, getStoredAnnouncementsMeta, selectTodaySourceAnnouncements } from "@/lib/agents/data-snapshot-store";
+import {
+  getStoredAnnouncements,
+  getStoredAnnouncementsMeta,
+  getStoredSourceVerifications,
+  selectTodaySourceAnnouncements,
+} from "@/lib/agents/data-snapshot-store";
 import { OPERATOR_SCAN_COVERAGE, type OperatorScanReport } from "@/lib/agents/announcements-agent";
 import { getLiveScan } from "@/lib/agents/live-scan-cache";
 import { matchAnnouncementsToTrips } from "@/lib/agents/announcement-trip-matcher";
@@ -15,12 +20,25 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const maxDuration = 60;
 
+/**
+ * Yerel toplayıcının doğrulaması ne kadar süre "geçerli" sayılır?
+ *
+ * Yerel toplayıcı 15 dakikada bir çalışır ve her başarılı çalışma repoya
+ * commit + Vercel deploy tetikler. 90 dakika, art arda 4-6 turu kapsar:
+ * geçici bir ağ/deploy sorunu veriyi "doğrulanamadı"ya düşürmez, ama toplayıcı
+ * gerçekten durduysa eski damga güncelmiş gibi sunulmaz.
+ */
+const STORED_VERIFICATION_MAX_AGE_MS = 90 * 60 * 1000;
+
 export async function GET() {
   try {
     const todayTr = toTrDate();
     const monitor = await getMonitorState();
     const archive = monitor.archives;
     const healthByOperator = new Map(monitor.health.map((h) => [h.operator, h]));
+    const storedVerificationByOperator = new Map(
+      getStoredSourceVerifications().map((v) => [v.operator, v])
+    );
 
     const isHealthFresh = (operator: string): boolean => {
       const h = healthByOperator.get(operator);
@@ -95,21 +113,64 @@ export async function GET() {
        * bu yüzden arşiv kurtarması yarın kendiliğinden devre dışı kalır.
        */
       const todayVerified = selectTodaySourceAnnouncements(fallbackList, todayTr);
+      const liveFailed = !live || liveReport?.status === "FAILED";
+      const storedVerification = storedVerificationByOperator.get(entry.operator);
 
-      if (todayVerified.length > 0 && (!live || liveReport?.status === "FAILED")) {
-        const verifiedAt = archived?.fetchedAt ?? health?.lastOkAt;
-        coverage.push({
-          operator: entry.operator,
-          status: "SCANNED",
-          url: archived?.sourceUrl ?? entry.url,
-          announcementCount: todayVerified.length,
-          usedFallback: true,
-          checkedAt: verifiedAt,
-          note: `Canlı tarama bu turda yapılamadı; ${verifiedAt ? new Date(verifiedAt).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) : "son"} itibarıyla doğrulanmış bugünkü duyurular gösteriliyor.`,
-        });
-        rawAnnouncements.push(...todayVerified);
-        continue;
+      /**
+       * Yerel toplayıcı doğrulaması "kullanılabilir" mi?
+       * Yalnız başarıyla taranmış (SCANNED), BUGÜN tarihli ve son 90 dakika
+       * içinde alınmış damga güvenilir sayılır. Eski/başarısız damga ile
+       * "iptal yok" denmez.
+       */
+      const storedMs = storedVerification ? Date.parse(storedVerification.fetchedAt) : Number.NaN;
+      const storedVerificationUsable =
+        storedVerification?.status === "SCANNED" &&
+        Number.isFinite(storedMs) &&
+        toTrDate(storedMs) === todayTr &&
+        Date.now() - storedMs <= STORED_VERIFICATION_MAX_AGE_MS;
+
+      if (liveFailed) {
+        const verifiedAt =
+          archived?.fetchedAt ?? health?.lastOkAt ?? storedVerification?.fetchedAt;
+
+        if (todayVerified.length > 0) {
+          coverage.push({
+            operator: entry.operator,
+            status: "SCANNED",
+            url: archived?.sourceUrl ?? entry.url,
+            announcementCount: todayVerified.length,
+            usedFallback: true,
+            checkedAt: verifiedAt,
+            note: `Canlı tarama bu turda yapılamadı; ${verifiedAt ? new Date(verifiedAt).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) : "son"} itibarıyla doğrulanmış bugünkü duyurular gösteriliyor.`,
+          });
+          rawAnnouncements.push(...todayVerified);
+          continue;
+        }
+
+        /**
+         * "BUGÜN İPTAL YOK" DA BİR BİLGİDİR.
+         *
+         * NEDEN: canlı tarama engellenince kaynak FAILED görünüyordu; bu,
+         * iptal duyurusu olmayan bir günde kullanıcıya yanlışlıkla "bilgi
+         * eksik olabilir" dedirtiyordu. Yerel toplayıcı resmî sayfayı az önce
+         * başarıyla okuduysa "bugün iptal duyurusu yok" sonucu doğrulanmış
+         * sayılır. Damga eskiyse bu yol KULLANILMAZ (bayat veri güncel
+         * gösterilmez).
+         */
+        if (storedVerificationUsable) {
+          coverage.push({
+            operator: entry.operator,
+            status: "SCANNED",
+            url: entry.url,
+            announcementCount: 0,
+            usedFallback: true,
+            checkedAt: storedVerification?.fetchedAt,
+            note: `Yerel toplayıcı ${new Date(storedMs).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })} itibarıyla resmî sayfayı doğruladı; bugün iptal duyurusu yok.`,
+          });
+          continue;
+        }
       }
+
       if (fallbackList && fallbackList.length > 0) {
         coverage.push({
           operator: entry.operator,
