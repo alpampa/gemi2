@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:17:23.664Z",
+  "generatedAt": "2026-12-02T09:37:47.537Z",
   "failures": [
     {
       "operator": "Şehir Hatları",
@@ -12,14 +12,14 @@
       "status": "FAILED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "error": "Kaynak alınamadı — direct: HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler | allorigins: The operation was aborted due to timeout | codetabs: The operation was aborted due to timeout",
-      "latencyMs": 16263
+      "latencyMs": 16115
     },
     {
       "operator": "Dentur Avrasya",
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 355,
+      "latencyMs": 332,
       "via": "direct"
     },
     {
@@ -27,7 +27,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 0,
-      "latencyMs": 1114,
+      "latencyMs": 910,
       "via": "jina"
     },
     {
@@ -35,7 +35,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 1,
-      "latencyMs": 943,
+      "latencyMs": 900,
       "via": "direct"
     },
     {
@@ -52,9 +52,20 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-01T09:17:07.401Z",
+      "fetchedAt": "2026-12-02T09:37:31.422Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
+        {
+          "id": "den-duyurusu-heybeliada-buyukada-sefer-iptali-duyurusu",
+          "operator": "Dentur Avrasya",
+          "title": "Heybeliada - Büyükada Sefer İptali Duyurusu",
+          "type": "CANCELLED_TRIPS",
+          "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular/heybeliada-buyukada-sefer-iptali-duyurusu",
+          "sourceVerified": true,
+          "body": "Değerli yolcularımız, Emniyet tedbirleri kapsamında, hava muhalefeti (olumsuz hava ve deniz koşulları) nedeniyle adalar seferlerimiz gün boyu iptal",
+          "publishedAt": "02.12.2026",
+          "publishedAtSource": "SOURCE"
+        },
         {
           "id": "den-duyuru-uskudar-kabatas-seferi-hakkinda-duyuru",
           "operator": "Dentur Avrasya",
@@ -260,38 +271,27 @@
           "sourceVerified": true,
           "publishedAt": "24.12.2025",
           "publishedAtSource": "SOURCE"
-        },
-        {
-          "id": "den-projesi-dentur-x-sifir-emisyonlu-yapay-zeka-destekli-otonom-elektrik-tahrikli-yolcu-gemisi-projesi",
-          "operator": "Dentur Avrasya",
-          "title": "DENTUR X sıfır emisyonlu, yapay zeka destekli otonom elektrik tahrikli yolcu gemisi projesi",
-          "type": "INFO",
-          "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular/dentur-x-sifir-emisyonlu-yapay-zeka-destekli-otonom-elektrik-tahrikli-yolcu-gemisi-projesi",
-          "sourceVerified": true,
-          "body": "Dentur Grup ve Ayden Marine iş birliğiyle geliştirilecek DENTUR X sıfır emisyonlu, yapay zeka destekli otonom sistemleriyle donatılmış Türkiye’nin",
-          "publishedAt": "10.08.2025",
-          "publishedAtSource": "SOURCE"
         }
       ]
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-01T09:17:07.401Z",
+      "fetchedAt": "2026-12-02T09:37:31.422Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": []
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-01T09:17:07.401Z",
+      "fetchedAt": "2026-12-02T09:37:31.422Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": [
         {
-          "id": "turyol-aktif-popup-iptal-01.12.2026",
+          "id": "turyol-aktif-popup-iptal-02.12.2026",
           "operator": "Turyol",
-          "title": "İptal Seferler — 01.12.2026",
-          "body": "HAVA MUHALEFETİ SEBEBİYLE\n01.12.2026 TARİHLİ TÜM ADA SEFERLERİ\nİPTAL EDİLMİŞTİR",
+          "title": "İptal Seferler — 02.12.2026",
+          "body": "HAVA MUHALEFETİ SEBEBİYLE\n02.12.2026 TARİHLİ TÜM ADA SEFERLERİ\nİPTAL EDİLMİŞTİR",
           "type": "CANCELLED_TRIPS",
-          "publishedAt": "01.12.2026",
+          "publishedAt": "02.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
           "sourceVerified": true
