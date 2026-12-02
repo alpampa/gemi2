@@ -779,28 +779,9 @@ export function ScheduleListClient({
   }, [upcomingTrips]);
 
   const cancelledTrips = useMemo(() => {
-    /**
-     * AYNI SEFERİ İKİ KEZ GÖSTERME.
-     *
-     * NEDEN: tarifede hafta içi ve hafta sonu varyantları ayrı kayıtlardır
-     * (ör. Dentur `...-weekday-14-30` ve `...-weekend-14-30`). İptal eşleşmesi
-     * güzergâh + saat üzerinden yapıldığı için kayan şeritte "14:30 İPTAL"
-     * iki kez çıkıyordu; yolcu bunu iki ayrı iptal sanıyordu. Gösterim
-     * anahtarı işletme + güzergâh + saat; kayıtların kendisi silinmez.
-     */
-    const seen = new Set<string>();
-    return activeSchedulesWithDyn.filter(({ schedule, dyn }) => {
-      if (!isTripCancelled(schedule, dyn) || dyn.isDeparted || dyn.isExpired) return false;
-      const key = [
-        schedule.operator,
-        schedule.origin,
-        schedule.destination,
-        dyn.currentDepartureTime,
-      ].join("|");
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    return activeSchedulesWithDyn.filter(
+      ({ schedule, dyn }) => isTripCancelled(schedule, dyn) && !dyn.isDeparted && !dyn.isExpired
+    );
   }, [activeSchedulesWithDyn]);
 
   return (
