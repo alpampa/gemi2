@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:33:58.677Z",
+  "generatedAt": "2026-12-02T11:41:32.147Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 868,
+      "latencyMs": 664,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 428,
+      "latencyMs": 474,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 0,
-      "latencyMs": 644,
+      "latencyMs": 580,
       "via": "direct"
     },
     {
@@ -31,7 +31,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 1,
-      "latencyMs": 278,
+      "latencyMs": 316,
       "via": "direct"
     },
     {
@@ -48,7 +48,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-02T10:33:57.808Z",
+      "fetchedAt": "2026-12-02T11:41:31.463Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -272,13 +272,13 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-02T10:33:57.808Z",
+      "fetchedAt": "2026-12-02T11:41:31.463Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": []
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-02T10:33:57.808Z",
+      "fetchedAt": "2026-12-02T11:41:31.463Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": [
         {
@@ -296,14 +296,14 @@
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-02T10:33:57.808Z",
+      "fetchedAt": "2026-12-02T11:41:31.463Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
           "id": "sh-status-02.12.2026",
           "operator": "Şehir Hatları",
           "title": "İptal Seferler — 02.12.2026",
-          "body": "02.12.2026\nDeğerli yolcularımız,\nElverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir.\nRumeli Kavağı-Eminönü seferlerinin Emirgan uğraması\nÇengelköy-Kabataş Hattı seferinin Kuzguncuk uğraması\nBostancı-Moda-Karaköy-Kabataş Hattı seferlerinin Moda uğraması\nBüyükada-Sedef Adası Hattı seferleri\nÇengelköy-İstinye Ring Hattı seferlerinin Emirgan uğraması\nBoğaz Turu\nBilgilerinize sunarız.",
+          "body": "02.12.2026\nDeğerli yolcularımız,\nElverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir.\nRumeli Kavağı-Eminönü seferlerinin Emirgan uğraması\nÇengelköy-Kabataş Hattı seferinin Kuzguncuk uğraması\nBostancı-Moda-Karaköy-Kabataş Hattı seferlerinin Moda uğraması\nBüyükada-Sedef Adası Hattı seferleri\nÇengelköy-İstinye Ring Hattı seferlerinin Emirgan uğraması\nBoğaz Turu\nKısa Boğaz Turu\nBilgilerinize sunarız.",
           "type": "CANCELLED_TRIPS",
           "affectedLines": [],
           "publishedAt": "02.12.2026",
