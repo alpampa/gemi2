@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Info, Search, ShieldAlert, X } from "lucide-react";
-import { ISTANBUL_FERRY_FLEET } from "@/lib/agents/fleet-registry";
+import { activeFleet, isVesselVerified } from "@/lib/agents/fleet-registry";
 import { matchesTurkishSearch } from "@/lib/utils/search-normalizer";
 import { getDynamicMarineTrafficUrl, getDynamicVesselFinderUrl } from "@/lib/radar-links";
 
@@ -32,8 +32,9 @@ export function MarineAisRadarModal({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const filteredFleet = useMemo(() => {
-    if (!fleetSearch.trim()) return ISTANBUL_FERRY_FLEET;
-    return ISTANBUL_FERRY_FLEET.filter(
+    const fleet = activeFleet();
+    if (!fleetSearch.trim()) return fleet;
+    return fleet.filter(
       (vessel) =>
         matchesTurkishSearch(vessel.name, fleetSearch) ||
         matchesTurkishSearch(vessel.operator, fleetSearch) ||
@@ -166,6 +167,14 @@ export function MarineAisRadarModal({
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
                         {vessel.builtYear}
                       </span>
+                      {!isVesselVerified(vessel) && (
+                        <span
+                          className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40"
+                          title="Bu gemi kaydı bağımsız bir kaynakla doğrulanmadı."
+                        >
+                          doğrulanmadı
+                        </span>
+                      )}
                     </div>
                     <div className="text-[10px] font-mono text-slate-400 mt-0.5">
                       MMSI: <span className="text-cyan-400">{vessel.mmsi}</span> · {vessel.operator}

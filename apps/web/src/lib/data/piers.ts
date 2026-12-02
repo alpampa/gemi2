@@ -115,6 +115,32 @@ const PIER_ALIAS_INDEX: Map<string, string> = (() => {
     "maltepe": "Maltepe",
     "kartal": "Kartal",
     "sedefadasi": "Sedef Adası",
+    // --- 2026-12-02 resmî Şehir Hatları iskele dizininden eklenen adlar ---
+    // Kaynak: https://sehirhatlari.istanbul/tr/iskeleler (45 iskele)
+    // Bu adların koordinatı HENÜZ kayıtlı değildir; `pier-registry.ts`
+    // içinde `coordinates: "PENDING"` olarak izlenir. Tahmini koordinat yok.
+    "asiyan": "Aşiyan",
+    "anadolukavagi": "Anadolu Kavağı",
+    "ayvansaray": "Ayvansaray",
+    "balat": "Balat",
+    "barbaroshayrettinpasa": "Barbaros Hayrettin Paşa",
+    "beylerbeyi": "Beylerbeyi",
+    "eyupsultan": "Eyüpsultan",
+    "eyup": "Eyüpsultan",
+    "fener": "Fener",
+    "haskoy": "Hasköy",
+    "kasimpasa": "Kasımpaşa",
+    "kucuksu": "Küçüksu",
+    "pendik": "Pendik İDO",
+    "pendikido": "Pendik İDO",
+    "poyraz": "Poyraz",
+    "rumelikavagi": "Rumeli Kavağı",
+    "sutluce": "Sütlüce",
+    "tuzla": "Tuzla İDO",
+    "tuzlaido": "Tuzla İDO",
+    // Arabalı iskeleler ayrı tesistir; "Çubuklu"/"İstinye" ile BİRLEŞTİRİLMEZ.
+    "cubuklu(arabali)": "Çubuklu (Arabalı)",
+    "istinye(arabali)": "İstinye (Arabalı)",
   };
   for (const [alias, canonical] of Object.entries(extraAliases)) {
     if (!index.has(alias)) index.set(alias, canonical);

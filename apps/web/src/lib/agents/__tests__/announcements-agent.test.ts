@@ -117,6 +117,10 @@ describe("Şehir Hatları YENİ iptal formatı (17.10.2026 fixture — gerçek s
   });
 
   it("KULLANICI KURALI: iptal edilen ADALAR hatları kartlarda CANCELLED olur, çalışan hat olmaz", () => {
+    // NEDEN 30 sn: `matchAnnouncementToTrips` tüm resmî tarifeyi (855 sefer)
+    // tarar. 43 test dosyası paralel koşarken CPU çekişmesi altında 5 sn'lik
+    // varsayılan aşılıyor ve test YANLIŞ ALARM veriyor (tek başına ~7 sn).
+    // Süre artırmak doğrulamayı zayıflatmaz.
     const statusItem = parseSehirHatlariAnnouncements(html, ON_17_OCT)[0];
     const disruptions = matchAnnouncementToTrips(statusItem);
     expect(disruptions.length).toBeGreaterThan(20);
@@ -143,7 +147,7 @@ describe("Şehir Hatları YENİ iptal formatı (17.10.2026 fixture — gerçek s
     );
     expect(kabatas).toBeTruthy();
     expect(disruptions.some((d) => d.tripId === kabatas!.id)).toBe(false);
-  });
+  }, 30_000);
 });
 
 describe("Dentur duyuru ajanı (fixture)", () => {
