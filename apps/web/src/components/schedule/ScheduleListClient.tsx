@@ -58,9 +58,10 @@ import { IMMINENT_DEPARTURE_MS, FAST_TICK_THRESHOLD_MIN, SLOW_TICK_INTERVAL_MS }
 import { useAnnouncements } from "@/hooks/useAnnouncements";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 import { AnnouncementBanner } from "@/components/announcements/AnnouncementBanner";
-import { CancellationBoard } from "@/components/announcements/CancellationBoard";
+import { OperatorCancellationRows } from "@/components/announcements/OperatorCancellationRows";
+import { buildOperatorCancellationRows } from "@/lib/utils/cancellation-analysis";
+import { selectUnverifiedSources } from "@/lib/utils/announcement-source-status";
 import { ScheduleToolsSheet } from "@/components/schedule/ScheduleToolsSheet";
-import { MarqueeTicker } from "@/components/ui/MarqueeTicker";
 import { LastFerrySafeguardBanner } from "@/components/schedule/LastFerrySafeguardBanner";
 import { ServiceDataTrustBar, type SourceFreshnessMeta, type SelectedDayFilter } from "@/components/trust/ServiceDataTrustBar";
 import { getOperatorRecord, OPERATOR_REGISTRY } from "@/lib/data/operator-registry";
@@ -297,6 +298,7 @@ export function ScheduleListClient({
   useAnnouncements();
   const announcements = useAnnouncementStore((s) => s.announcements);
   const disruptions = useAnnouncementStore((s) => s.disruptions);
+  const coverage = useAnnouncementStore((s) => s.coverage);
 
   // AI 1: DOĞAL DİL ARAMA & AKILLI ASİSTAN
   const aiAnalysis = useMemo(() => {
@@ -784,6 +786,26 @@ export function ScheduleListClient({
     );
   }, [activeSchedulesWithDyn]);
 
+  /**
+   * Firma başına tek satır modeli. Kaynaklar:
+   *  - tarifede karşılığı olan kesin iptal seferler (disruption + tarife),
+   *  - doğrulanmış iptal duyuruları (uğrak / hat maddeleri),
+   *  - doğrulanamayan kaynaklar ("iptal yok" denmesin).
+   */
+  const cancellationRows = useMemo(() => {
+    return buildOperatorCancellationRows({
+      announcements,
+      cancelledTrips: cancelledTrips.map(({ schedule, dyn }) => ({
+        tripId: schedule.id,
+        departureTime: dyn.currentDepartureTime,
+        origin: schedule.origin,
+        destination: schedule.destination,
+        operator: schedule.operator,
+      })),
+      unverified: selectUnverifiedSources(coverage),
+    });
+  }, [announcements, cancelledTrips, coverage]);
+
   return (
     <>
       <AlarmManager schedules={dayFilteredSchedules} />
@@ -1198,44 +1220,8 @@ export function ScheduleListClient({
         </div>
       )}
 
-      {/* 4. KAYAN İPTAL SEFERLER DUYURU BANDI */}
-      {cancelledTrips.length > 0 && (
-        <div className="px-3 pt-1.5 animate-fadeIn">
-          <div
-            role="region"
-            aria-labelledby="cancelled-trips-heading"
-            className="py-1.5 px-3 rounded-xl bg-linear-to-r from-rose-600 via-rose-700 to-red-800 text-white shadow-sm flex items-center gap-2 overflow-hidden border border-rose-500"
-          >
-            <div className="flex items-center gap-1.5 shrink-0 bg-black/40 px-2 py-0.5 rounded-lg font-black text-[10px] tracking-wider uppercase border border-rose-400/50">
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-              <span id="cancelled-trips-heading">İPTAL SEFERLER</span>
-            </div>
-
-            <MarqueeTicker
-              speedPxPerSec={60}
-              className="text-xs font-bold text-white"
-            >
-              {cancelledTrips.map(({ schedule, dyn }, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1.5 bg-black/20 px-2 py-0.5 rounded-md">
-                  <span className="bg-white/15 px-1.5 py-px rounded text-[9.5px] font-black tracking-wide uppercase">
-                    {schedule.operator}
-                  </span>
-                  <span>🔴 {schedule.origin} → {schedule.destination}</span>
-                  <span className="font-mono">{dyn.currentDepartureTime}</span>
-                  <span className="text-amber-200">İPTAL</span>
-                </span>
-              ))}
-            </MarqueeTicker>
-          </div>
-        </div>
-      )}
-
-      {/* OKUNUR İPTAL LİSTESİ */}
-      <CancellationBoard
-        announcements={announcements}
-        disruptions={disruptions}
-        schedules={dayFilteredSchedules}
-      />
+      {/* FİRMA BAŞINA TEK İPTAL SATIRI — iptal yoksa hiç render edilmez */}
+      <OperatorCancellationRows rows={cancellationRows} />
 
       {/* AI 2: LODOS & METEOROLOJİ ERKEN TAHMİN BİLDİRİMİ */}
       {disruptionForecast.isPredictiveAlertActive && (

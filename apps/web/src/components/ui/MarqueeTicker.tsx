@@ -33,6 +33,13 @@ interface MarqueeTickerProps {
    * sıfırlar; verilirse tur yalnızca öğe değişince yeniden başlar.
    */
   cycleKey?: string | number;
+  /**
+   * Fareyle üzerine gelindiğinde veya klavye odağı içeri girdiğinde akışı
+   * duraklatır (WCAG 2.2.2: hareket eden içerik durdurulabilmeli). Duraklama
+   * sırasında tur sayacı da bekler; aksi hâlde akış donmuşken sıradaki öğeye
+   * atlanır ve kullanıcı okuduğu metni kaybeder.
+   */
+  pauseOnHover?: boolean;
 }
 
 /**
@@ -51,6 +58,7 @@ export function MarqueeTicker({
   onCycleEnd,
   fallbackCycleMs = 9000,
   cycleKey,
+  pauseOnHover = false,
 }: MarqueeTickerProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -69,6 +77,14 @@ export function MarqueeTicker({
    */
   const [scrollable, setScrollable] = useState(false);
   const [durationSec, setDurationSec] = useState(60);
+  /**
+   * Duraklatma: akış CSS ile durur, tur sayacı da API üzerinden bekletilir.
+   * `paused` render'ı tetikler (stil için), `cycleApiRef` effect içinde kurulan
+   * sayacı dışarıdan durdurup sürdürmeye yarar (effect yeniden kurulmaz).
+   */
+  const [paused, setPaused] = useState(false);
+  const cycleApiRef = useRef<{ pause: () => void; resume: () => void } | null>(null);
+  const pausedRef = useRef(false);
   // Tur sonu geri çağrısı her commit sonunda tazelenir (bayat closure yok);
   // ref yazımı render sırasında yapılamaz (React Compiler kuralı).
   const onCycleEndRef = useRef<(() => void) | undefined>(onCycleEnd);
@@ -89,16 +105,49 @@ export function MarqueeTicker({
 
     let cycleTimer: ReturnType<typeof setTimeout> | null = null;
     let cancelled = false;
+    /** Tur sayacı durumu; duraklatma sırasında kalan süre korunur. */
+    const cycle: {
+      remainingMs: number | null;
+      deadline: number | null;
+      shouldFlow: boolean;
+      durSec: number;
+    } = { remainingMs: null, deadline: null, shouldFlow: false, durSec: 0 };
+
+    const arm = (ms: number) => {
+      cycle.remainingMs = ms;
+      cycle.deadline = Date.now() + ms;
+      cycleTimer = setTimeout(fire, ms);
+    };
+
     /** Tur döngüsü: tam tur (akış) veya okuma süresi (sabit) sonunda bildirir
      *  ve bir sonraki turu kurar — üst bantta dönerli firma geçişi sağlar. */
-    const scheduleCycle = (shouldFlow: boolean, durSec: number) => {
+    function fire() {
+      if (cancelled) return;
+      cycleTimer = null;
+      cycle.remainingMs = null;
+      onCycleEndRef.current?.();
+      scheduleCycle(cycle.shouldFlow, cycle.durSec);
+    }
+
+    function scheduleCycle(shouldFlow: boolean, durSec: number) {
       if (cancelled || !onCycleEndRef.current) return;
-      const ms = shouldFlow ? durSec * 1000 + 350 : fallbackCycleMs;
-      cycleTimer = setTimeout(() => {
-        if (cancelled) return;
-        onCycleEndRef.current?.();
-        scheduleCycle(shouldFlow, durSec);
-      }, ms);
+      cycle.shouldFlow = shouldFlow;
+      cycle.durSec = durSec;
+      arm(shouldFlow ? durSec * 1000 + 350 : fallbackCycleMs);
+    }
+
+    cycleApiRef.current = {
+      pause() {
+        if (!cycleTimer) return;
+        clearTimeout(cycleTimer);
+        cycleTimer = null;
+        cycle.remainingMs =
+          cycle.deadline != null ? Math.max(0, cycle.deadline - Date.now()) : null;
+      },
+      resume() {
+        if (cancelled || cycleTimer || cycle.remainingMs == null) return;
+        arm(cycle.remainingMs);
+      },
     };
 
     const measure = () => {
@@ -120,6 +169,9 @@ export function MarqueeTicker({
       if (layout.flowing) setDurationSec(durSec);
       if (cycleTimer) clearTimeout(cycleTimer);
       scheduleCycle(layout.flowing, durSec);
+      // Ölçüm yeniden kurulduysa duraklatma durumu korunur (resize sırasında
+      // sayaç sessizce yeniden başlamasın).
+      if (pausedRef.current) cycleApiRef.current?.pause();
     };
 
     measure();
@@ -139,11 +191,38 @@ export function MarqueeTicker({
     return () => {
       cancelled = true;
       if (cycleTimer) clearTimeout(cycleTimer);
+      cycleApiRef.current = null;
       cancelAnimationFrame(raf);
       observer?.disconnect();
       window.removeEventListener("resize", measure);
     };
   }, [effectiveKey, speedPxPerSec, fallbackCycleMs]);
+
+  // Duraklatma durumu değişince sayaç da durur/sürer (effect yeniden kurulmaz).
+  useEffect(() => {
+    pausedRef.current = paused;
+    const api = cycleApiRef.current;
+    if (!api) return;
+    if (paused) api.pause();
+    else api.resume();
+  }, [paused]);
+
+  /**
+   * Fare/odak duraklatması. `pauseOnHover` kapalıysa hiçbir şey yapılmaz;
+   * dokunmatikte hover takılı kalmasın diye dokunmada da duraklar ve parmak
+   * kalkınca devam eder (mobilde metni okumak için).
+   */
+  const pauseHandlers = pauseOnHover
+    ? {
+        onMouseEnter: () => setPaused(true),
+        onMouseLeave: () => setPaused(false),
+        onFocusCapture: () => setPaused(true),
+        onBlurCapture: () => setPaused(false),
+        onTouchStart: () => setPaused(true),
+        onTouchEnd: () => setPaused(false),
+        onTouchCancel: () => setPaused(false),
+      }
+    : {};
 
   // Akış kapalıyken içerik taşıyorsa bölge klavyeyle kaydırılabilir olmalı.
   const keyboardScrollable = !flowing && scrollable;
@@ -151,6 +230,7 @@ export function MarqueeTicker({
   return (
     <div
       ref={outerRef}
+      {...pauseHandlers}
       role={ariaLabel ? "region" : keyboardScrollable ? "group" : undefined}
       aria-label={
         ariaLabel ?? (keyboardScrollable ? "Yatay kaydırılabilir içerik" : undefined)
@@ -177,7 +257,10 @@ export function MarqueeTicker({
         className={`flex w-max items-center ${flowing ? "animate-marquee" : ""}`}
         style={
           flowing
-            ? ({ "--marquee-duration": `${durationSec}s` } as CSSProperties)
+            ? ({
+                "--marquee-duration": `${durationSec}s`,
+                animationPlayState: paused ? "paused" : "running",
+              } as CSSProperties)
             : undefined
         }
       >

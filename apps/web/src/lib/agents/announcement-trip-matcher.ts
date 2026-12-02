@@ -102,6 +102,21 @@ function pierMentions(announcement: OperatorAnnouncement): string[] {
   return KNOWN_PIERS.filter((p) => norm.includes(normalizePierName(p)));
 }
 
+/**
+ * Bölge/tur adları TEK bir iskele değildir.
+ *
+ * NEDEN: "Boğaz Turu" iptali duyurulduğunda `pierMentions` "Boğaz"ı da iskele
+ * sanıp güzergâhında "Boğaz" geçen TÜM seferleri (437 kayıt) eşleştiriyordu.
+ * Bu kayıtlar UNCERTAIN olduğu için karta "iptal" yazmıyordu ama yükün
+ * neredeyse tamamı işe yaramaz eşleşmeydi ve Adalar istisnası devreye
+ * girdiğinde yanlış iptal riski taşıyordu.
+ */
+const REGION_TOKENS = new Set(["boğaz", "bogaz", "haliç", "halic", "adalar"]);
+
+function isRegionToken(name: string): boolean {
+  return REGION_TOKENS.has(normalizePierName(name).toLocaleLowerCase("tr"));
+}
+
 function timeMentions(announcement: OperatorAnnouncement): string[] {
   const text = `${announcement.title ?? ""} ${announcement.body ?? ""}`;
   return Array.from(new Set([...text.matchAll(TIME_RE_G)].map((m) => m[0])));
@@ -171,19 +186,53 @@ export function matchAnnouncementToTrips(
   // Hiç iskele bilgisi yoksa genel duyuru: seferleri işaretlemek spekülatiftir → boş
   if (piers.length === 0) return [];
 
+  /**
+   * Bölge adı ("Boğaz", "Haliç", "Adalar") tek başına sefer iptali kanıtı
+   * değildir. Somut iskele yoksa yalnızca "Adalar seferleri iptal" gibi açık
+   * bir metin varsa Adalar hattı kesin iptal sayılır; aksi hâlde eşleşme yok.
+   *
+   * İPTAL DIŞI duyurularda (ek sefer, tarife değişikliği) bölge adı hâlâ
+   * hattı belirtir: "Adalar Ek Seferi" gibi bir başlıkta somut iskele
+   * beklemek eşleşmeyi tamamen kaybettirir. Bu durumda eşleşme üretilir ama
+   * KESİN sayılmaz (confidence = UNCERTAIN); yalnızca açık "adalar ... iptal"
+   * metni varken kesinleşir.
+   */
+  const isCancellation = kind === "CANCELLED";
+  const concretePiers = piers.filter((p) => !isRegionToken(p));
+  if (concretePiers.length === 0) {
+    if (isCancellation && !explicitAdalarCancel) return [];
+    const broadAda = piers.some((p) => normalizePierName(p) === "adalar");
+    const broadHalic = piers.some((p) => normalizePierName(p) === "halic");
+    return candidates
+      .filter((trip) => {
+        if (broadAda && isIslandTrip(trip)) return true;
+        if (broadHalic && normalizePierName(trip.lineName ?? "").includes("halic")) {
+          return true;
+        }
+        return false;
+      })
+      .map((trip) => ({
+        operator: opName,
+        tripId: trip.id,
+        kind,
+        announcementTitle: announcement.title,
+        announcementId: announcement.id,
+        reason: announcement.body,
+        confidence:
+          explicitAdalarCancel && isIslandTrip(trip)
+            ? ("CONFIRMED" as const)
+            : ("UNCERTAIN" as const),
+      }));
+  }
+
   const tripsOnPier: { trip: (typeof candidates)[0]; score: number }[] = [];
 
   for (const trip of candidates) {
     const routeText = normalizePierName(`${trip.origin}|${trip.destination}|${trip.lineName ?? ""}`);
     let score = 0;
-    for (const p of piers) {
+    for (const p of concretePiers) {
       const pn = normalizePierName(p);
       if (routeText.includes(pn)) score += 2;
-    }
-    // "Adalar" geniş eşleşmesi
-    const broadAda = piers.some((p) => normalizePierName(p) === "adalar");
-    if (broadAda && (trip.category === "ADALAR" || normalizePierName(trip.origin).includes("ada") || normalizePierName(trip.destination).includes("ada"))) {
-      score += 1;
     }
     if (trip.lineName && normalizePierName(trip.lineName).includes("halic") && piers.some((p) => normalizePierName(p) === "halic")) {
       score += 2;

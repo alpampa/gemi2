@@ -7,7 +7,6 @@ import { MarqueeTicker } from "@/components/ui/MarqueeTicker";
 import { AnnouncementDetailSheet } from "@/components/announcements/AnnouncementDetailSheet";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
 import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
-import { buildCancellationBulletin } from "@/lib/utils/announcement-bulletin";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 
 interface AnnouncementBannerProps {
@@ -45,24 +44,23 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
   // olarak işaretlenir — yolcuya kesin güncel bilgi gibi sunulmaz.
   const sourceHealth = useAnnouncementStore((s) => s.sourceHealth);
 
-  // KULLANICI KURALI: Duyuru bandında YALNIZCA doğrulanmış, güncel ve gerçek İPTAL seferleri gösterilir.
-  // Tarife değişimi, mehtap turu, genel bilgilendirme vb. haberler kesinlikle gösterilmez.
+  // KULLANICI KURALI: İptal duyuruları artık firma başına TEK satırda
+  // (`OperatorCancellationRows`) gösterilir. Bu üst bant yalnızca iptal DIŞI
+  // duyuruları (tarife değişikliği, ek sefer, bilgilendirme) taşır; böylece
+  // aynı iptal metni iki yerde tekrarlanmaz (K1).
   const activeList = announcements.filter((a) => {
     if (!a.sourceVerified || !isAnnouncementCurrent(a)) return false;
-    if (a.type !== "CANCELLATION" && a.type !== "CANCELLED_TRIPS") return false;
-    const text = `${a.title || ""} ${a.body || ""}`.toLocaleLowerCase("tr-TR");
-    if (text.includes("bulunmamaktadır") || text.includes("bulunmamaktadir")) return false;
-    return text.includes("iptal") || text.includes("yapılamamakta") || text.includes("yapilamamakta");
+    if (a.type === "CANCELLATION" || a.type === "CANCELLED_TRIPS") return false;
+    return Boolean(a.title || a.body);
   });
-
-  const hasCancellation = activeList.length > 0;
 
   if (activeList.length === 0) return null;
 
   const currentItem = activeList[currentIndex % activeList.length] || activeList[0];
-  const tone = TYPE_META[currentItem.type]?.tone ?? "danger";
-  // KULLANICI KURALI: metnin BAŞINDA tarih, ardından iptal edilen seferler.
-  const bulletin = buildCancellationBulletin(currentItem);
+  const tone = TYPE_META[currentItem.type]?.tone ?? "notice";
+  // İptal duyurusu bu bantta gösterilmediği için "danger" tonu artık oluşmaz;
+  // koşullar tek yerde okunsun diye değişkende tutulur.
+  const hasCancellation = tone === "danger";
   const currentHealth = sourceHealth.find((h) => h.operator === currentItem.operator);
   const sourceUnreachable = currentHealth?.status === "UNREACHABLE";
 
@@ -179,22 +177,13 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
                   ? "text-rose-700 dark:text-rose-200 font-bold"
                   : "text-slate-800 dark:text-slate-200"
               }`}
-              title={bulletin.text}
+              title={currentItem.title}
             >
-              {/* İptal duyurusu: "TARİH · FİRMA · Sebep · İptal: ..." tek satır */}
-              {hasCancellation ? (
-                <span className="text-rose-700 dark:text-rose-100 font-extrabold">
-                  {bulletin.oneLine}
+              <span>{currentItem.title}</span>
+              {currentItem.body && (
+                <span className="opacity-80 text-[10.5px]">
+                  — {currentItem.body}
                 </span>
-              ) : (
-                <>
-                  <span>{currentItem.title}</span>
-                  {currentItem.body && (
-                    <span className="opacity-80 text-[10.5px]">
-                      — {currentItem.body}
-                    </span>
-                  )}
-                </>
               )}
               <Info size={10} className="shrink-0 opacity-60 ml-0.5" aria-hidden />
               {/* ERİŞİLEBİLİRLİK: aria-label kaldırıldı (WCAG 2.5.3 — görünen metin

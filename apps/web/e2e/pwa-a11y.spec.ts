@@ -44,7 +44,7 @@ test("Apple touch icon mevcut ve PNG", async ({ request }) => {
   expect(res.headers()["content-type"]).toContain("image/png");
 });
 
-for (const path of ["/", "/profile"]) {
+for (const path of ["/", "/profile", "/iptaller/sehir-hatlari"]) {
   test(`axe: ${path} serious/critical ihlal yok`, async ({ page }) => {
     // Ana sayfa ~17.6k DOM düğümü içeriyor; axe taraması CPU'ya duyarlı ve
     // paralel koşuda 30 sn varsayılanı aşabiliyor. Bu test yalnızca "serious/
