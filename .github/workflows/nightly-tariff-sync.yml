@@ -53,6 +53,18 @@ jobs:
         continue-on-error: true
         run: GENERATE_ANNOUNCEMENTS=1 npx vitest run src/lib/agents/__tests__/generate-announcements.test.ts
 
+      # 2b. FİRMA BAZLI TARAMA DURUMU
+      #
+      # NEDEN: 2026-11-29'da Şehir Hatları kaynağı aylarca HTTP 403 döndü ama
+      # üretici "kısmi başarı" ile yeşil kaldığı için bu hiç görünmedi; eksiklik
+      # kullanıcı bildirinceye kadar fark edilmedi. Özet + ::warning:: ile her
+      # gece görünür olur. Engel kaynak tarafındaysa iş KIRMIZIYA çevrilmez
+      # (kalıcı kırmızı gerçek regresyonları gizler); veri uydurulmaz.
+      - name: Duyuru kaynak durumunu raporla
+        if: always()
+        continue-on-error: true
+        run: npm run report:announcements
+
       # 3. Değişiklik olup olmadığını git diff üzerinden kontrol et
       - name: Değişiklik var mı kontrol et
         id: diff

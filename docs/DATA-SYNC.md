@@ -88,6 +88,9 @@ sayfaların erişim tarihi), Dentur (JSON `generatedAt`).
   isteği reddetti (HTTP 403)"), son deneme saati ve resmî site bağlantısı ile
   "Doğrulanamadı" bloğu gösterilir. Başarısız kaynak 5 dakika boyunca
   yeniden denenmez (`live-scan-cache`), böylece her istemci yoklamasında
-  10-16 sn'lik proxy beklemesi oluşmaz.
+  10-16 sn'lik proxy beklemesi oluşmaz. Gecelik iş akışı firma bazlı durumu
+  özetler (`npm run report:announcements`).
+  Ayrıntılı kaynak incelemesi ve İBB'ye gönderilecek talep metni:
+  `docs/OFFICIAL-DATA-REQUEST.md`.
 - Kalıcı depo (KV) ve dakikalık izlemeye yönelik barındırma kararları kullanıcıda
   (bkz. DUZELTME_RAPORU.md, Faz 3.4).
