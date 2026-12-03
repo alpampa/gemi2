@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:22:33.137Z",
+  "generatedAt": "2026-12-03T15:31:17.292Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 557,
+      "latencyMs": 1033,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 453,
+      "latencyMs": 1200,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
-      "latencyMs": 586,
+      "latencyMs": 708,
       "via": "direct",
       "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 29.11.2026, 4 gün önce."
     },
@@ -32,15 +32,15 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 1,
-      "latencyMs": 356,
+      "latencyMs": 348,
       "via": "direct"
     },
     {
       "operator": "İDO",
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
-      "announcementCount": 69,
-      "latencyMs": 414,
+      "announcementCount": 68,
+      "latencyMs": 480,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-03T15:22:32.455Z",
+      "fetchedAt": "2026-12-03T15:31:15.821Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-03T15:22:32.455Z",
+      "fetchedAt": "2026-12-03T15:31:15.821Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,7 +295,7 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-03T15:22:32.455Z",
+      "fetchedAt": "2026-12-03T15:31:15.821Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": [
         {
@@ -313,7 +313,7 @@
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-03T15:22:32.455Z",
+      "fetchedAt": "2026-12-03T15:31:15.821Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
@@ -414,23 +414,9 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-03T15:22:32.455Z",
+      "fetchedAt": "2026-12-03T15:31:15.821Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
-        {
-          "id": "ido-cancel_voyage-03122026-1830-bursaarmutluyenikapikadikoykabatas031220261830",
-          "operator": "İDO",
-          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 03.12.2026 18:30",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 03.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:30"
-          ],
-          "publishedAt": "03.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
         {
           "id": "ido-cancel_voyage-04122026-0745-bandirmayenikapikadikoy041220260745",
           "operator": "İDO",
