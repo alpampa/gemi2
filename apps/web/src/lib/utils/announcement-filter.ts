@@ -37,14 +37,31 @@ export function extractTrDate(value?: string): string | undefined {
 }
 
 /**
+ * SÜREGELEN DURUM BAYATLIK SINIRI (gün).
+ *
+ * Durum akışları (`ongoing`) son değişiklik damgasını taşır. Damga bugün
+ * olmasa bile kaynak "iptal" diyorsa gösterilir; ama günlerce güncellenmemiş
+ * bir durum akışına sonsuz güvenilmez. 7 gün, kaynağın kendi ritmini (neredeyse
+ * her gün güncelleniyor) fazlasıyla aşan bir sınırdır.
+ */
+export const ONGOING_STATUS_MAX_AGE_DAYS = 7;
+
+/**
  * Duyurunun güncel olup olmadığını belirler.
  * HAYATİ KURAL: İptal duyuruları (CANCELLATION / CANCELLED_TRIPS) yalnızca
  * açık bir yayın tarihine (publishedAt) sahipse VE bu tarih BUGÜNÜN İstanbul
  * tarihine (curKey) eşitse geçerli sayılır. Tarihsiz veya geçmiş tarihli
  * hiçbir iptal duyurusu kabul edilmez.
+ *
+ * İSTİSNA — süregelen durum (`ongoing`): kaynak bir OLAY değil DURUM
+ * yayımlıyorsa (hat hâlâ "iptal"), damga son değişiklik anıdır. Bu durumda
+ * "bugün" şartı yerine `ONGOING_STATUS_MAX_AGE_DAYS` sınırı uygulanır.
  */
 export function isAnnouncementCurrent(
-  announcement: Pick<OperatorAnnouncement, "title" | "body" | "type" | "publishedAt">,
+  announcement: Pick<
+    OperatorAnnouncement,
+    "title" | "body" | "type" | "publishedAt" | "ongoing"
+  >,
   nowMs: number = Date.now()
 ): boolean {
   const text = `${announcement.title || ""} ${announcement.body || ""}`.toLowerCase();
@@ -69,6 +86,11 @@ export function isAnnouncementCurrent(
 
     if (!pubKey) {
       if (isCancelType) return false;
+    } else if (announcement.ongoing) {
+      // Durum bildirimi: damga "son değişiklik"tir. Gelecekte olamaz, çok
+      // eskiyemez. Kaynak hâlâ "iptal" dediği için tarih eşitliği aranmaz.
+      const ageDays = curDayIndex - dateKeyToDayIndex(pubKey);
+      if (ageDays < 0 || ageDays > ONGOING_STATUS_MAX_AGE_DAYS) return false;
     } else {
       const diffDays = curDayIndex - dateKeyToDayIndex(pubKey);
       if (isCancelType) {

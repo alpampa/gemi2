@@ -335,8 +335,15 @@ export function parseMaviMarmaraStatusFeed(
     .filter(Boolean);
   const lines = cancelled.map(([key]) => MM_ROUTE_LABELS[key]);
   const isToday = feedTrDate === toTrDate(nowMs);
-  const ageText = isToday ? "" : `(kaynak damgası ${feedTrDate}; bugüne ait doğrulanmış bilgi değil)`;
-  const body = [...notes, "İptal Seferler:", ...lines, ...(ageText ? [ageText] : [])].join("\n");
+  /**
+   * NEDEN TARİH YAZILIYOR: kayıt süregelen bir DURUM bildirimidir (`ongoing`).
+   * Kaynak "son güncelleme" damgası dışında bir tarih vermiyor; bu damgayı
+   * gizlemek yolcuyu iptalin ne zaman bildirildiği konusunda kör bırakır.
+   */
+  const statusNote = isToday
+    ? `Kaynak durum akışı (son güncelleme: ${feedTrDate}).`
+    : `Kaynak durum akışı bu hatları hâlâ "iptal" gösteriyor (son güncelleme: ${feedTrDate}).`;
+  const body = [...notes, "İptal Seferler:", ...lines, statusNote].join("\n");
 
   return [
     {
@@ -347,6 +354,12 @@ export function parseMaviMarmaraStatusFeed(
       type: "CANCELLED_TRIPS",
       publishedAt: feedTrDate,
       publishedAtSource: "SOURCE",
+      /**
+       * Bu bir OLAY değil DURUM bildirimi: kaynak hâlâ `cancelled` diyor.
+       * Bu yüzden "bugün damgası" aranmaz; damga son güncelleme anıdır ve
+       * `ONGOING_STATUS_MAX_AGE_DAYS` sınırı içinde geçerlidir.
+       */
+      ongoing: true,
       sourceUrl: "https://mavimarmara.net/",
       sourceVerified: true,
     },
@@ -593,6 +606,12 @@ export interface AnnouncementChannel {
    */
   emptyReason?: (text: string, nowMs?: number) => string | undefined;
   /**
+   * Kanal okundu ve sonuç ürettiğinde de taşınması gereken not (ör. durum
+   * akışının "son güncelleme" damgası). Kullanıcı "ne zaman bildirildi"
+   * sorusunun cevabını görebilmeli.
+   */
+  statusNote?: (text: string, nowMs?: number) => string | undefined;
+  /**
    * true → boş sonuç "iptal yok" DEĞİLDİR. `emptyReason` doluysa kanal
    * doğrulanamadı sayılır (FAILED) ve arayüz "iptal yok" demez.
    */
@@ -647,6 +666,48 @@ function isIdoAnnouncementFeed(text: string): boolean {
  * "iptal yok" değil "elimizde bugüne ait doğrulanmış bilgi yok" demektir.
  * Yolcuya sessizce "iptal yok" demek yerine nedenini söylüyoruz.
  */
+/**
+ * Mavi Marmara durum akışı OKUNDUĞUNDA taşınacak not: kaynak hâlâ "iptal"
+ * diyorsa bilgi yayımlanır, ama "son güncelleme" damgası gizlenmez. Yolcu
+ * iptalin ne zaman bildirildiğini görebilmeli.
+ */
+function maviMarmaraStatusNote(
+  raw: string,
+  nowMs: number = Date.now()
+): string | undefined {
+  const feed = parseJsonLoose<{
+    updated_at?: unknown;
+    updatedAt?: unknown;
+    routes?: Record<string, { status?: unknown }>;
+  }>(raw);
+  const routes = feed?.routes;
+  if (!routes || typeof routes !== "object") return undefined;
+
+  const cancelled = Object.entries(routes).filter(([, row]) => row?.status === "cancelled");
+  if (cancelled.length === 0) return undefined;
+
+  const rawTs =
+    typeof feed?.updated_at === "string"
+      ? feed.updated_at
+      : typeof feed?.updatedAt === "string"
+        ? feed.updatedAt
+        : "";
+  const parsedMs = rawTs ? Date.parse(rawTs) : Number.NaN;
+  const feedTrDate = !Number.isNaN(parsedMs) ? toTrDate(parsedMs) : extractTrDate(rawTs);
+  if (!feedTrDate) return undefined;
+
+  const lines = cancelled.map(([key]) => MM_ROUTE_LABELS[key] ?? key).join(", ");
+  const ageDays = Number.isFinite(parsedMs)
+    ? Math.floor((nowMs - parsedMs) / 86_400_000)
+    : null;
+  const ageText = ageDays === null ? "" : `, ${ageDays} gün önce`;
+
+  return (
+    `Durum akışı ${lines} hatlarını "iptal" gösteriyor; kaynağın son güncellemesi ` +
+    `${feedTrDate}${ageText}.`
+  );
+}
+
 function maviMarmaraStaleReason(
   raw: string,
   nowMs: number = Date.now()
@@ -721,13 +782,15 @@ export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
         parser: parseMaviMarmaraStatusFeed,
         validate: isMaviMarmaraFeed,
         /*
-         * BOŞ SONUÇ GÜVENİLİR DEĞİL: durum akışı hat bazında "cancelled"
-         * diyorsa ama akışın kendi `updated_at` damgası bugün değilse, bu bir
-         * "iptal yok" bilgisi değildir; bayat/çelişkili bir durumdur. Boş
-         * sonucu "taranmış, iptal yok" diye raporlamak sessiz yalandır.
+         * SÜREGELEN DURUM: akış hat bazında `cancelled` diyorsa bu bir "iptal
+         * yok" bilgisi DEĞİLDİR. Kayıt, kaynağın kendi son-güncelleme damgasıyla
+         * yayımlanır (`ongoing`); "bugün" şartı yerine 7 günlük bayatlık sınırı
+         * uygulanır. Sınır aşılırsa boş sonuç "doğrulanamadı" sayılır —
+         * sessizce "iptal yok" denmez.
          */
         emptyIsUnverified: true,
         emptyReason: maviMarmaraStaleReason,
+        statusNote: maviMarmaraStatusNote,
       },
     ],
   },
@@ -960,6 +1023,8 @@ export async function scrapeAllAnnouncements(options?: {
         const channelErrors: string[] = [];
         /** Boş/geçersiz sonuç nedenleri — "iptal yok" demeden önce kanıt. */
         const unverifiedReasons: string[] = [];
+        /** Kanalın taşıdığı bilgi notları (ör. durum akışı son güncelleme anı). */
+        const channelNotes: string[] = [];
         let via: "direct" | undefined;
 
         channelResults.forEach((result) => {
@@ -970,6 +1035,8 @@ export async function scrapeAllAnnouncements(options?: {
           }
           const { channel, text, announcements: parsed, via: channelVia } = result.value;
           via = channelVia;
+          const note = channel.statusNote?.(text, nowMs);
+          if (note) channelNotes.push(note);
           for (const a of parsed) {
             if (seen.has(a.id)) continue;
             seen.add(a.id);
@@ -997,7 +1064,7 @@ export async function scrapeAllAnnouncements(options?: {
           }
         }
         await enrichCancellationBodies(announcements, nowMs);
-        return { source, announcements, via, channelErrors, unverifiedReasons };
+        return { source, announcements, via, channelErrors, unverifiedReasons, channelNotes };
       } finally {
         latencies.set(source.operator, Date.now() - started);
       }
@@ -1007,7 +1074,7 @@ export async function scrapeAllAnnouncements(options?: {
   settled.forEach((result, idx) => {
     const source = sources[idx];
     if (result.status === "fulfilled") {
-      const { announcements, via, channelErrors, unverifiedReasons } = result.value;
+      const { announcements, via, channelErrors, unverifiedReasons, channelNotes } = result.value;
       const anyChannelWorked = channelErrors.length < source.channels.length;
 
       if (!anyChannelWorked) {
@@ -1057,8 +1124,11 @@ export async function scrapeAllAnnouncements(options?: {
         announcementCount: announcements.length,
         latencyMs: latencies.get(source.operator),
         via,
-        // Kısmi kanal hatası sessizce yutulmaz: notta görünür.
-        ...(channelErrors.length > 0 ? { note: channelErrors.join(" | ") } : {}),
+        // Kısmi kanal hatası veya kanal bilgi notu sessizce yutulmaz.
+        ...(() => {
+          const notes = [...channelNotes, ...channelErrors];
+          return notes.length > 0 ? { note: notes.join(" | ") } : {};
+        })(),
       });
     } else {
       const error = result.reason?.message || String(result.reason);

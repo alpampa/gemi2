@@ -198,8 +198,14 @@ export async function GET() {
 
     // KESİN KURAL: Yalnızca BUGÜNÜN (todayTr) resmî kaynak tarihli (publishedAtSource === "SOURCE")
     // ve gerçekten iptal bildiren duyurular kabul edilir.
+    //
+    // İSTİSNA — `ongoing` (süregelen durum): hat bazında CANLI DURUM yayımlayan
+    // kaynaklar (Mavi Marmara feed.json) bir olay değil durum bildirir. Kaynak
+    // hâlâ `cancelled` diyorsa bilgi geçerlidir; "bugün damgası yok" diye
+    // gizlemek firmanın açıkça yazdığı iptali yok saymak olur. Bayatlık sınırı
+    // `isAnnouncementCurrent` içinde (ONGOING_STATUS_MAX_AGE_DAYS) uygulanır.
     const announcements = rawAnnouncements.filter((a) => {
-      if (a.publishedAt !== todayTr) return false;
+      if (!a.ongoing && a.publishedAt !== todayTr) return false;
       if (a.publishedAtSource && a.publishedAtSource !== "SOURCE") return false;
       if (!isAnnouncementCurrent(a)) return false;
       if (a.type !== "CANCELLATION" && a.type !== "CANCELLED_TRIPS") return false;

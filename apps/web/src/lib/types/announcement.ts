@@ -27,6 +27,19 @@ export interface OperatorAnnouncement {
    *    gösterilmez (bayat iptal 00:00'dan sonra kalmaz).
    */
   publishedAtSource?: "SOURCE" | "SCAN_DAY";
+  /**
+   * SÜREGELEN DURUM BİLDİRİMİ (olay değil, durum).
+   *
+   * Bazı kaynaklar tek seferlik duyuru değil, hat bazında CANLI DURUM yayımlar
+   * (ör. Mavi Marmara `durum.mavimarmara.net/feed.json`: `status: cancelled`).
+   * Bu kaynaklarda `publishedAt` "son DEĞİŞİKLİK" anıdır, iptalin olay tarihi
+   * değil. Kaynak hâlâ "iptal" diyorsa bilgi geçerlidir; "bugün damgası yok"
+   * diye gizlemek, firmanın açıkça yazdığı iptali yok saymak olur.
+   *
+   * GÜVENLİK SINIRI: bu muafiyet sonsuz değildir; `ONGOING_STATUS_MAX_AGE_DAYS`
+   * aşılırsa kayıt yine yayımlanmaz.
+   */
+  ongoing?: boolean;
   sourceUrl: string;
   /** Canlı çekimde görülen flag (uydurma değil, kaynaktan geliyor) */
   sourceVerified: boolean;

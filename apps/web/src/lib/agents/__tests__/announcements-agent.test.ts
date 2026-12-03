@@ -22,6 +22,7 @@ import {
   extractCancelledRouteChains,
 } from "@/lib/agents/announcement-trip-matcher";
 import { compareSnapshots, computeFingerprint, buildSnapshotState } from "@/lib/agents/scraper-agent";
+import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 import { OFFICIAL_SCHEDULES_DATA } from "@/lib/data/official-schedules";
 import { OPERATOR_REGISTRY } from "@/lib/data/operator-registry";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
@@ -242,16 +243,18 @@ describe("Mavi Marmara duyuru ajanı (durum.mavimarmara.net feed.json fixture)",
     expect(parseMaviMarmaraStatusFeed("", ON_17_OCT)).toHaveLength(0);
   });
 
-  it("bayat akış: 'iptal' bilgisi GİZLENMEZ ama bugünün iptali sayılmaz", async () => {
-    // Regresyon: feed `updated_at` bugün değilse `[]` dönülüyordu; resmî
-    // kaynağın "cancelled" dediği hatlar tamamen kayboluyor ve arayüzde
-    // sessizce "iptal yok" görünüyordu.
-    // 17.10.2026'dan bakıldığında feed damgası 16.10.2026'dır → bayat.
+  it("bayat damgalı akış: 'iptal' bilgisi GİZLENMEZ, kaynağın kendi tarihiyle yayımlanır", async () => {
+    // KULLANICI KURALI: Mavi Marmara feed'i açıkça `cancelled` diyor. Damga
+    // 16.10.2026 (dün) olduğu için kaydı gizlemek, firmanın yazdığı iptali yok
+    // saymak olur. Kayıt kendi damgasıyla ve "süregelen durum" (`ongoing`)
+    // olarak yayımlanır; 7 günlük sınır içindedir.
+    // 17.10.2026'dan bakıldığında feed damgası 16.10.2026'dır.
     const anns = parseMaviMarmaraStatusFeed(feed, ON_17_OCT);
     expect(anns).toHaveLength(1);
     expect(anns[0].publishedAt).toBe("16.10.2026");
+    expect(anns[0].ongoing).toBe(true);
     // Bugüne damgalanmadı: kaynağın kendi tarihi korunur.
-    expect(anns[0].body).toContain("bugüne ait doğrulanmış bilgi değil");
+    expect(anns[0].body).toContain("son güncelleme: 16.10.2026");
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
@@ -265,14 +268,25 @@ describe("Mavi Marmara duyuru ajanı (durum.mavimarmara.net feed.json fixture)",
         nowMs: ON_17_OCT,
       });
       const mm = coverage.find((c) => c.operator === "Mavi Marmara");
-      // Sessiz "SCANNED, 0 iptal" YOK: doğrulanamadı olarak raporlanır.
-      expect(mm?.status).toBe("FAILED");
-      expect(mm?.error).toContain("Beşiktaş-Kabataş");
-      expect(mm?.error).toContain("16.10.2026");
-      expect(snapshots).toHaveLength(0);
+      // Artık "doğrulanamadı" DEĞİL: kaynak okundu ve iptali açıkça yazıyor.
+      expect(mm?.status).toBe("SCANNED");
+      expect(mm?.note).toContain("Beşiktaş-Kabataş");
+      expect(mm?.note).toContain("16.10.2026");
+      expect(snapshots).toHaveLength(1);
+      expect(snapshots[0].announcements).toHaveLength(1);
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it("7 günden eski durum akışı yayımlanmaz (sonsuz güven yok)", async () => {
+    // Feed damgası 16.10.2026; 24.10.2026'da 8 gün geçmiş olur → güvenilmez.
+    const ON_24_OCT = new Date(2026, 9, 24, 12, 0).getTime();
+    const anns = parseMaviMarmaraStatusFeed(feed, ON_24_OCT);
+    // Kayıt yine üretilir (kaynak ne diyorsa o) ama "güncel" sayılmaz.
+    expect(anns).toHaveLength(1);
+    expect(isAnnouncementCurrent(anns[0], ON_24_OCT)).toBe(false);
+    expect(isAnnouncementCurrent(anns[0], ON_17_OCT)).toBe(true);
   });
 });
 
