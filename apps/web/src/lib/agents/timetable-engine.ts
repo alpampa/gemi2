@@ -3,7 +3,8 @@ import type { ScheduleCardDto, SchedulesResponse, TripStatus } from '@/lib/types
 import { getOfficialRouteFare } from '@/lib/data/official-fares';
 import { selfHealTripRecord } from '@/lib/agents/self-healing-engine';
 import { checkTurkishHoliday } from '@/lib/utils/holiday-calendar';
-import { getIstanbulParts, istanbulIsoFor, compareHhmm, nightRolloverDayOffset } from '@/lib/utils/istanbul-time';
+import { getIstanbulParts, istanbulIsoFor, nightRolloverDayOffset } from '@/lib/utils/istanbul-time';
+import { sanitizeTripTiming } from '@/lib/utils/timetable-integrity';
 import { normalizePierName } from '@/lib/data/piers';
 import { resolveTripFreshness } from '@/lib/utils/data-freshness';
 
@@ -126,9 +127,10 @@ export async function getLiveOrOfficialSchedules(options?: {
   // 1. Sanitize: veri kaynağındaki bozuk kayıtları temizle
   //   - departureTime "HH:mm" formatında değilse kayıt atlanır
   //   - origin/destination placeholder metin taşıyorsa atlanır (örn: "Sadece Hafta İçi...")
-  //   - varış < kalkış ve kalkış 17:00'den önceyse veri hatasıdır: resmî varış
-  //     temizlenir; selfHealTripRecord yalnızca "tahmini" alanı işaretler.
-  //     17:00 sonrası kalkışta bu gece yarısını aşan gerçek seferdir, korunur.
+  //   - varış/durak saatleri mantık denetiminden geçer (lib/utils/timetable-integrity):
+  //     varış kalkıştan önceyse veya duraklar geriye gidiyorsa o alan YAYIMLANMAZ.
+  //     Eski "17:00'den sonraysa gece yarısıdır" varsayımı kaldırıldı; saat
+  //     tahmini yapılmaz, "doğrulanamadı" denir.
   const sanitizedTrips: RawOfficialTrip[] = OFFICIAL_SCHEDULES_DATA
     .filter(trip => /^\d{2}:\d{2}$/.test(trip.departureTime))
     .filter(trip =>
@@ -149,17 +151,18 @@ export async function getLiveOrOfficialSchedules(options?: {
         .filter(
           st => st.name.trim() !== canonOrigin.trim() && st.name.trim() !== canonDestination.trim()
         );
-      const depHour = parseInt(trip.departureTime.slice(0, 2), 10);
-      const hasBadArrival =
-        !!trip.arrivalTime &&
-        /^\d{2}:\d{2}$/.test(trip.arrivalTime) &&
-        compareHhmm(trip.arrivalTime, trip.departureTime) < 0 &&
-        depHour < 17;
+      const timing = sanitizeTripTiming({
+        departureTime: trip.departureTime,
+        arrivalTime: trip.arrivalTime,
+        stops: cleanedStops && cleanedStops.length > 0 ? cleanedStops : undefined,
+      });
       return {
-        ...(hasBadArrival ? { ...trip, arrivalTime: undefined } : trip),
+        ...trip,
+        arrivalTime: timing.arrivalTime,
+        stops: timing.stops,
+        stopsUnverified: timing.stopsUnverified ?? trip.stopsUnverified,
         origin: canonOrigin,
         destination: canonDestination,
-        stops: cleanedStops && cleanedStops.length > 0 ? cleanedStops : undefined
       };
     });
 
@@ -247,6 +250,7 @@ export async function getLiveOrOfficialSchedules(options?: {
       progress,
       category: trip.category || (trip.destination.includes('ada') || trip.origin.includes('ada') || trip.destination === 'Büyükada' || trip.origin === 'Büyükada' ? 'ADALAR' : 'BOGAZ'),
       stops: trip.stops && trip.stops.length > 0 ? trip.stops : undefined,
+      stopsUnverified: trip.stopsUnverified || undefined,
       arrivalTime: trip.arrivalTime,
       derivedArrivalTime: trip.derivedArrivalTime,
       arrivalSource: trip.arrivalSource ?? (trip.arrivalTime ? "official" : "unknown"),

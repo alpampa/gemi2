@@ -192,6 +192,7 @@ export function FavoritesAlarmsView({ schedules, serverTimeIso, onNavigateToSche
                   priceSource={schedule.priceSource}
                   progress={schedule.progress}
                   stops={schedule.stops}
+                  stopsUnverified={schedule.stopsUnverified}
                   arrivalTime={schedule.arrivalTime}
                   derivedArrivalTime={schedule.derivedArrivalTime}
                   arrivalSource={schedule.arrivalSource}

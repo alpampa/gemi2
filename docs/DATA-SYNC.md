@@ -81,6 +81,14 @@ Kurallar:
   ve seçili tarihin gerçek gününe göre filtre uygulanır. "Hafta içi yalnızca
   Cuma" ifadesi Pazartesi–Perşembe günlerinde sefer göstermez; listede olmayan
   gün için uydurma sefer üretilmez, boş sonuç ve gün açıklaması gösterilir.
+- **Zaman tutarlılığı** (`lib/utils/timetable-integrity.ts`): varış saati
+  kalkıştan sonra ve makul sürede olmak zorundadır; duraklar kesin artan sırada
+  ve varıştan önce gelmelidir. Kaynak tablosunda sütun kayması olabiliyor
+  (örn. Karaköy→Üsküdar 07:15 → 07:00 veya Karaköy→Kadıköy 18:25 varış 18:55
+  iken Bostancı durağı 19:25). Böyle bir alan **tahminle düzeltilmez**:
+  varış yayımlanmaz, durak listesi `stopsUnverified` ile işaretlenip gizlenir
+  ve arayüz "doğrulanamadı" der. `npm run validate:data` bu kuralı kapı olarak
+  uygular; zaman mantığı bozuk kayıtla yayına çıkılamaz.
 - Turyol hem İstanbul içi hem İstanbul dışı çalıştığı için `operator-registry`
   içinde `alsoCategories: ["DIS_HATLAR"]` taşır; firma iki bölümde de kendi
   tarifesiyle görünür. Aynı sefer iki kategoriye kopyalanmaz.

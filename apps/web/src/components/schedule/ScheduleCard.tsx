@@ -44,6 +44,8 @@ export interface ScheduleCardProps {
   priceSource?: "official-operator" | "official-fare-table" | "unknown";
   progress: number;
   stops?: { name: string; time: string }[];
+  /** Kaynakta durak listesi vardı ama saat sırası tutarsızdı; yayımlanmadı. */
+  stopsUnverified?: boolean;
   arrivalTime?: string;
   derivedArrivalTime?: string;
   arrivalSource?: "official" | "derived" | "unknown";
@@ -633,7 +635,11 @@ export function ScheduleCard(props: ScheduleCardProps) {
             <span className="hidden sm:inline text-slate-300 dark:text-slate-600 font-bold">•</span>
 
             <span className="text-slate-600 dark:text-slate-300 text-[10px] font-semibold shrink-0">
-              {isDirect ? t("direct") : `${props.stops?.length} ${t("stops")}`}
+              {props.stopsUnverified
+                ? "Duraklar doğrulanamadı"
+                : isDirect
+                ? t("direct")
+                : `${props.stops?.length} ${t("stops")}`}
             </span>
 
             {isNightTrip && !isCancelled && (
@@ -694,7 +700,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
       )}
 
       {/* 2. YEDEK GÜZERGAH ŞERİDİ */}
-      {!props.isCompact && (!props.stops || props.stops.length === 0) && dynState.activeChain && dynState.activeChain.length > 1 && (
+      {!props.isCompact && !props.stopsUnverified && (!props.stops || props.stops.length === 0) && dynState.activeChain && dynState.activeChain.length > 1 && (
         <div className="w-full pt-1.5 mt-0.5 border-t border-slate-100 dark:border-slate-800/80">
           <div className="flex flex-wrap items-center gap-1 text-[11px]">
             <span className="text-[9.5px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 mr-0.5">

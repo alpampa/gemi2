@@ -1336,6 +1336,7 @@ export function ScheduleListClient({
                       priceSource={schedule.priceSource}
                       progress={schedule.progress}
                       stops={schedule.stops}
+                      stopsUnverified={schedule.stopsUnverified}
                       arrivalTime={schedule.arrivalTime}
                       derivedArrivalTime={schedule.derivedArrivalTime}
                       arrivalSource={schedule.arrivalSource}

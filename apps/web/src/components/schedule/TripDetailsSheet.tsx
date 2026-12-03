@@ -17,6 +17,7 @@ import {
   Car,
   Compass,
   AlertOctagon,
+  AlertTriangle,
   Anchor,
   ShieldCheck,
   Ticket,
@@ -130,6 +131,9 @@ export function TripDetailsSheet({
     schedule.departureTime
   );
   const isDirect = !schedule.stops || schedule.stops.length === 0;
+  // Kaynakta durak listesi vardı ama saat sırası tutarsızdı: "doğrudan sefer"
+  // demek yanlış olur. Yalnızca "doğrulanamadı" denir.
+  const stopsUnverified = isDirect && !!schedule.stopsUnverified;
 
   const handleSpeakAnnouncement = () => {
     if (isSpeaking) {
@@ -431,11 +435,21 @@ export function TripDetailsSheet({
                       <span>Güzergah ve Durak Durumu</span>
                     </span>
                     <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                      {isDirect ? "Direkt Sefer" : `${schedule.stops?.length} Ara Durak`}
+                      {stopsUnverified
+                        ? "Ara durak bilgisi doğrulanamadı"
+                        : isDirect
+                        ? "Direkt Sefer"
+                        : `${schedule.stops?.length} Ara Durak`}
                     </span>
                   </div>
 
                   {/* G4 — DİKEY YOLCULUK TIMELINE'I: direkt (2 düğüm) ve çok duraklı tüm seferlerde */}
+                  {stopsUnverified && (
+                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-800 dark:text-amber-200 text-xs font-bold">
+                      <AlertTriangle size={16} className="shrink-0 text-amber-500" />
+                      <span>Ara durak saatleri resmî kaynakta tutarsız (kalkış/varış sırasına uymuyor); bu yüzden yayımlanmadı. Durak bilgisi doğrulanamadı.</span>
+                    </div>
+                  )}
                   {dynState?.waypoints && dynState.waypoints.length > 1 ? (
                     <DepartureTimeline waypoints={dynState.waypoints} />
                   ) : isDirect ? (

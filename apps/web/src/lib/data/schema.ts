@@ -36,6 +36,8 @@ export const rawOfficialTripSchema = z
     price: z.string(),
     priceSource: z.enum(PRICE_SOURCES).optional(),
     stops: z.array(rawStopSchema).optional(),
+    /** Kaynakta durak listesi vardı ama saat sırası tutarsızdı → yayımlanmadı. */
+    stopsUnverified: z.boolean().optional(),
     isWeekendOnly: z.boolean().optional(),
     isWeekdayOnly: z.boolean().optional(),
     runsWeekday: z.boolean().optional(),

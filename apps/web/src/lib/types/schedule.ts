@@ -36,6 +36,8 @@ export interface ScheduleCardDto {
   progress: number;
   category?: 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
   stops?: { name: string; time: string }[];
+  /** Durak listesi kaynakta vardı ama kronolojik olarak tutarsızdı → yayımlanmadı. */
+  stopsUnverified?: boolean;
   /** Yalnızca resmî tarifede yazan varış saati. */
   arrivalTime?: string;
   /** Seyir süresi tahmininden üretilen varış; arayüzde "~" ve "tahmini" ile gösterilir. */

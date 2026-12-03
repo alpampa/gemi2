@@ -8,9 +8,11 @@ import type { ScheduleCardDto } from "@/lib/types/schedule";
  * Bu testler BAĞIMSIZ DENETİM'de "eksik veri" olarak raporlanan Şehir Hatları
  * kayıtlarının gerçekte resmî kaynakla uyumlu olduğunu KANITLAR (uydurma düzeltme yok):
  *  - Boş `stops` kayıtları iki iskeleli DİREKT hatlardır (İstinye↔Çubuklu,
- *    Kabataş↔Kadıköy, Beykoz↔Sarıyer) veya ring hatlarıdır → ara durak YOKTUR.
+ *    Kabataş↔Kadıköy, Beykoz↔Sarıyer), ring hatlarıdır veya kaynaktaki durak
+ *    saatleri kalkış/varış sırasına uymadığı için yayımlanmayanlardır.
  *  - Boş `arrivalTime` yalnızca Boğaz hatlarında; resmî tablo "Kalkış" dışında
- *    "Varış" yayınlamaz → süre motor tarafından kestirilir.
+ *    "Varış" yayınlamaz ya da yayınlanan saat kalkışa göre mantıksızdır
+ *    (örn. 06:40 → 06:25). Mantıksız saat tahminle düzeltilmez, yayımlanmaz.
  *  - Çok iskeleli Adalar hatları (ör. Kabataş→Bostancı) ara durakları TAM içerir.
  *
  * Sayımlar yalnızca HAM Şehir Hatları dökümü içindir (birleşik veri kümesi diğer
@@ -46,19 +48,22 @@ const byId = (id: string) => {
 describe("ŞH veri bütünlüğü — boş stops/arrivalTime gerçekten eksik mi?", () => {
   it("boş stops kayıtları yalnızca Şehir Hatları direkt/ring hatlarıdır (uydurma durak yok)", () => {
     const empty = SH_TRIPS.filter((t) => !t.stops || t.stops.length === 0);
-    expect(empty.length).toBe(328);
+    // 449 = kaynakta hiç durağı olmayan kayıtlar + saat sırası tutarsız olduğu
+    // için durak listesi yayımlanmayan kayıtlar (bkz. timetable-integrity).
+    expect(empty.length).toBe(449);
     expect(empty.every((t) => t.operator === "Şehir Hatları")).toBe(true);
-    // Hiçbiri çok iskeleli olmasına rağmen durağını kaybetmiş DEĞİL:
-    // hepsi ya iki uçlu direkt hat ya da ring (destination etiketi "Ring" içerir).
+    // Hiçbiri "ring" etiketiyle aynı iskeleli değil: uydurma durak eklenmez.
     const suspicious = empty.filter(
       (t) => !/ring/i.test(t.destination) && t.origin === t.destination
     );
     expect(suspicious).toEqual([]);
   });
 
-  it("boş arrivalTime yalnızca Boğaz hatlarındadır ve origin/destination farklıdır", () => {
+  it("varış saati yayımlanmayan kayıtlar Boğaz hatlarındadır (yok veya zaman sırası tutarsız)", () => {
     const noArr = SH_TRIPS.filter((t) => !t.arrivalTime);
-    expect(noArr.length).toBe(241);
+    // 291 = kaynakta varış yok (241) + varış kalkışa göre mantıksız olduğu için
+    // yayımlanmayan (50). Tutarsız saat tahminle düzeltilmez, yayımlanmaz.
+    expect(noArr.length).toBe(291);
     expect(noArr.every((t) => t.category === "BOGAZ")).toBe(true);
     expect(noArr.every((t) => t.origin !== t.destination)).toBe(true);
   });

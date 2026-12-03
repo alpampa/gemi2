@@ -76,6 +76,11 @@ export interface RawOfficialTrip {
   serviceWindows?: DenturServiceWindow[];
   /** Hat tanımlayıcı (örn. Beşiktaş-Kadıköy) */
   lineName?: string;
+  /**
+   * Kaynakta durak listesi vardı ama saat sırası tutarsız olduğu için
+   * yayımlanmadı. Arayüz "doğrudan sefer" demek yerine "doğrulanamadı" der.
+   */
+  stopsUnverified?: boolean;
   sourceUrl?: string;
   /** Ücret farklı bir resmî sayfadan doğrulandıysa o sayfanın adresi. */
   fareSourceUrl?: string;

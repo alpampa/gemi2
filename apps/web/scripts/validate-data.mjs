@@ -57,6 +57,44 @@ function checkTripLike(rec, where, fallbackProv) {
   if (rec.arrivalSource === "official" && !rec.arrivalTime) {
     errors.push(`${where}: arrivalSource=official ama arrivalTime yok`);
   }
+  // ZAMAN MANTIĞI: vapur kalkışından önce varamaz; durak listesi geriye gidemez.
+  // Böyle bir satır gerçek tarife değildir (kaynak sütunları kaymış olabilir).
+  // Tutarsız kayıt yayımlanmamalı: düzeltilmeden BU KAPI GEÇİLMEZ.
+  if (dep && HHMM.test(dep) && rec.arrivalTime && HHMM.test(rec.arrivalTime)) {
+    const toMin = (v) => {
+      const [h, m] = v.split(":").map(Number);
+      return h * 60 + m;
+    };
+    const step = (toMin(rec.arrivalTime) - toMin(dep) + 1440) % 1440;
+    if (step === 0 || step > 180) {
+      errors.push(
+        `${where}: varış (${rec.arrivalTime}) kalkışa (${dep}) göre mantıksız (${step} dk)`
+      );
+    }
+  }
+  if (dep && HHMM.test(dep) && Array.isArray(rec.stops)) {
+    const toMin = (v) => {
+      const [h, m] = v.split(":").map(Number);
+      return h * 60 + m;
+    };
+    let prev = toMin(dep);
+    for (const st of rec.stops) {
+      if (!st || !HHMM.test(st.time ?? "")) {
+        errors.push(`${where}: durak saati geçersiz (${st?.name ?? "?"})`);
+        break;
+      }
+      const step = (toMin(st.time) - prev + 1440) % 1440;
+      if (step === 0 || step >= 720) {
+        const hh = String(Math.floor(prev / 60)).padStart(2, "0");
+        const mm = String(prev % 60).padStart(2, "0");
+        errors.push(
+          `${where}: durak sırası bozuk (${st.name} ${st.time}, önceki ${hh}:${mm})`
+        );
+        break;
+      }
+      prev = toMin(st.time);
+    }
+  }
   // Dosya-seviyesi provens (örn. Dentur JSON `generatedAt` + `sourceBase`)
   // kayıtlara aktarılıyorsa kayıt-seviyesi eksik sayılmaz.
   const prov = rec.sourceUrl || rec.verifiedAt || rec.sourceVerifiedAt || fallbackProv;
