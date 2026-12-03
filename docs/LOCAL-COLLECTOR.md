@@ -137,6 +137,15 @@ davranıştır, sahte tazelik üretilmez.
 başlatmak aynı dosyaya iki yazıcı demektir; elle test öncesi görevin bekleme
 durumunda olduğundan emin olun.
 
+**Oturum bağımlılığı (bilinçli):** Görev `LogonType = Interactive`,
+`RunLevel = Limited` ile kayıtlıdır — yani **kullanıcı oturum açmışken** çalışır
+ve yükseltilmiş yetki istemez. Bu tercih zorunludur: `git push`, kullanıcının
+kimlik bilgisi yöneticisine (Git Credential Manager) bağlıdır. `SYSTEM` olarak
+çalıştırmak push'u kimlik doğrulama hatasına düşürür. Bilgisayar kapalı veya
+oturum kapalıyken toplama olmaz; `StartWhenAvailable` uyanma/kilit açılışında
+kaçan turu telafi eder. Bu süre 120 dakikayı aşarsa arayüz doğru biçimde
+"doğrulanamadı" gösterir.
+
 ### Linux/macOS (cron)
 
 ```cron
