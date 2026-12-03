@@ -41,6 +41,8 @@ export const rawOfficialTripSchema = z
     runsWeekday: z.boolean().optional(),
     runsSaturday: z.boolean().optional(),
     runsSunday: z.boolean().optional(),
+    /** Resmî gün listesi (1=Pazartesi … 7=Pazar) — "yalnızca Cuma" gibi kısıtlar. */
+    runsOnWeekdays: z.array(z.number().int().min(1).max(7)).min(1).optional(),
     isContinuous: z.boolean().optional(),
     continuousUntil: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     /** Resmî kaynakta yazılı sıklık metni (saat listesi değildir). */

@@ -53,17 +53,21 @@ describe("Dış Hatlar (İstanbul dışı seferler)", () => {
     }
   });
 
-  it("gidiş seferleri hafta içi yalnızca Cuma notunu taşır, dönüşte hafta içi yoktur", () => {
+  it("gidiş seferleri yalnızca Cuma+Cumartesi, dönüş yalnızca Cumartesi+Pazar", () => {
     const outbound = disHatTrips.filter((t) => t.origin === "Kadıköy" || t.origin === "Eminönü");
     const inbound = disHatTrips.filter((t) => t.origin !== "Kadıköy" && t.origin !== "Eminönü");
 
     expect(outbound.length).toBeGreaterThan(0);
     expect(inbound.length).toBeGreaterThan(0);
     for (const trip of outbound) {
-      expect(trip.serviceNote).toContain("Cuma");
+      // Kaynak: "Seferler Hafta İçi Sadece Cuma Günleri Yapılır"
+      expect(trip.runsOnWeekdays).toEqual([5, 6]);
       expect(trip.runsSunday).toBe(false);
+      expect(trip.serviceNote).toContain("Cuma");
     }
     for (const trip of inbound) {
+      // Kaynak: "Hafta içi Seferimiz Yoktur"
+      expect(trip.runsOnWeekdays).toEqual([6, 7]);
       expect(trip.runsWeekday).toBe(false);
       expect(trip.serviceNote).toContain("hafta içi sefer yoktur");
     }
@@ -78,6 +82,21 @@ describe("Dış Hatlar (İstanbul dışı seferler)", () => {
   it("İDO eksik kapsamı yolcuya açıkça söylenir", () => {
     expect(DIS_HAT_UNVERIFIED_NOTE).toContain("İDO");
     expect(DIS_HAT_UNVERIFIED_NOTE).toContain("doğrulanamadı");
+  });
+  it("motor gün listesini DTO'ya taşır ve Perşembe günü Cuma seferini 'bugün' saymaz", async () => {
+    // 03.12.2026 Perşembe. Eminönü→Çınarcık yalnızca Cuma+Cumartesi çalışır.
+    const { checkTripRunsOnDay } = await import("@/lib/agents/timetable-engine");
+    const trip = disHatTrips.find((t) => t.origin === "Eminönü" && t.destination === "Çınarcık");
+    expect(trip).toBeDefined();
+    if (!trip) return;
+
+    const thursday = { isSunday: false, isHoliday: false, isSaturday: false, isoWeekday: 4 };
+    const friday = { isSunday: false, isHoliday: false, isSaturday: false, isoWeekday: 5 };
+    const saturday = { isSunday: false, isHoliday: false, isSaturday: true, isoWeekday: 6 };
+
+    expect(checkTripRunsOnDay(trip, thursday).runsToday).toBe(false);
+    expect(checkTripRunsOnDay(trip, friday).runsToday).toBe(true);
+    expect(checkTripRunsOnDay(trip, saturday).runsToday).toBe(true);
   });
 });
 

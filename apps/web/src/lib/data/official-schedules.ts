@@ -48,6 +48,12 @@ export interface RawOfficialTrip {
   runsWeekday?: boolean;
   runsSaturday?: boolean;
   runsSunday?: boolean;
+  /**
+   * Gün listesi (1=Pazartesi … 7=Pazar). Bayraklar yetmediğinde kullanılır:
+   * örn. resmî tarife "hafta içi yalnızca Cuma" diyorsa [5, 6]. Bu alan
+   * doluysa gün bayrakları buradan türetilir.
+   */
+  runsOnWeekdays?: number[];
 
   /** Sadece 'Sürekli Sefer' pencereleri için (uydurma saat üretilmez) */
   isContinuous?: boolean;

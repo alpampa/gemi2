@@ -46,6 +46,8 @@ export function getIstanbulTime(nowMs: number = Date.now()) {
     day,
     hour,
     minute,
+    /** Istanbul gün numarası (JS): 0=Pazar … 6=Cumartesi. */
+    dayOfWeek,
     isSaturday,
     isSunday,
     isWeekend,
@@ -56,15 +58,36 @@ export function getIstanbulTime(nowMs: number = Date.now()) {
   };
 }
 
-function checkTripRunsOnDay(
+/** Istanbul gün numarası: 1=Pazartesi … 7=Pazar (JS 0=Pazar). */
+function toIsoWeekday(dayOfWeek: number): number {
+  return dayOfWeek === 0 ? 7 : dayOfWeek;
+}
+
+export function checkTripRunsOnDay(
   trip: RawOfficialTrip,
-  ist: { isSunday: boolean; isHoliday: boolean; isSaturday: boolean }
+  ist: { isSunday: boolean; isHoliday: boolean; isSaturday: boolean; isoWeekday: number }
 ): {
   runsToday: boolean;
   runsWeekday: boolean;
   runsSaturday: boolean;
   runsSunday: boolean;
 } {
+  /**
+   * GÜN LİSTESİ (`runsOnWeekdays`): resmî tarife "hafta içi yalnızca Cuma"
+   * gibi, gün bayraklarıyla anlatılamayan bir kısıt taşıyorsa tek doğru
+   * gösterim budur. Bayraklar türetilir; hiçbir gün uydurulmaz.
+   */
+  if (trip.runsOnWeekdays && trip.runsOnWeekdays.length > 0) {
+    const days = trip.runsOnWeekdays;
+    const effectiveDay = ist.isHoliday ? 7 : ist.isoWeekday;
+    return {
+      runsToday: days.includes(effectiveDay),
+      runsWeekday: days.some((d) => d >= 1 && d <= 5),
+      runsSaturday: days.includes(6),
+      runsSunday: days.includes(7),
+    };
+  }
+
   const runsWeekday = trip.runsWeekday !== undefined ? trip.runsWeekday : !trip.isWeekendOnly;
   const runsSaturday = trip.runsSaturday !== undefined ? trip.runsSaturday : !trip.isWeekdayOnly;
   const runsSunday = trip.runsSunday !== undefined ? trip.runsSunday : !trip.isWeekdayOnly;
@@ -152,7 +175,7 @@ export async function getLiveOrOfficialSchedules(options?: {
   const expiredCount = assessedTrips.length - publishedTrips.length;
 
   const schedules: ScheduleCardDto[] = publishedTrips.map(({ trip: rawTrip, freshness }) => {
-    const dayFlags = checkTripRunsOnDay(rawTrip, ist);
+    const dayFlags = checkTripRunsOnDay(rawTrip, { ...ist, isoWeekday: toIsoWeekday(ist.dayOfWeek) });
     const trip = selfHealTripRecord(rawTrip);
     const [hh, mm] = trip.departureTime.split(':');
 
@@ -237,6 +260,7 @@ export async function getLiveOrOfficialSchedules(options?: {
       runsWeekday: dayFlags.runsWeekday,
       runsSaturday: dayFlags.runsSaturday,
       runsSunday: dayFlags.runsSunday,
+      runsOnWeekdays: rawTrip.runsOnWeekdays,
       verifiedAt: freshness.verifiedAt ?? undefined,
       freshnessLevel: freshness.level,
     };

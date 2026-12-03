@@ -75,6 +75,12 @@ export interface ScheduleCardDto {
   runsWeekday?: boolean;
   runsSaturday?: boolean;
   runsSunday?: boolean;
+  /**
+   * Resmî gün listesi (1=Pazartesi … 7=Pazar). Doluysa seçili TARİHİN gerçek
+   * gününe göre filtre uygulanır; "hafta içi yalnızca Cuma" gibi kısıtlar
+   * Pazartesi gününde yanlışlıkla gösterilmez.
+   */
+  runsOnWeekdays?: number[];
 
   /** Kaydın resmî kaynaktan son doğrulanma zamanı (ISO). Bilinmiyorsa yok. */
   verifiedAt?: string;

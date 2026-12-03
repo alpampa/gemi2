@@ -18,15 +18,14 @@ import rawDisHat from "./turyol-dis-hat-scraped.json";
  * tahmini süre uydurulmaz.
  */
 
-type DisHatDayPattern = "FRIDAY_SATURDAY" | "SATURDAY_SUNDAY";
-
 interface RawDisHatTrip {
   operator: "Turyol";
   lineName: string;
   origin: string;
   destination: string;
   platform: string;
-  days: DisHatDayPattern;
+  /** Resmî tarifede yazılı günler (1=Pazartesi … 7=Pazar). */
+  days: number[];
   departureTime: string;
   price: string;
   sourceUrl: string;
@@ -47,17 +46,61 @@ export const TURYOL_DIS_HAT_VERIFIED_AT = "2026-12-03";
 export const DIS_HAT_UNVERIFIED_NOTE =
   "İDO'nun Bursa, Bandırma ve Armutlu tarifesi resmî kaynaktan makine-okunur biçimde doğrulanamadığı için bu listede gösterilmiyor. Saat uydurulmaz; doğrulanmış tarife eklenene kadar yalnızca kaynağı doğrulanmış hatlar yayımlanır.";
 
+const TR_DAY_NAMES = [
+  "",
+  "Pazartesi",
+  "Salı",
+  "Çarşamba",
+  "Perşembe",
+  "Cuma",
+  "Cumartesi",
+  "Pazar",
+] as const;
+
+function formatDayList(days: number[]): string {
+  const names = [...new Set(days)].sort((a, b) => a - b).map((d) => TR_DAY_NAMES[d]);
+  return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ve ${names[names.length - 1]}`;
+}
+
 /**
- * Gün deseni → haftanın günleri.
- * `FRIDAY_SATURDAY`: kaynak "Seferler Hafta İçi Sadece Cuma Günleri Yapılır"
- * notunu taşıyor; hafta içi bayrağı Cuma'yı kapsar, Pazar'da sefer yoktur.
- * `SATURDAY_SUNDAY`: kaynak "Hafta içi Seferimiz Yoktur" notunu taşıyor.
+ * Dış Hatlar boş göründüğünde yolcuya nedenini söyleyen metin.
+ *
+ * Günler elle yazılmaz: kaynak verisinden (`runsOnWeekdays`) türetilir. Böylece
+ * tarife değiştiğinde metin de kendiliğinden doğru kalır.
  */
-function resolveDays(pattern: DisHatDayPattern) {
-  if (pattern === "FRIDAY_SATURDAY") {
-    return { runsWeekday: true, runsSaturday: true, runsSunday: false };
-  }
-  return { runsWeekday: false, runsSaturday: true, runsSunday: true };
+export const DIS_HAT_DAY_HINT = (() => {
+  const trips = rawDisHat as RawDisHatTrip[];
+  const istanbulPiers = new Set(["Eminönü", "Kadıköy", "Karaköy", "Üsküdar"]);
+  const outbound = trips.filter((t) => istanbulPiers.has(t.origin));
+  const inbound = trips.filter((t) => !istanbulPiers.has(t.origin));
+
+  const daySet = (list: RawDisHatTrip[]) => list.flatMap((t) => t.days);
+
+  const parts: string[] = [];
+  if (outbound.length > 0) parts.push(`İstanbul'dan kalkışlar ${formatDayList(daySet(outbound))}`);
+  if (inbound.length > 0) parts.push(`dönüşler ${formatDayList(daySet(inbound))}`);
+  return `Doğrulanmış dış hat tarifesi: ${parts.join(", ")}. Seçili gün bu seferler yok — uydurma sefer gösterilmez.`;
+})();
+
+/**
+ * Gün listesi → gün bayrakları.
+ *
+ * Günler veride AÇIKÇA yazılı (kaynak notundan okunmuş). "Hafta içi true"
+ * demek Pazartesi'den Cuma'ya her gün gösterip yolcuyu yanıltırdı; bu yüzden
+ * asıl doğru alan `runsOnWeekdays`, bayraklar ondan türetilir.
+ */
+function resolveDays(days: number[]): {
+  runsOnWeekdays: number[];
+  runsWeekday: boolean;
+  runsSaturday: boolean;
+  runsSunday: boolean;
+} {
+  return {
+    runsOnWeekdays: days,
+    runsWeekday: days.some((d) => d >= 1 && d <= 5),
+    runsSaturday: days.includes(6),
+    runsSunday: days.includes(7),
+  };
 }
 
 export function getDisHatSchedules(): RawOfficialTrip[] {

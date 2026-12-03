@@ -55,7 +55,7 @@ import { LiveTripTrackerBar } from "@/components/schedule/LiveTripTrackerBar";
 import { IslandHopPickerModal } from "@/components/schedule/IslandHopPickerModal";
 import { PIER_GEO_COORDINATES, calculateDistanceKm, isIslandRoute } from "@/lib/data/piers";
 import { tripMatchesCategory, type TripCategoryFilter } from "@/lib/utils/schedule-category";
-import { DIS_HAT_UNVERIFIED_NOTE } from "@/lib/data/dis-hat-schedules";
+import { DIS_HAT_UNVERIFIED_NOTE, DIS_HAT_DAY_HINT } from "@/lib/data/dis-hat-schedules";
 import { IMMINENT_DEPARTURE_MS, FAST_TICK_THRESHOLD_MIN, SLOW_TICK_INTERVAL_MS } from "@/lib/constants";
 import { useAnnouncements } from "@/hooks/useAnnouncements";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
@@ -423,13 +423,23 @@ export function ScheduleListClient({
 
   // Seçilen tarihin gününe uygun seferleri göster.
   const dayFilteredSchedules = useMemo(() => {
+    // Seçili tarihin GERÇEK haftanın günü (1=Pazartesi … 7=Pazar). Yalnızca
+    // kaynağında gün listesi olan seferler için kullanılır; diğerleri gün tipi
+    // bayraklarıyla (Hafta İçi / Cmt / Paz) değerlendirilir.
+    const isoWeekday = (() => {
+      const jsDay = new Date(`${activeDate}T00:00:00Z`).getUTCDay();
+      return jsDay === 0 ? 7 : jsDay;
+    })();
     return effectiveSchedules.filter((s) => {
+      if (s.runsOnWeekdays && s.runsOnWeekdays.length > 0) {
+        return s.runsOnWeekdays.includes(isoWeekday);
+      }
       if (selectedDayType === "WEEKDAY") return s.runsWeekday !== false;
       if (selectedDayType === "SATURDAY") return s.runsSaturday !== false;
       if (selectedDayType === "SUNDAY") return s.runsSunday !== false;
       return s.runsToday !== false;
     });
-  }, [effectiveSchedules, selectedDayType]);
+  }, [effectiveSchedules, selectedDayType, activeDate]);
 
   const isTimetablePreviewMode = showAllDay || activeDate !== todayDateKey;
   const dayPreviewLabel = selectedDateLabel;
@@ -1443,6 +1453,13 @@ export function ScheduleListClient({
                     ? "Günün tüm saatlerindeki (00:00–23:59) seferleri görmek için 'Tüm Gün Tarifesini Göster' butonuna tıklayabilir veya filtreleri sıfırlayabilirsiniz."
                     : "Bağlantı geri geldiğinde seferler otomatik olarak yüklenecek."}
                 </p>
+
+                {/* Dış Hatlar bugün çalışmıyorsa neden boş olduğu söylenir (uydurma yok). */}
+                {isOnline && selectedCategory === "DIS_HATLAR" && (
+                  <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 max-w-sm mx-auto rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 px-3 py-2">
+                    {DIS_HAT_DAY_HINT}
+                  </p>
+                )}
 
                 {isOnline && selectedOperator !== "ALL" && (() => {
                   const rec = getOperatorRecord(selectedOperator);
