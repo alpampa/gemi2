@@ -77,6 +77,10 @@ Kurallar:
   resmî varış yerine geçmez.
 - Kaynakta yazılı hizmet kısıtı (`serviceNote`, örn. "hafta içi yalnızca Cuma")
   kartta aynen gösterilir; gün bayrakları bunu tek başına anlatamaz.
+- Bu yüzden günler `runsOnWeekdays` listesiyle (1=Pazartesi … 7=Pazar) tutulur
+  ve seçili tarihin gerçek gününe göre filtre uygulanır. "Hafta içi yalnızca
+  Cuma" ifadesi Pazartesi–Perşembe günlerinde sefer göstermez; listede olmayan
+  gün için uydurma sefer üretilmez, boş sonuç ve gün açıklaması gösterilir.
 - Turyol hem İstanbul içi hem İstanbul dışı çalıştığı için `operator-registry`
   içinde `alsoCategories: ["DIS_HATLAR"]` taşır; firma iki bölümde de kendi
   tarifesiyle görünür. Aynı sefer iki kategoriye kopyalanmaz.
