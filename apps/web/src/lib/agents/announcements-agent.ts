@@ -437,8 +437,15 @@ export function classifyAnnouncement(title: string): OperatorAnnouncement["type"
 /* ORKESTRASYON                                                         */
 /* ------------------------------------------------------------------ */
 
-export type SourceProxy = "jina" | "allorigins" | "codetabs";
-
+/**
+ * DUYURU KAYNAĞI — YALNIZ DOĞRUDAN İSTEK.
+ *
+ * NEDEN PROXY YOK: Kaynağa erişilemediğinde üçüncü taraf proxy'ler
+ * (r.jina.ai, allorigins, codetabs) deneniyordu. Bu, WAF/bot korumasını
+ * atlatma girişimidir; ayrıca proxy'nin döndürdüğü içerik kaynağın kendisi
+ * olmadığı için doğrulama zinciri kırılır. Kaynak erişilemiyorsa doğru
+ * davranış "doğrulanamadı" demektir, sahte başarı üretmek değil.
+ */
 export interface AnnouncementSource {
   operator: string;
   url: string;
@@ -450,7 +457,6 @@ export interface AnnouncementSource {
   parser: (html: string, nowMs?: number) => OperatorAnnouncement[];
   parseStatus?: (html: string, nowMs?: number) => unknown;
   validate?: (text: string) => boolean;
-  fallbacks?: SourceProxy[];
 }
 
 function isSehirHatlariPage(text: string): boolean {
@@ -480,28 +486,24 @@ export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
     parser: parseSehirHatlariAnnouncements,
     parseStatus: parseSehirHatlariCancellationStatus,
     validate: isSehirHatlariPage,
-    fallbacks: ["allorigins", "codetabs"],
   },
   {
     operator: "Dentur Avrasya",
     url: "https://www.denturavrasya.com/tr-TR/duyurular",
     parser: parseDenturAnnouncements,
     validate: isDenturPage,
-    fallbacks: ["allorigins", "codetabs"],
   },
   {
     operator: "Mavi Marmara",
     url: "https://durum.mavimarmara.net/feed.json",
     parser: parseMaviMarmaraStatusFeed,
     validate: isMaviMarmaraFeed,
-    fallbacks: ["jina"],
   },
   {
     operator: "Turyol",
     url: "https://turyol.com/Home/AktifPopupDuyurulari",
     parser: parseTuryolAnnouncements,
     validate: isTuryolPage,
-    fallbacks: ["allorigins", "codetabs"],
   },
 ];
 
@@ -539,61 +541,33 @@ const LIVE_SCRAPE_HEADERS = {
   "X-No-Cache": "true",
 };
 
-const PROXY_URLS: Record<SourceProxy, (url: string) => string> = {
-  jina: (url) => `https://r.jina.ai/${url}`,
-  allorigins: (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-  codetabs: (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-};
-
-async function fetchPlainText(url: string, timeoutMs: number): Promise<string> {
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": LIVE_SCRAPE_UA,
-      Accept: "text/html,application/json,text/plain,*/*",
-      ...LIVE_SCRAPE_HEADERS,
-    },
-    cache: "no-store",
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
-}
-
 export interface SourceFetchResult {
   text: string;
-  via: "direct" | SourceProxy;
+  via: "direct";
 }
 
+/**
+ * Kaynağı YALNIZ doğrudan getirir.
+ *
+ * Proxy yedeği bilinçli olarak yoktur: proxy, kaynağın kendisini değil
+ * üçüncü tarafın dönüştürdüğü kopyayı verir ve WAF atlatma sayılır. 403/timeout
+ * dürüst bir hata olarak yukarı taşınır; çağıran taraf "doğrulanamadı" gösterir.
+ */
 export async function fetchAnnouncementSource(
-  source: Pick<AnnouncementSource, "url" | "validate" | "fallbacks">,
+  source: Pick<AnnouncementSource, "url" | "validate">,
   timeoutMs: number
 ): Promise<SourceFetchResult> {
   const validate = source.validate ?? ((text: string) => text.length > 0);
-  const errors: string[] = [];
 
-  try {
-    const text = await fetchHtml(source.url, LIVE_SCRAPE_UA, {
-      timeoutMs,
-      fresh: true,
-      extraHeaders: LIVE_SCRAPE_HEADERS,
-    });
-    if (validate(text)) return { text, via: "direct" };
-    errors.push("direct: geçersiz içerik");
-  } catch (e) {
-    errors.push(`direct: ${e instanceof Error ? e.message : String(e)}`);
+  const text = await fetchHtml(source.url, LIVE_SCRAPE_UA, {
+    timeoutMs,
+    fresh: true,
+    extraHeaders: LIVE_SCRAPE_HEADERS,
+  });
+  if (!validate(text)) {
+    throw new Error(`Kaynak alınamadı — direct: geçersiz içerik (${source.url})`);
   }
-
-  for (const proxy of source.fallbacks ?? []) {
-    try {
-      const text = await fetchPlainText(PROXY_URLS[proxy](source.url), timeoutMs);
-      if (validate(text)) return { text, via: proxy };
-      errors.push(`${proxy}: geçersiz içerik`);
-    } catch (e) {
-      errors.push(`${proxy}: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  }
-
-  throw new Error(`Kaynak alınamadı — ${errors.join(" | ")}`);
+  return { text, via: "direct" };
 }
 
 async function enrichCancellationBodies(
@@ -617,7 +591,6 @@ async function enrichCancellationBodies(
           {
             url: a.sourceUrl,
             validate: (text) => extractArticleBodyText(text).length > 0,
-            fallbacks: ["allorigins", "codetabs"],
           },
           DETAIL_TIMEOUT_MS
         );
@@ -638,7 +611,7 @@ export interface OperatorScanReport {
   error?: string;
   note?: string;
   latencyMs?: number;
-  via?: "direct" | SourceProxy;
+  via?: "direct";
   /**
    * Bu kaynağın en son DENENDİĞİ an (ISO). Backoff nedeniyle atlanan kaynakta
    * eski an korunur; böylece "son kontrol" etiketi gerçeği söyler.

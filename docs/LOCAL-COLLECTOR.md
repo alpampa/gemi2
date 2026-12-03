@@ -62,6 +62,39 @@ schtasks /run /tn "VapurDuyuruToplayici"
 Get-Content "$env:TEMP\vapur-collect.log" -Tail 20
 ```
 
+### Tek komutla kurulum (yönetici PowerShell)
+
+Görev yoksa aşağıdaki blok görevi oluşturur. Yol sizin klonunuza göre
+değiştirilebilir; `-- --push` bilinçli olarak açıktır, aksi halde yayına
+yansımaz.
+
+```powershell
+$repo = "D:\PROJE ÇALIŞMALARI\YAYILANAN PROJELERİM\Gemi2\apps\web"
+$action = New-ScheduledTaskAction -Execute "cmd.exe" `
+  -Argument "/c cd /d `"$repo`" && npm run collect:announcements -- --push >> `"%TEMP%\vapur-collect.log`" 2>&1"
+$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) `
+  -RepetitionInterval (New-TimeSpan -Minutes 15)
+$settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
+  -ExecutionTimeLimit (New-TimeSpan -Minutes 30) `
+  -StartWhenAvailable
+Register-ScheduledTask -TaskName "VapurDuyuruToplayici" `
+  -Action $action -Trigger $trigger -Settings $settings `
+  -Description "Gemi2 resmi duyuru toplayici (15 dk)" -Force
+```
+
+Kurulumu doğrulama:
+
+```powershell
+Get-ScheduledTask -TaskName "VapurDuyuruToplayici" | Select-Object TaskName, State
+Get-ScheduledTaskInfo -TaskName "VapurDuyuruToplayici" |
+  Select-Object LastRunTime, LastTaskResult, NextRunTime
+```
+
+`LastTaskResult = 267011` "görev henüz çalışmadı" demektir; ilk turdan sonra
+`0` beklenir. Görev **yoksa** toplayıcı hiç çalışmıyor demektir: snapshot
+bayatlar ve arayüz 120 dakika sonra "doğrulanamadı" gösterir — bu doğru
+davranıştır, sahte tazelik üretilmez.
+
 ### Linux/macOS (cron)
 
 ```cron

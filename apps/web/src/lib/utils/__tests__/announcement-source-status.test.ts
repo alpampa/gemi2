@@ -16,12 +16,21 @@ function cov(partial: Partial<SourceCoverageLike>): SourceCoverageLike {
 }
 
 describe("describeSourceFetchError — ham tarayıcı hatası kullanıcı diline çevrilir", () => {
-  it("HTTP 403 ayrı ve anlaşılır biçimde raporlanır", () => {
+  it("HTTP 403 ayrı ve anlaşılır biçimde raporlanır (proxy yedeği yok)", () => {
     const text = describeSourceFetchError(
-      "Kaynak alınamadı — direct: HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler | allorigins: The operation was aborted due to timeout"
+      "Kaynak alınamadı — direct: HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler"
     );
     expect(text).toContain("403");
     expect(text).toContain("doğrulanamadı");
+  });
+
+  it("eski snapshot'lardaki proxy parçalı metin de doğru ayrıştırılır", () => {
+    // Geçmiş kayıtlarla geriye dönük uyumluluk: ayrıştırma metin tabanlıdır.
+    const text = describeSourceFetchError(
+      "Kaynak alınamadı — direct: HTTP 403: https://x | allorigins: timeout"
+    );
+    expect(text).toContain("403");
+    expect(text).not.toContain("allorigins");
   });
 
   it("zaman aşımı 403 ile karıştırılmaz", () => {

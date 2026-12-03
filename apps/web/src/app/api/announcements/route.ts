@@ -224,6 +224,25 @@ export async function GET() {
 
     const storedMeta = getStoredAnnouncementsMeta();
 
+    /**
+     * BAYATLIK DAMGASI (kullanıcıya görünür).
+     *
+     * Snapshot'ın `generatedAt` damgası, yerel toplayıcının resmî kaynakları
+     * en son başarıyla okuduğu andır. 120 dakikayı aşan damga "güncel" kabul
+     * edilmez; arayüz bunu kırmızı uyarıyla gösterir. Damga hiç yoksa yaş
+     * uydurulmaz (`null`) ve `stale: true` kalır — "bilinmiyor" dürüst sonuçtur.
+     */
+    const verificationMaxAgeMinutes = STORED_VERIFICATION_MAX_AGE_MS / 60_000;
+    const storedSnapshotMs = storedMeta.generatedAt
+      ? Date.parse(storedMeta.generatedAt)
+      : Number.NaN;
+    const storedSnapshotAgeMinutes = Number.isFinite(storedSnapshotMs)
+      ? Math.max(0, Math.floor((Date.now() - storedSnapshotMs) / 60_000))
+      : null;
+    const storedSnapshotStale =
+      storedSnapshotAgeMinutes === null ||
+      storedSnapshotAgeMinutes > verificationMaxAgeMinutes;
+
     return NextResponse.json({
       generatedAt: new Date().toISOString(),
       announcements,
@@ -235,6 +254,12 @@ export async function GET() {
         disruptionCount: disruptions.length,
         liveScanAt: live ? new Date(live.at).toISOString() : null,
         storedSnapshotGeneratedAt: storedMeta.generatedAt ?? null,
+        storedSnapshotAgeMinutes,
+        storedSnapshotStale,
+        verificationMaxAgeMinutes,
+        storedSnapshotNote: storedSnapshotStale
+          ? "Duyuru snapshot doğrulaması 120 dakikayı aştı; iptal bilgisi eksik olabilir."
+          : "Duyuru snapshot doğrulaması 120 dakika penceresi içinde.",
         coverage,
       },
     });

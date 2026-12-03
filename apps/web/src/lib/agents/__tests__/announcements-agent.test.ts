@@ -345,37 +345,39 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
     }
   });
 
-  it("Şehir Hatları 403 → allorigins yedeğinden okunur (WAF bypass)", async () => {
+  it("Şehir Hatları 403 → FAILED raporlanır; proxy denenmez, sahte başarı üretilmez", async () => {
     const shHtml = fixture("sehirhatlari-iptal-seferler-17102026.html");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url.includes("api.allorigins.win")) return new Response(shHtml, { status: 200 });
       if (url.includes("sehirhatlari.istanbul")) return new Response("blocked", { status: 403 });
-      throw new Error(`beklenmeyen URL: ${url}`);
+      throw new Error(`beklenmeyen URL (proxy yasak): ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
     try {
-      const { coverage, snapshots } = await scrapeAllAnnouncements({
+      const { coverage, snapshots, failures } = await scrapeAllAnnouncements({
         operators: ["Şehir Hatları"],
       });
       const sh = coverage.find((c) => c.operator === "Şehir Hatları");
-      expect(sh?.status).toBe("SCANNED");
-      expect(sh?.via).toBe("allorigins");
-      expect(snapshots[0].announcements.length).toBeGreaterThan(0);
+      expect(sh?.status).toBe("FAILED");
+      expect(sh?.error).toContain("403");
+      expect(snapshots).toHaveLength(0);
+      expect(failures.map((f) => f.operator)).toEqual(["Şehir Hatları"]);
+      // Yalnız resmî adrese tek istek: r.jina.ai / allorigins / codetabs yok.
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(String(fetchMock.mock.calls[0][0])).toContain("sehirhatlari.istanbul");
+      // Fixture yalnız doğrudan 200 dönerse okunur — burada kullanılmıyor.
+      expect(shHtml.length).toBeGreaterThan(0);
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
-  it("Mavi Marmara 403 → r.jina.ai üzerinden JSON okunur", async () => {
+  it("Mavi Marmara 403 → FAILED raporlanır; r.jina.ai yedeği kaldırıldı", async () => {
     const mmFeed = fixture("mavi-marmara-durum-feed.json");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url.includes("r.jina.ai")) {
-        return new Response(`Title: feed.json\n\nMarkdown Content:\n${mmFeed}`, { status: 200 });
-      }
       if (url.includes("durum.mavimarmara.net")) return new Response("blocked", { status: 403 });
-      throw new Error(`beklenmeyen URL: ${url}`);
+      throw new Error(`beklenmeyen URL (proxy yasak): ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
     try {
@@ -384,9 +386,12 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
         nowMs: ON_16_OCT,
       });
       const mm = coverage.find((c) => c.operator === "Mavi Marmara");
-      expect(mm?.status).toBe("SCANNED");
-      expect(mm?.via).toBe("jina");
-      expect(snapshots[0].announcements[0]?.body).toContain("Beşiktaş-Kabataş");
+      expect(mm?.status).toBe("FAILED");
+      expect(mm?.error).toContain("403");
+      expect(snapshots).toHaveLength(0);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(String(fetchMock.mock.calls[0][0])).not.toContain("r.jina.ai");
+      expect(mmFeed.length).toBeGreaterThan(0);
     } finally {
       vi.unstubAllGlobals();
     }

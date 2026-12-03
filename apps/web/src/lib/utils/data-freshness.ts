@@ -57,6 +57,19 @@ export const ANNOUNCEMENT_FRESH_MAX_MIN = 90;
 /** Bu dakikayı aşan duyuru verisi BAYATTIR ve kırmızı uyarı gerektirir. */
 export const ANNOUNCEMENT_STALE_MIN = 360;
 
+/**
+ * DOĞRULAMA PENCERESİ — yerel toplayıcı damgası için üst sınır.
+ *
+ * Yerel toplayıcı 15 dakikada bir çalışır, içerik değişmese bile en geç 45
+ * dakikada bir heartbeat commit eder. 120 dakika; 45 dk heartbeat + 15 dk tur
+ * + deploy gecikmesinin güvenli üstüdür. Bu süreyi aşan damga "güncel" kabul
+ * edilmez ve arayüzde görünür uyarı üretir (`needsRevalidation`).
+ *
+ * API tarafındaki `STORED_VERIFICATION_MAX_AGE_MS` ile aynı değeri taşır;
+ * eşik değişirse ikisi birlikte güncellenmelidir.
+ */
+export const ANNOUNCEMENT_VERIFICATION_MAX_AGE_MIN = 120;
+
 export interface AnnouncementFreshness {
   /** Doğrulamadan bu yana geçen dakika; bilinmiyorsa null */
   ageMinutes: number | null;
@@ -67,6 +80,12 @@ export interface AnnouncementFreshness {
   ageLabel: string;
   /** STALE veya UNKNOWN — kırmızı uyarı gösterilmeli */
   isStale: boolean;
+  /**
+   * Doğrulama penceresi (120 dk) aşıldı mı? Bilinmeyen damga da true'dur.
+   * `isStale`den farklıdır: 2 saatlik veri "AGING" olabilir ama artık
+   * doğrulanmış sayılmaz, kullanıcı uyarılmalıdır.
+   */
+  needsRevalidation: boolean;
 }
 
 /**
@@ -87,6 +106,7 @@ export function resolveAnnouncementFreshness(
       verifiedLabel: null,
       ageLabel: "doğrulama yok",
       isStale: true,
+      needsRevalidation: true,
     };
   }
 
@@ -116,6 +136,7 @@ export function resolveAnnouncementFreshness(
     verifiedLabel: TIME_FMT.format(parsed),
     ageLabel,
     isStale: level === "STALE",
+    needsRevalidation: diffMinutes > ANNOUNCEMENT_VERIFICATION_MAX_AGE_MIN,
   };
 }
 

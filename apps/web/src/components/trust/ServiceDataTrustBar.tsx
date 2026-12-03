@@ -77,7 +77,9 @@ export function ServiceDataTrustBar({
 
   // DUYURU tazeliği dakika sınıfıdır; tarife (gün) tazeliğinden ayrı eşiklerle ölçülür.
   const announcementFresh = resolveAnnouncementFreshness(effectiveGeneratedAt, effectiveNowMs);
-  const needsOperatorCheck = announcementFresh.isStale;
+  // 120 dk doğrulama penceresi: aşıldıysa veri "güncel" sayılmaz, görünür uyarı
+  // üretilir. 90/360 dk seviyelerinden bağımsızdır (bkz. data-freshness.ts).
+  const needsOperatorCheck = announcementFresh.needsRevalidation;
 
   const fresh = resolveDataFreshness(effectiveGeneratedAt, effectiveNowMs);
   // Tarife (sefer) verisinin en eski doğrulama damgası; duyuru tazeliğinden AYRI.
@@ -224,7 +226,7 @@ export function ServiceDataTrustBar({
                     className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-300"
                   >
                     Duyurular {announcementFresh.ageLabel} doğrulandı; iptal bilgisi eksik olabilir.
-                    Resmî duyuru sayfalarını kontrol edin.
+                    Doğrulama penceresi 120 dakikadır; resmî duyuru sayfalarını kontrol edin.
                   </div>
                 )}
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
@@ -236,7 +238,7 @@ export function ServiceDataTrustBar({
                     <span className="text-slate-500 dark:text-slate-400">Son Duyuru Kontrolü:</span>
                     <span
                       className={`font-mono ${
-                        announcementFresh.isStale || fresh.isStale
+                        announcementFresh.needsRevalidation || fresh.isStale
                           ? "text-rose-600 dark:text-rose-400"
                           : "text-emerald-600 dark:text-emerald-400"
                       }`}

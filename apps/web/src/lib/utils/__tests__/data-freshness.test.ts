@@ -7,6 +7,7 @@ import {
   AGING_MAX_AGE_DAYS,
   ANNOUNCEMENT_FRESH_MAX_MIN,
   ANNOUNCEMENT_STALE_MIN,
+  ANNOUNCEMENT_VERIFICATION_MAX_AGE_MIN,
   SCHEDULE_EXPIRY_DAYS,
 } from "@/lib/utils/data-freshness";
 
@@ -135,6 +136,32 @@ describe("resolveAnnouncementFreshness — dakika sınıfı duyuru tazeliği", (
   it("dakika cinsinden etiket üretir", () => {
     const f = resolveAnnouncementFreshness(new Date(NOW - 12 * 60_000).toISOString(), NOW);
     expect(f.ageLabel).toBe("12 dk önce");
+  });
+
+  it("119 dk: 120 dk doğrulama penceresi İÇİNDE, yeniden doğrulama istemez", () => {
+    const f = resolveAnnouncementFreshness(
+      new Date(NOW - 119 * 60_000).toISOString(),
+      NOW,
+    );
+    expect(f.needsRevalidation).toBe(false);
+    expect(f.ageMinutes).toBe(119);
+  });
+
+  it("121 dk: doğrulama penceresi AŞILDI, görünür uyarı gerekir", () => {
+    const f = resolveAnnouncementFreshness(
+      new Date(NOW - 121 * 60_000).toISOString(),
+      NOW,
+    );
+    expect(f.needsRevalidation).toBe(true);
+    expect(f.ageMinutes).toBe(121);
+  });
+
+  it("tam 120 dk sınırda kalır (aşım yok)", () => {
+    const f = resolveAnnouncementFreshness(
+      new Date(NOW - ANNOUNCEMENT_VERIFICATION_MAX_AGE_MIN * 60_000).toISOString(),
+      NOW,
+    );
+    expect(f.needsRevalidation).toBe(false);
   });
 });
 

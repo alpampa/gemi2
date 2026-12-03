@@ -34,8 +34,11 @@ export interface UnverifiedSource {
 
 /**
  * Ham tarayıcı hatasını kullanıcı diline çevirir.
- * Ham metin "direct: HTTP 403 ... | allorigins: timeout | codetabs: timeout"
- * gibi uzundur; kartta bu hâliyle gösterilmez.
+ *
+ * Not: 02.12.2026'dan itibaren proxy yedeği (r.jina.ai / allorigins /
+ * codetabs) kaldırıldı; hata metni artık yalnız "direct: ..." biçimindedir.
+ * Eski snapshot'larda proxy parçaları bulunabileceği için ayrıştırma
+ * metin içinde HTTP durum kodunu aramaya devam eder.
  */
 export function describeSourceFetchError(error?: string): string {
   const raw = (error ?? "").trim();
