@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T06:16:07.445Z",
+  "generatedAt": "2026-12-03T07:01:22.357Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 593,
+      "latencyMs": 881,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 377,
+      "latencyMs": 655,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 0,
-      "latencyMs": 559,
+      "latencyMs": 743,
       "via": "direct"
     },
     {
@@ -31,7 +31,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 240,
+      "latencyMs": 374,
       "via": "direct"
     },
     {
@@ -48,7 +48,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-03T06:16:06.826Z",
+      "fetchedAt": "2026-12-03T07:01:21.446Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -272,19 +272,19 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-03T06:16:06.826Z",
+      "fetchedAt": "2026-12-03T07:01:21.446Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": []
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-03T06:16:06.826Z",
+      "fetchedAt": "2026-12-03T07:01:21.446Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-03T06:16:06.826Z",
+      "fetchedAt": "2026-12-03T07:01:21.446Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
