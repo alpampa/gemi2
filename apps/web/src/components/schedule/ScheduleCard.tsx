@@ -51,6 +51,8 @@ export interface ScheduleCardProps {
   continuousUntil?: string;
   /** Resmî kaynakta yazılı sıklık metni (örn. "10 dakikada bir"). */
   serviceFrequencyLabel?: string;
+  /** Resmî tarifede yazılı hizmet notu (örn. "hafta içi yalnızca Cuma günleri"). */
+  serviceNote?: string;
   onClick?: () => void;
   isCompact?: boolean;
   isFeaturedHero?: boolean;
@@ -645,6 +647,16 @@ export function ScheduleCard(props: ScheduleCardProps) {
               </span>
             )}
           </div>
+
+          {/* Resmî tarife notu: gün bayraklarının anlatamadığı kısıt (örn. yalnızca Cuma) */}
+          {props.serviceNote && !props.isCompact && (
+            <div
+              className="mt-1 text-[9.5px] font-semibold text-amber-700 dark:text-amber-300/90 truncate"
+              title={props.serviceNote}
+            >
+              {props.serviceNote}
+            </div>
+          )}
         </div>
 
         {/* 3. Sağ: Hızlı Eylemler (Paylaş, Favori, Alarm, Detay Oku) */}

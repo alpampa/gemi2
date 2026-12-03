@@ -14,7 +14,7 @@ interface ScheduleToolsSheetProps {
   onClose: () => void;
   currentOrigin: string;
   currentDestination: string;
-  onSelectRoute: (origin: string, destination: string, category: "ADALAR" | "BOGAZ") => void;
+  onSelectRoute: (origin: string, destination: string, category: "ADALAR" | "BOGAZ" | "DIS_HATLAR") => void;
   operators: string[];
   selectedOperator: string;
   onSelectOperator: (op: string) => void;

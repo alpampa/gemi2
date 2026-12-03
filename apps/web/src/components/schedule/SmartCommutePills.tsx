@@ -8,7 +8,7 @@ interface CommuteRoute {
   title: string;
   origin: string;
   destination: string;
-  category: "ADALAR" | "BOGAZ";
+  category: "ADALAR" | "BOGAZ" | "DIS_HATLAR";
 }
 
 const TOP_COMMUTE_ROUTES: CommuteRoute[] = [
@@ -22,7 +22,7 @@ const TOP_COMMUTE_ROUTES: CommuteRoute[] = [
 interface SmartCommutePillsProps {
   currentOrigin: string;
   currentDestination: string;
-  onSelectRoute: (origin: string, destination: string, category: "ADALAR" | "BOGAZ") => void;
+  onSelectRoute: (origin: string, destination: string, category: "ADALAR" | "BOGAZ" | "DIS_HATLAR") => void;
 }
 
 /**

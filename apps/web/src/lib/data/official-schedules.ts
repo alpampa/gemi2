@@ -4,6 +4,7 @@ import { getMaviMarmaraSchedules } from "./mavi-marmara-schedules";
 import { getDenturSchedules } from "./dentur-schedules";
 import { getPrensTurSchedules } from "./prens-tur-schedules";
 import { getTuryolSchedules } from "./turyol-schedules";
+import { getDisHatSchedules } from "./dis-hat-schedules";
 import { BOSTANCI_SEHIRHATLARI_SCHEDULES } from "./bostanci-sehirhatlari-schedules";
 import type { DenturServiceWindow } from "@/lib/agents/dentur-scraper";
 
@@ -25,7 +26,7 @@ export interface RawOfficialTrip {
   origin: string;
   destination: string;
   operator: FerryOperatorName;
-  category?: 'ADALAR' | 'BOGAZ';
+  category?: 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
 
   departureTime: string;
   arrivalTime?: string;
@@ -58,6 +59,11 @@ export interface RawOfficialTrip {
    */
   serviceFrequencyLabel?: string;
   /**
+   * Resmî tarifede YAZILI hizmet notu (örn. "Hafta içi yalnızca Cuma günleri
+   * yapılır"). Gün bayraklarının anlatamadığı kısıtı yolcuya aynen gösterir.
+   */
+  serviceNote?: string;
+  /**
    * Resmî kaynakta yazılı özel servis pencereleri (yoğun saat ring, gece
    * sıklığı). Saat listesi değildir; olduğu gibi gösterilir.
    */
@@ -78,6 +84,8 @@ export interface RawOfficialTrip {
  * - Dentur Avrasya: denturavrasya.com hat sayfalarından canlı parse edilmiş veri.
  * - Prens Tur     : prenstur.net resmi 2026-2027 kış tarifesi afişinden çıkarılmış doğrulanmış veri.
  * - Turyol        : turyol.com iç arama motorundan canlı çekilmiş doğrulanmış veri.
+ * - Dış Hatlar    : Turyol'un Çınarcık/Kocadere/Esenköy (Yalova) hatları; resmî
+ *                   tarife servisinden doğrulanmış saat, gün ve ücret.
  */
 const baseTrips = (rawSchedules as unknown as RawOfficialTrip[]).filter(
   (trip) => !["sh-2026-1205", "sh-2026-1234", "sh-2026-1259"].includes(trip.id),
@@ -87,6 +95,7 @@ const maviMarmaraTrips = getMaviMarmaraSchedules();
 const denturTrips = getDenturSchedules();
 const prensTurTrips = getPrensTurSchedules();
 const turyolTrips = getTuryolSchedules();
+const disHatTrips = getDisHatSchedules();
 
 export const OFFICIAL_SCHEDULES_DATA: RawOfficialTrip[] = [
   ...baseTrips,
@@ -96,4 +105,5 @@ export const OFFICIAL_SCHEDULES_DATA: RawOfficialTrip[] = [
   ...denturTrips,
   ...prensTurTrips,
   ...turyolTrips,
+  ...disHatTrips,
 ];

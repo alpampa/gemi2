@@ -54,6 +54,8 @@ import { useLocalStorageValue } from "@/hooks/useLocalStorageValue";
 import { LiveTripTrackerBar } from "@/components/schedule/LiveTripTrackerBar";
 import { IslandHopPickerModal } from "@/components/schedule/IslandHopPickerModal";
 import { PIER_GEO_COORDINATES, calculateDistanceKm, isIslandRoute } from "@/lib/data/piers";
+import { tripMatchesCategory, type TripCategoryFilter } from "@/lib/utils/schedule-category";
+import { DIS_HAT_UNVERIFIED_NOTE } from "@/lib/data/dis-hat-schedules";
 import { IMMINENT_DEPARTURE_MS, FAST_TICK_THRESHOLD_MIN, SLOW_TICK_INTERVAL_MS } from "@/lib/constants";
 import { useAnnouncements } from "@/hooks/useAnnouncements";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
@@ -147,7 +149,7 @@ export function ScheduleListClient({
   const todayDateKey = getIstanbulDateKey(now);
 
   const [selectedSchedule, setSelectedSchedule] = useState<ScheduleCardDto | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<"ADALAR" | "BOGAZ" | "ALL">(scheduleCategory);
+  const [selectedCategory, setSelectedCategory] = useState<TripCategoryFilter>(scheduleCategory);
   const [selectedOrigin, setSelectedOrigin] = useState<string>(initialOrigin || "ALL");
   const [selectedDestination, setSelectedDestination] = useState<string>("ALL");
   const [selectedOperator, setSelectedOperator] = useState<string>("ALL");
@@ -177,7 +179,7 @@ export function ScheduleListClient({
     (showPlanner ? 1 : 0) +
     (isCompactDensity ? 1 : 0);
 
-  const updateCategory = (category: "ADALAR" | "BOGAZ" | "ALL") => {
+  const updateCategory = (category: TripCategoryFilter) => {
     setSelectedCategory(category);
     setScheduleCategory(category);
   };
@@ -206,7 +208,7 @@ export function ScheduleListClient({
       // Paylaşılan bir rota bağlantısıyla gelindiğinde kategori kilidini aç
       if (!catParam) setSelectedCategory("ALL");
     }
-    if (catParam === "ADALAR" || catParam === "BOGAZ" || catParam === "ALL") {
+    if (catParam === "ADALAR" || catParam === "BOGAZ" || catParam === "DIS_HATLAR" || catParam === "ALL") {
       setSelectedCategory(catParam);
     }
     if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= initialDateKey && dateParam <= addDateDays(initialDateKey, 14)) {
@@ -403,11 +405,9 @@ export function ScheduleListClient({
           setGeoStatus("ACTIVE");
           const categoryHasPier =
             selectedCategory === "ALL" ||
-            effectiveSchedules.some((s) => {
-              if (s.origin !== closest.name) return false;
-              const island = isIslandRoute(s.origin, s.destination);
-              return selectedCategory === "ADALAR" ? island : !island;
-            });
+            effectiveSchedules.some(
+              (s) => s.origin === closest.name && tripMatchesCategory(s, selectedCategory)
+            );
           if (!categoryHasPier) {
             updateCategory("ALL");
           }
@@ -480,17 +480,14 @@ export function ScheduleListClient({
         if (selectedOrigin !== "ALL" && selectedDestination !== "ALL") return true;
         if (selectedCategory === "ALL") return true;
 
-        const isCurrentLegIsland = isIslandRoute(dyn.currentOrigin, dyn.destination);
-
-        if (selectedCategory === "ADALAR") {
-          return isCurrentLegIsland;
-        }
-
-        if (selectedCategory === "BOGAZ") {
-          return !isCurrentLegIsland;
-        }
-
-        return true;
+        return tripMatchesCategory(
+          {
+            origin: dyn.currentOrigin,
+            destination: dyn.destination,
+            category: schedule.category,
+          },
+          selectedCategory
+        );
       });
 
     const masterList = selectedOrigin === "ALL" ? rawList.filter((item, idx) => {
@@ -536,7 +533,11 @@ export function ScheduleListClient({
     return OPERATOR_REGISTRY
       .filter((op) => {
         if (selectedCategory === "ALL") return true;
-        return op.category === "HEPSI" || op.category === selectedCategory;
+        return (
+          op.category === "HEPSI" ||
+          op.category === selectedCategory ||
+          op.alsoCategories?.includes(selectedCategory)
+        );
       })
       .map((op) => op.name);
   }, [selectedCategory]);
@@ -558,8 +559,7 @@ export function ScheduleListClient({
     if (selectedCategory === "ALL") return allPiersInSystem;
     const origins = new Set<string>();
     dayFilteredSchedules.forEach((schedule) => {
-      const island = isIslandRoute(schedule.origin, schedule.destination);
-      if ((selectedCategory === "ADALAR") !== island) return;
+      if (!tripMatchesCategory(schedule, selectedCategory)) return;
       origins.add(schedule.origin);
     });
     return Array.from(origins).sort((a, b) => a.localeCompare(b, "tr"));
@@ -569,8 +569,7 @@ export function ScheduleListClient({
     if (selectedCategory === "ALL") return allPiersInSystem;
     const piers = new Set<string>();
     dayFilteredSchedules.forEach((schedule) => {
-      const island = isIslandRoute(schedule.origin, schedule.destination);
-      if ((selectedCategory === "ADALAR") !== island) return;
+      if (!tripMatchesCategory(schedule, selectedCategory)) return;
       piers.add(schedule.origin);
       piers.add(schedule.destination);
       schedule.stops?.forEach((stop) => piers.add(stop.name));
@@ -614,8 +613,7 @@ export function ScheduleListClient({
       const hasInCat = dayFilteredSchedules.some((s) => {
         const match = s.origin === newOrigin || s.stops?.some((st) => st.name === newOrigin);
         if (!match) return false;
-        const island = isIslandRoute(s.origin, s.destination);
-        return selectedCategory === "ADALAR" ? island : !island;
+        return tripMatchesCategory(s, selectedCategory);
       });
       if (!hasInCat) updateCategory("ALL");
     }
@@ -632,8 +630,7 @@ export function ScheduleListClient({
       const hasInCat = dayFilteredSchedules.some((s) => {
         const match = s.destination === newDest || s.stops?.some((st) => st.name === newDest);
         if (!match) return false;
-        const island = isIslandRoute(s.origin, s.destination);
-        return selectedCategory === "ADALAR" ? island : !island;
+        return tripMatchesCategory(s, selectedCategory);
       });
       if (!hasInCat) updateCategory("ALL");
     }
@@ -759,10 +756,7 @@ export function ScheduleListClient({
 
   const safeguardSchedules = useMemo(() => {
     if (selectedCategory === "ALL") return dayFilteredSchedules;
-    return dayFilteredSchedules.filter((s) => {
-      const island = isIslandRoute(s.origin, s.destination);
-      return selectedCategory === "ADALAR" ? island : !island;
-    });
+    return dayFilteredSchedules.filter((s) => tripMatchesCategory(s, selectedCategory));
   }, [dayFilteredSchedules, selectedCategory]);
 
   useEffect(() => {
@@ -998,7 +992,7 @@ export function ScheduleListClient({
           </div>
 
           <div className="border-t border-slate-800/80 px-2 py-1">
-            <div className="grid grid-cols-2 gap-1 mb-1">
+            <div className="grid grid-cols-3 gap-1 mb-1">
               <button
                 type="button"
                 onClick={() => {
@@ -1029,7 +1023,28 @@ export function ScheduleListClient({
                 <span>🌊</span>
                 <span>Boğaz</span>
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  updateCategory(selectedCategory === "DIS_HATLAR" ? "ALL" : "DIS_HATLAR");
+                  setSelectedOrigin("ALL");
+                  setSelectedDestination("ALL");
+                }}
+                aria-pressed={selectedCategory === "DIS_HATLAR"}
+                title="İstanbul dışına yapılan seferler (örn. Çınarcık, Kocadere, Esenköy)"
+                className={`${chipBase} w-full min-h-8 px-2 py-0 rounded-lg text-[10px] gap-1 ${
+                  selectedCategory === "DIS_HATLAR" ? chipOn : chipOff
+                }`}
+              >
+                <span>🚢</span>
+                <span>Dış Hatlar</span>
+              </button>
             </div>
+            {selectedCategory === "DIS_HATLAR" && (
+              <p className="px-1 pb-1 text-[9.5px] leading-snug font-semibold text-amber-700 dark:text-amber-300/90">
+                {DIS_HAT_UNVERIFIED_NOTE}
+              </p>
+            )}
             <div className="w-full overflow-x-auto hide-scrollbar flex items-center gap-1.5 py-0.5">
               {favorites.map((routeKey) => {
                 const [origin, destination] = routeKey.split(" → ");
@@ -1042,7 +1057,13 @@ export function ScheduleListClient({
                       setSelectedOrigin(origin);
                       setSelectedDestination(destination);
                       setSelectedOperator("ALL");
-                      updateCategory(isIslandRoute(origin, destination) ? "ADALAR" : "BOGAZ");
+                      updateCategory(
+                        selectedCategory === "ALL"
+                          ? isIslandRoute(origin, destination)
+                            ? "ADALAR"
+                            : "BOGAZ"
+                          : selectedCategory
+                      );
                       setShowAllDay(true);
                     }}
                     title={`${origin} → ${destination} seferlerini göster`}
@@ -1311,6 +1332,7 @@ export function ScheduleListClient({
                       isContinuous={schedule.isContinuous}
                       continuousUntil={schedule.continuousUntil}
                       serviceFrequencyLabel={schedule.serviceFrequencyLabel}
+                      serviceNote={schedule.serviceNote}
                       isCompact={isCompactDensity}
                       isFeaturedHero={idx === 0 && !isTimetablePreviewMode}
                       highlightStopName={searchQuery}

@@ -10,7 +10,7 @@ export interface AiParsedQuery {
   origin?: string;
   destination?: string;
   operator?: string;
-  category?: "ADALAR" | "BOGAZ" | "ALL";
+  category?: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
   afterTime?: string;
   onlyImminent?: boolean;
   highlightedKeyword?: string;
@@ -56,7 +56,7 @@ export function parseNaturalTransitQuery(query: string): AiParsedQuery {
   let matchedOrigin: string | undefined;
   let matchedDestination: string | undefined;
   let matchedOperator: string | undefined;
-  let matchedCategory: "ADALAR" | "BOGAZ" | "ALL" | undefined;
+  let matchedCategory: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL" | undefined;
   let afterTime: string | undefined;
   let onlyImminent = false;
 
@@ -140,6 +140,21 @@ export function parseNaturalTransitQuery(query: string): AiParsedQuery {
     matchedCategory = "ADALAR";
   } else if (q.includes("boğaz") || q.includes("bogaz")) {
     matchedCategory = "BOGAZ";
+  } else if (
+    q.includes("dış hat") ||
+    q.includes("dis hat") ||
+    q.includes("çınarcık") ||
+    q.includes("cinarcik") ||
+    q.includes("kocadere") ||
+    q.includes("esenköy") ||
+    q.includes("esenkoy") ||
+    q.includes("yalova") ||
+    q.includes("bursa") ||
+    q.includes("bandırma") ||
+    q.includes("bandirma") ||
+    q.includes("armutlu")
+  ) {
+    matchedCategory = "DIS_HATLAR";
   }
 
   const isAiUnderstood = Boolean(matchedOrigin || matchedDestination || matchedOperator || afterTime || onlyImminent);

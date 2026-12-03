@@ -19,7 +19,7 @@ export type OperatorDataStatus =
   | "IMAGE_ONLY"      // tarife yalnızca görsel (OCR gerekli)
   | "STANDBY";        // henüz işlenmedi
 
-export type OperatorCategory = "ADALAR" | "BOGAZ" | "HEPSI";
+export type OperatorCategory = "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "HEPSI";
 
 export interface OperatorRecord {
   /** UI'da ve veri modelinde kullanılan sabit görünen ad (kartlarda görünür) */
@@ -36,6 +36,12 @@ export interface OperatorRecord {
   /** logonun beyaz zemin üzerinde okunurluğu için arka plan rengi */
   brandColor: string;
   category: OperatorCategory;
+  /**
+   * Firmanın birincil kategorisi dışında da hizmet verdiği bölümler.
+   * Örn. Turyol hem İstanbul içi (Şehirici/Adalar) hem İstanbul dışı
+   * (Çınarcık-Kocadere-Esenköy) çalışır; her iki bölümde de görünmelidir.
+   */
+  alsoCategories?: OperatorCategory[];
   /** veri durumu — yukarıdaki açıklamalar */
   dataStatus: OperatorDataStatus;
   /** neden / durum açıklaması (UI'da dürüst not olarak gösterilir) */
@@ -139,9 +145,10 @@ export const OPERATOR_REGISTRY: OperatorRecord[] = [
     logoPath: "/logos/operator-turyol.png",
     brandColor: "#E11D48",
     category: "HEPSI",
+    alsoCategories: ["DIS_HATLAR"],
     dataStatus: "REAL",
     statusNote:
-      "turyol.com iç arama motorundan canlı çekilmiş doğrulanmış gerçek seferler (Kadıköy, Karaköy, Eminönü, Üsküdar, Adalar).",
+      "turyol.com iç arama motorundan canlı çekilmiş doğrulanmış gerçek seferler (Kadıköy, Karaköy, Eminönü, Üsküdar, Adalar) ve İstanbul dışı Çınarcık-Kocadere-Esenköy (Yalova) hatları.",
   },
 ];
 

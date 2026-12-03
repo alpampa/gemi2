@@ -58,7 +58,28 @@ kaynak belgesinde doğrulama tarihi yayımlanmıyor: Şehir Hatları
 (`official-scraped-schedules.json`), Turyol (`turyol-scraped.json`), Prens Tur
 (JPEG afiş). Bu kayıtlar `UNKNOWN` olarak yayımlanır; tazelik iddia edilmez.
 Tarihli kaynaklar: Bostancı (05.11.2026), Mavi Marmara (04.10.2026 — kaynak
-sayfaların erişim tarihi), Dentur (JSON `generatedAt`).
+sayfaların erişim tarihi), Dentur (JSON `generatedAt`), Dış Hatlar
+(`turyol-dis-hat-scraped.json`, 03.12.2026 — Turyol resmî tarife servisi).
+
+## Dış Hatlar (İstanbul dışı seferler)
+
+`category: "DIS_HATLAR"` altında yalnızca kaynağı doğrulanmış İstanbul dışı
+seferler yayımlanır.
+
+| Hat | Kaynak | Durum |
+| --- | --- | --- |
+| Turyol — Eminönü/Kadıköy ↔ Çınarcık, Kocadere, Esenköy (Yalova) | `turyol.com/Home/Tarifeler` (POST tarife formu + `/Tarife/GetVarislar2`) | Doğrulandı 03.12.2026; saat, gün ve ücret kaynakta yazdığı gibi |
+| İDO — Bursa, Bandırma, Armutlu | `api.ido.com.tr/idows/v2/announcements` yalnızca iptal/ek sefer duyurusu veriyor; makine-okunur tarife yok | **Doğrulanamadı** — sefer yayımlanmaz, arayüzde nedeni yazılır |
+
+Kurallar:
+
+- Varış saati kaynakta yayımlanmıyorsa `arrivalTime` boş kalır; süre tahmini
+  resmî varış yerine geçmez.
+- Kaynakta yazılı hizmet kısıtı (`serviceNote`, örn. "hafta içi yalnızca Cuma")
+  kartta aynen gösterilir; gün bayrakları bunu tek başına anlatamaz.
+- Turyol hem İstanbul içi hem İstanbul dışı çalıştığı için `operator-registry`
+  içinde `alsoCategories: ["DIS_HATLAR"]` taşır; firma iki bölümde de kendi
+  tarifesiyle görünür. Aynı sefer iki kategoriye kopyalanmaz.
 
 ## Değişiklik tespiti
 

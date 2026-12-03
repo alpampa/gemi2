@@ -34,7 +34,7 @@ export interface ScheduleCardDto {
   price: string;
   priceSource?: "official-operator" | "official-fare-table" | "unknown";
   progress: number;
-  category?: 'ADALAR' | 'BOGAZ';
+  category?: 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
   stops?: { name: string; time: string }[];
   /** Yalnızca resmî tarifede yazan varış saati. */
   arrivalTime?: string;
@@ -51,6 +51,11 @@ export interface ScheduleCardDto {
    * Saat listesi değildir; olduğu gibi gösterilir.
    */
   serviceFrequencyLabel?: string;
+  /**
+   * Resmî tarifede yazılı hizmet notu (örn. "bu sefer hafta içi yalnızca Cuma
+   * günleri yapılır"). Gün bayraklarının anlatamadığı kısıtı aynen gösterir.
+   */
+  serviceNote?: string;
   /**
    * Resmî kaynakta yazılı özel servis pencereleri (yoğun saat ring, gece
    * sıklığı). Saat listesi değildir; olduğu gibi gösterilir.
