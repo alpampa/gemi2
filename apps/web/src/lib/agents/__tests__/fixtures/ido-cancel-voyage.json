@@ -1,0 +1,38 @@
+{
+  "type": "announcementResponseWsDTO",
+  "count": 4,
+  "results": [
+    {
+      "announcementContent": "Değerli Misafirimiz; Olumsuz Hava Koşulları nedeniyle 16.10.2026 Kadıköy-Yenikapı-Bursa 14:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+      "announcementDate": "15-10-2026 09:12",
+      "announcementTitle": "Kadıköy-Yenikapı-Bursa  16.10.2026 14:00",
+      "creationType": "Sefer İptali",
+      "creationTypeEnum": "CANCEL_VOYAGE",
+      "targetUserGroup": "CUSTOMER"
+    },
+    {
+      "announcementContent": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 16.10.2026 Büyükada 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+      "announcementDate": "15-10-2026 10:02",
+      "announcementTitle": "Büyükada  16.10.2026 17:35",
+      "creationType": "Sefer İptali",
+      "creationTypeEnum": "CANCEL_VOYAGE",
+      "targetUserGroup": "CUSTOMER"
+    },
+    {
+      "announcementContent": "Değerli Misafirimiz; Olumsuz Hava Koşulları nedeniyle 16.10.2026 Kadıköy-Yenikapı-Bursa 14:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+      "announcementDate": "15-10-2026 09:12",
+      "announcementTitle": "Kadıköy-Yenikapı-Bursa  16.10.2026 14:00",
+      "creationType": "Sefer İptali",
+      "creationTypeEnum": "CANCEL_VOYAGE",
+      "targetUserGroup": "CUSTOMER"
+    },
+    {
+      "announcementContent": "Değerli Misafirimiz; seferimizi iptal etmek zorunda kaldık.",
+      "announcementDate": "15-10-2026 11:00",
+      "announcementTitle": "Sefer iptali hakkında",
+      "creationType": "Sefer İptali",
+      "creationTypeEnum": "CANCEL_VOYAGE",
+      "targetUserGroup": "CUSTOMER"
+    }
+  ]
+}

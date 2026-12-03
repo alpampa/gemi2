@@ -21,10 +21,10 @@ kaldırıldı; tek kaynak bu tablodur.
 | --- | --- | --- | --- | --- |
 | Şehir Hatları | sehirhatlari.istanbul/tr/iptal-seferler | HTTP tarama (canlı) + yerel toplayıcı + snapshot | 15 dk (yerel toplayıcı, TR ağı); 00:05 TR gecelik | Erişilemezse iptal listesinde "doğrulanamadı" bloğunda gösterilir; kaynak 5 dk backoff'a alınır |
 | Dentur Avrasya | denturavrasya.com/tr-TR/duyurular | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
-| Mavi Marmara | mavimarmara.net | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
-| Turyol | turyol.com/Home/AktifPopupDuyurulari | HTTP tarama | 00:05 TR gecelik | Snapshot'a düşer |
-| İDO | ido.com.tr/tr/iptal-seferler | Yok (WAF/autotam engel) | — | UI doğrudan resmî İDO iptal sayfasını linkler; veri uydurulmaz |
-| Prens Tur | resmî site duyuru bölümü yok | Tarife afişi (JPEG) gecelik senkron | 23:00 TR | Duyuru yoksa "duyuru kaynağı yok" olarak işaretlenir |
+| Mavi Marmara | durum.mavimarmara.net/feed.json | HTTP tarama (durum akışı) | 00:05 TR gecelik | Akış `updated_at` bugün değilse kayıt kendi tarihiyle saklanır ama "bugünün iptali" sayılmaz; firma "doğrulanamadı" raporlanır |
+| Turyol | turyol.com/Home/AktifPopupDuyurulari | HTTP tarama (popup) | 00:05 TR gecelik | Sayfa imzası yoksa `FAILED` (sessiz "0 iptal" yok) |
+| İDO | api.ido.com.tr/idows/v2/announcements?searchType=CANCEL_VOYAGE + `ADDITIONAL_VOYAGE` | HTTP **POST** (resmî JSON servisi) | 00:05 TR gecelik + 15 dk yerel toplayıcı | Servis erişilemezse "doğrulanamadı"; tarihi okunamayan kayıt yayımlanmaz |
+| Prens Tur | resmî site duyuru bölümü yok | Taranamaz (web sitesi + Facebook + telefon) | — | "doğrulanamadı" olarak işaretlenir; "iptal yok" denmez |
 
 ## Tazelik sınıfları (`apps/web/src/lib/utils/data-freshness.ts`)
 

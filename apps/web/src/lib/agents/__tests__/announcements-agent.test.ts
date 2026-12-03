@@ -8,6 +8,7 @@ import {
   parseTrLongDate,
   parseMaviMarmaraStatusFeed,
   parseTuryolAnnouncements,
+  parseIdoAnnouncements,
   classifyAnnouncement,
   extractArticleBodyText,
   scrapeAllAnnouncements,
@@ -240,6 +241,39 @@ describe("Mavi Marmara duyuru ajanı (durum.mavimarmara.net feed.json fixture)",
     expect(parseMaviMarmaraStatusFeed("{bozuk", ON_17_OCT)).toHaveLength(0);
     expect(parseMaviMarmaraStatusFeed("", ON_17_OCT)).toHaveLength(0);
   });
+
+  it("bayat akış: 'iptal' bilgisi GİZLENMEZ ama bugünün iptali sayılmaz", async () => {
+    // Regresyon: feed `updated_at` bugün değilse `[]` dönülüyordu; resmî
+    // kaynağın "cancelled" dediği hatlar tamamen kayboluyor ve arayüzde
+    // sessizce "iptal yok" görünüyordu.
+    // 17.10.2026'dan bakıldığında feed damgası 16.10.2026'dır → bayat.
+    const anns = parseMaviMarmaraStatusFeed(feed, ON_17_OCT);
+    expect(anns).toHaveLength(1);
+    expect(anns[0].publishedAt).toBe("16.10.2026");
+    // Bugüne damgalanmadı: kaynağın kendi tarihi korunur.
+    expect(anns[0].body).toContain("bugüne ait doğrulanmış bilgi değil");
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("durum.mavimarmara.net")) return new Response(feed, { status: 200 });
+      throw new Error(`beklenmeyen URL: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const { coverage, snapshots } = await scrapeAllAnnouncements({
+        operators: ["Mavi Marmara"],
+        nowMs: ON_17_OCT,
+      });
+      const mm = coverage.find((c) => c.operator === "Mavi Marmara");
+      // Sessiz "SCANNED, 0 iptal" YOK: doğrulanamadı olarak raporlanır.
+      expect(mm?.status).toBe("FAILED");
+      expect(mm?.error).toContain("Beşiktaş-Kabataş");
+      expect(mm?.error).toContain("16.10.2026");
+      expect(snapshots).toHaveLength(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 describe("Turyol duyuru ajanı (ana sayfa aktif popup fixture)", () => {
@@ -285,6 +319,113 @@ describe("Turyol duyuru ajanı (ana sayfa aktif popup fixture)", () => {
   });
 });
 
+describe("İDO duyuru ajanı (api.ido.com.tr resmî iptal seferler servisi)", () => {
+  const feed = fixture("ido-cancel-voyage.json");
+
+  it("iptal seferleri sefer GÜNÜ ve SAATİ ile üretir; yayın anını geçerlilik saymaz", () => {
+    const anns = parseIdoAnnouncements(feed, ON_16_OCT);
+    // 4 kayıttan biri tarihsiz → yayımlanmaz; biri tekrar → tekilleşir.
+    expect(anns).toHaveLength(2);
+    const bursa = anns.find((a) => a.mentionedTimes?.includes("14:00"));
+    expect(bursa).toBeTruthy();
+    expect(bursa!.operator).toBe("İDO");
+    expect(bursa!.type).toBe("CANCELLED_TRIPS");
+    expect(bursa!.publishedAt).toBe("16.10.2026");
+    expect(bursa!.publishedAtSource).toBe("SOURCE");
+    expect(bursa!.sourceVerified).toBe(true);
+    expect(bursa!.body).toContain("Olumsuz Hava Koşulları");
+    expect(bursa!.sourceUrl).toContain("ido.com.tr");
+  });
+
+  it("geçmiş ve 7 günden uzak sefer günlerini yayımlamaz (pencere)", () => {
+    const past = JSON.stringify({
+      results: [
+        {
+          announcementTitle: "Kadıköy-Bursa  14.10.2026 14:00",
+          announcementContent: "14.10.2026 seferimizi iptal etmek zorunda kaldık.",
+          creationTypeEnum: "CANCEL_VOYAGE",
+        },
+      ],
+    });
+    expect(parseIdoAnnouncements(past, ON_16_OCT)).toHaveLength(0);
+
+    const farFuture = JSON.stringify({
+      results: [
+        {
+          announcementTitle: "Kadıköy-Bursa  01.11.2026 14:00",
+          announcementContent: "01.11.2026 seferimizi iptal etmek zorunda kaldık.",
+          creationTypeEnum: "CANCEL_VOYAGE",
+        },
+      ],
+    });
+    expect(parseIdoAnnouncements(farFuture, ON_16_OCT)).toHaveLength(0);
+  });
+
+  it("ek sefer / tarife değişikliği tiplerini ayırır (iptal sanmaz)", () => {
+    const mixed = JSON.stringify({
+      results: [
+        {
+          announcementTitle: "Büyükada  16.10.2026 09:00",
+          announcementContent: "16.10.2026 ek sefer düzenlenecektir.",
+          creationTypeEnum: "ADDITIONAL_VOYAGE",
+        },
+        {
+          announcementTitle: "Büyükada  16.10.2026 10:00",
+          announcementContent: "16.10.2026 sefer saati değişmiştir.",
+          creationTypeEnum: "CHANGE_VOYAGE_TIME",
+        },
+      ],
+    });
+    const anns = parseIdoAnnouncements(mixed, ON_16_OCT);
+    expect(anns.map((a) => a.type).sort()).toEqual(["EXTRA_SERVICE", "SCHEDULE_CHANGE"]);
+  });
+});
+
+describe("ÇOK KANALLI TARAMA: tek kanal boş/bozuk olsa bile iptal kaçmaz", () => {
+  it("İDO'nun bir kanalı düşse de diğer kanaldaki iptal yayımlanır", async () => {
+    const feed = fixture("ido-cancel-voyage.json");
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (!url.includes("api.ido.com.tr")) throw new Error(`beklenmeyen URL: ${url}`);
+      if (url.includes("CANCEL_VOYAGE")) return new Response(feed, { status: 200 });
+      return new Response("bozuk", { status: 500 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const { coverage, snapshots } = await scrapeAllAnnouncements({
+        operators: ["İDO"],
+        nowMs: ON_16_OCT,
+      });
+      const ido = coverage.find((c) => c.operator === "İDO");
+      expect(ido?.status).toBe("SCANNED");
+      expect(ido?.note).toContain("500");
+      expect(snapshots[0].announcements.length).toBe(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("bir kanalın boş dönmesi diğer kanaldaki iptali gizlemez (birleştirme)", async () => {
+    const feed = fixture("ido-cancel-voyage.json");
+    const empty = JSON.stringify({ results: [] });
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("CANCEL_VOYAGE")) return new Response(empty, { status: 200 });
+      return new Response(feed, { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const { snapshots } = await scrapeAllAnnouncements({
+        operators: ["İDO"],
+        nowMs: ON_16_OCT,
+      });
+      expect(snapshots[0].announcements.length).toBe(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () => {
   it("kapsam kaydı her operatörü içerir; kaynaklı/kaynaksız ayrımı kanıtlıdır", () => {
     expect(OPERATOR_SCAN_COVERAGE.length).toBe(OPERATOR_REGISTRY.length);
@@ -309,24 +450,29 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
     const denturHtml = fixture("dentur-duyurular.html");
     const mmFeed = fixture("mavi-marmara-durum-feed.json");
     const turyolHtml = fixture("turyol-aktif-popup.html");
+    const idoFeed = fixture("ido-cancel-voyage.json");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.includes("sehirhatlari.istanbul")) return new Response(shHtml, { status: 200 });
       if (url.includes("denturavrasya.com")) return new Response(denturHtml, { status: 200 });
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
+      if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
     try {
-      const { snapshots, failures, coverage } = await scrapeAllAnnouncements();
+      const { snapshots, failures, coverage } = await scrapeAllAnnouncements({
+        nowMs: ON_16_OCT,
+      });
       expect(failures).toHaveLength(0);
       expect(snapshots.map((s) => s.operator).sort()).toEqual([
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",
+        "İDO",
         "Şehir Hatları",
-      ]);
+      ].sort());
       const scanned = coverage
         .filter((c) => c.status === "SCANNED")
         .map((c) => c.operator)
@@ -335,11 +481,16 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",
+        "İDO",
         "Şehir Hatları",
-      ]);
+      ].sort());
       const noSource = coverage.filter((c) => c.status === "NO_SOURCE");
-      expect(noSource.map((c) => c.operator).sort()).toEqual(["Prens Tur", "İDO"].sort());
+      expect(noSource.map((c) => c.operator).sort()).toEqual(["Prens Tur"].sort());
       expect(noSource.every((c) => !!c.note)).toBe(true);
+      // Tek firmaya birden çok kanal: İDO'nun iki servisi de taranır.
+      const idoCalls = fetchMock.mock.calls.filter((c) => String(c[0]).includes("api.ido.com.tr"));
+      expect(idoCalls).toHaveLength(2);
+      expect(idoCalls.every((c) => (c[1] as RequestInit | undefined)?.method === "POST")).toBe(true);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -439,23 +590,28 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
     const denturHtml = fixture("dentur-duyurular.html");
     const mmFeed = fixture("mavi-marmara-durum-feed.json");
     const turyolHtml = fixture("turyol-aktif-popup.html");
+    const idoFeed = fixture("ido-cancel-voyage.json");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.includes("sehirhatlari.istanbul")) return new Response("bakım", { status: 503 });
       if (url.includes("denturavrasya.com")) return new Response(denturHtml, { status: 200 });
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
+      if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
     try {
-      const { snapshots, failures, coverage } = await scrapeAllAnnouncements();
+      const { snapshots, failures, coverage } = await scrapeAllAnnouncements({
+        nowMs: ON_16_OCT,
+      });
       expect(failures.some((f) => f.operator === "Şehir Hatları")).toBe(true);
       expect(coverage.find((c) => c.operator === "Şehir Hatları")?.status).toBe("FAILED");
       expect(coverage.find((c) => c.operator === "Dentur Avrasya")?.status).toBe("SCANNED");
       expect(coverage.find((c) => c.operator === "Mavi Marmara")?.status).toBe("SCANNED");
       expect(coverage.find((c) => c.operator === "Turyol")?.status).toBe("SCANNED");
-      expect(snapshots).toHaveLength(3);
+      expect(coverage.find((c) => c.operator === "İDO")?.status).toBe("SCANNED");
+      expect(snapshots).toHaveLength(4);
     } finally {
       vi.unstubAllGlobals();
     }

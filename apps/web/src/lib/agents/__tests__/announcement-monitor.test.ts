@@ -198,6 +198,7 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
   const denturHtml = fixture("dentur-duyurular.html");
   const mmFeed = fixture("mavi-marmara-durum-feed.json");
   const turyolHtml = fixture("turyol-aktif-popup.html");
+  const idoFeed = fixture("ido-cancel-voyage.json");
 
   function okFetch() {
     return vi.fn(async (input: RequestInfo | URL) => {
@@ -206,21 +207,25 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
       if (url.includes("denturavrasya.com")) return new Response(denturHtml, { status: 200 });
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
+      if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
       throw new Error(`beklenmeyen URL: ${url}`);
     });
   }
 
-  it("ilk tur: 4 firma kontrol edilir, sağlık OK, değişiklikler kalıcı yazılır", async () => {
+  it("ilk tur: 5 firma kontrol edilir, sağlık OK, değişiklikler kalıcı yazılır", async () => {
     vi.stubGlobal("fetch", okFetch());
     const result = await runMonitorTick({
       trigger: "test",
-      now: new Date("2026-10-19T10:00:00Z"),
+      // Fixture tarihleri: MM feed 16.10.2026 → tüm kaynaklar için ortak "bugün"
+      // 16.10 seçilir; aksi halde MM feed'i bayat sayılır (doğru davranış, ama
+      // bu testin konusu değil — bayatlık ayrı testte).
+      now: new Date("2026-10-16T10:00:00Z"),
     });
 
-    expect(result.checksAttempted).toBe(4);
-    expect(result.checksSucceeded).toBe(4);
+    expect(result.checksAttempted).toBe(5);
+    expect(result.checksSucceeded).toBe(5);
     expect(result.checksFailed).toBe(0);
-    expect(result.noSource).toBe(2);
+    expect(result.noSource).toBe(1);
     expect(result.skippedByBackoff).toBe(0);
     expect(result.persisted).toBe(true);
     expect(result.storage).toBe("memory");
@@ -232,13 +237,13 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
     expect(state.health.find((h) => h.operator === "Prens Tur")?.status).toBe("NO_SOURCE");
     expect(state.recentChanges.length).toBeGreaterThan(0);
     expect(state.lastTick?.persisted).toBe(true);
-    expect(state.archives.size).toBe(4);
+    expect(state.archives.size).toBe(5);
   });
 
   it("ikinci tur (aynı kaynak): yeni ANNOUNCED üretmez (idempotent)", async () => {
     vi.stubGlobal("fetch", okFetch());
-    await runMonitorTick({ trigger: "test", now: new Date("2026-10-19T10:00:00Z") });
-    const second = await runMonitorTick({ trigger: "test", now: new Date("2026-10-19T10:01:00Z") });
+    await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:00:00Z") });
+    const second = await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:01:00Z") });
     expect(second.changes.filter((c) => c.type === "ANNOUNCED")).toHaveLength(0);
     expect(second.changes.filter((c) => c.type === "UPDATED")).toHaveLength(0);
   });
@@ -250,13 +255,14 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
       if (url.includes("denturavrasya.com")) return new Response(denturHtml, { status: 200 });
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
+      if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", failing);
 
-    const first = await runMonitorTick({ trigger: "test", now: new Date("2026-10-19T10:00:00Z") });
-    expect(first.checksAttempted).toBe(4);
-    expect(first.checksSucceeded).toBe(3);
+    const first = await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:00:00Z") });
+    expect(first.checksAttempted).toBe(5);
+    expect(first.checksSucceeded).toBe(4);
     expect(first.checksFailed).toBe(1);
     const shHealth = (await getMonitorState()).health.find((h) => h.operator === "Şehir Hatları");
     expect(shHealth?.status).toBe("UNREACHABLE");
@@ -264,9 +270,9 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
     expect(shHealth?.backoffUntil).toBeTruthy();
     expect(first.changes.some((c) => c.type === "UNREACHABLE")).toBe(true);
 
-    const second = await runMonitorTick({ trigger: "test", now: new Date("2026-10-19T10:00:30Z") });
+    const second = await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:00:30Z") });
     expect(second.skippedByBackoff).toBe(1);
-    expect(second.checksAttempted).toBe(3);
+    expect(second.checksAttempted).toBe(4);
     expect(second.operators.find((o) => o.operator === "Şehir Hatları")?.skipped).toBe(true);
   });
 

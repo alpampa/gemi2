@@ -11,7 +11,7 @@
 
 import { fetchHtml, normalizePierName } from "@/lib/agents/scraper-agent";
 import { isAnnouncementCurrent, extractTrDate } from "@/lib/utils/announcement-filter";
-import { toTrDate } from "@/lib/utils/istanbul-date";
+import { dateKeyToDayIndex, parseTrDateKey, toTrDate } from "@/lib/utils/istanbul-date";
 import { OPERATOR_REGISTRY } from "@/lib/data/operator-registry";
 import type { OperatorAnnouncement, AnnouncementsSnapshot } from "@/lib/types/announcement";
 
@@ -309,9 +309,13 @@ export function parseMaviMarmaraStatusFeed(
   const routes = feed.routes;
   if (!routes || typeof routes !== "object") return [];
 
-  // HAYATİ DOĞRULAMA: feed.updated_at alanı kesinlikle BUGÜNÜN İstanbul tarihi olmalıdır!
-  // Eski fırtına günlerinden (ör. 17.10.2026) kalan önbellek JSON yanıtları
-  // asla bugünün iptali olarak kabul edilmez.
+  // HAYATİ DOĞRULAMA: `updated_at` okunamıyorsa kayıt yayımlanmaz (tarih uydurulmaz).
+  // Okunuyorsa tarih DEĞİŞTİRİLMEDEN korunur. NEDEN BUGÜN ŞARTI KALDIRILDI:
+  // eskiden akışın damgası bugün değilse `[]` dönülüyordu; bu, resmî kaynağın
+  // "cancelled" dediği hatları tamamen gizliyor ve arayüzde sessizce "iptal yok"
+  // görünmesine yol açıyordu. Artık kayıt kendi damgasıyla üretilir; `publishedAt`
+  // bugün değilse `isAnnouncementCurrent` onu BUGÜNÜN iptali saymaz. Bayatlık,
+  // kanalın `emptyReason`'ı üzerinden "doğrulanamadı" olarak raporlanır.
   const rawTs = typeof feed.updated_at === "string"
     ? feed.updated_at
     : typeof feed.updatedAt === "string"
@@ -319,11 +323,7 @@ export function parseMaviMarmaraStatusFeed(
       : "";
   const parsedMs = rawTs ? Date.parse(rawTs) : Number.NaN;
   const feedTrDate = !Number.isNaN(parsedMs) ? toTrDate(parsedMs) : extractTrDate(rawTs);
-  const todayTr = toTrDate(nowMs);
-
-  if (!feedTrDate || feedTrDate !== todayTr) {
-    return [];
-  }
+  if (!feedTrDate) return [];
 
   const cancelled = Object.entries(routes).filter(
     ([key, row]) => row?.status === "cancelled" && MM_ROUTE_LABELS[key]
@@ -334,7 +334,9 @@ export function parseMaviMarmaraStatusFeed(
     .map(([, row]) => (typeof row?.note === "string" ? row.note.trim() : ""))
     .filter(Boolean);
   const lines = cancelled.map(([key]) => MM_ROUTE_LABELS[key]);
-  const body = [...notes, "İptal Seferler:", ...lines].join("\n");
+  const isToday = feedTrDate === toTrDate(nowMs);
+  const ageText = isToday ? "" : `(kaynak damgası ${feedTrDate}; bugüne ait doğrulanmış bilgi değil)`;
+  const body = [...notes, "İptal Seferler:", ...lines, ...(ageText ? [ageText] : [])].join("\n");
 
   return [
     {
@@ -413,6 +415,121 @@ export function parseTuryolAnnouncements(
 }
 
 /* ------------------------------------------------------------------ */
+/* İDO (api.ido.com.tr — resmî duyuru servisi, JSON)                    */
+/* ------------------------------------------------------------------ */
+
+const IDO_ANNOUNCEMENT_BASE = "https://api.ido.com.tr/idows/v2/announcements?searchType=";
+
+/**
+ * İptalin yayımlanabileceği en uzak sefer günü (bugünden itibaren).
+ * 7 gün: yolcunun plan yapabildiği pencere. Daha uzak iptaller yok sayılmaz;
+ * kaynakta durmaya devam eder, sırası geldiğinde pencereye girer.
+ */
+export const IDO_VOYAGE_HORIZON_DAYS = 7;
+
+interface IdoRawAnnouncement {
+  announcementContent?: unknown;
+  announcementDate?: unknown;
+  announcementTitle?: unknown;
+  creationTypeEnum?: unknown;
+}
+
+function idoAnnouncementType(raw: string): OperatorAnnouncement["type"] {
+  switch (raw) {
+    case "CANCEL_VOYAGE":
+      return "CANCELLED_TRIPS";
+    case "ADDITIONAL_VOYAGE":
+      return "EXTRA_SERVICE";
+    case "CHANGE_VOYAGE_TIME":
+      return "SCHEDULE_CHANGE";
+    default:
+      return "INFO";
+  }
+}
+
+function trDateFromKey(key: number): string {
+  const year = Math.floor(key / 10000);
+  const month = Math.floor((key % 10000) / 100);
+  const day = key % 100;
+  return `${String(day).padStart(2, "0")}.${String(month).padStart(2, "0")}.${year}`;
+}
+
+/**
+ * İDO duyuru servisini ayrıştırır.
+ *
+ * NEDEN API (ve neden daha önce yoktu): ido.com.tr bir Angular uygulamasıdır;
+ * statik HTML yalnızca uygulama kabuğudur, içinde duyuru metni yoktur. Bu yüzden
+ * uzun süre "JS ile render ediliyor, taranamıyor" denildi ve İDO iptalleri
+ * arayüzde HİÇ görünmedi. Oysa sitenin kendi kullandığı resmî servis
+ * (`/idows/v2/announcements`, POST) makine-okunur JSON döner.
+ *
+ * TARİH AYRIMI (kritik, karıştırılırsa yanlış gün gösterilir):
+ *  - `announcementDate` = duyurunun YAYIN anı (ör. 30-11-2026 17:41)
+ *  - başlık/gövdedeki `GG.AA.YYYY` = iptalin GEÇERLİ OLDUĞU SEFER GÜNÜ
+ * İptal, seferin yapılacağı güne aittir. Yayın anını geçerlilik saymak, üç gün
+ * önce duyurulmuş yarınki iptali "dünün iptali" yapardı.
+ *
+ * DOĞRULAMA: sefer günü okunamayan kayıt yayımlanmaz (tarih uydurulmaz).
+ */
+export function parseIdoAnnouncements(
+  raw: string,
+  nowMs: number = Date.now()
+): OperatorAnnouncement[] {
+  const feed = parseJsonLoose<{ results?: unknown }>(raw);
+  const results = feed?.results;
+  if (!Array.isArray(results)) return [];
+
+  const todayKey = parseTrDateKey(toTrDate(nowMs));
+  if (todayKey === null) return [];
+  const todayIndex = dateKeyToDayIndex(todayKey);
+
+  const out: OperatorAnnouncement[] = [];
+  const seen = new Set<string>();
+
+  for (const item of results as IdoRawAnnouncement[]) {
+    const title =
+      typeof item.announcementTitle === "string"
+        ? item.announcementTitle.replace(/\s+/g, " ").trim()
+        : "";
+    const body =
+      typeof item.announcementContent === "string"
+        ? item.announcementContent.replace(/\s+/g, " ").trim()
+        : "";
+    const kindRaw = typeof item.creationTypeEnum === "string" ? item.creationTypeEnum.trim() : "";
+
+    const haystack = `${title} ${body}`;
+    const voyageKey = parseTrDateKey(haystack);
+    if (voyageKey === null) continue;
+    const dayDiff = dateKeyToDayIndex(voyageKey) - todayIndex;
+    if (dayDiff < 0 || dayDiff > IDO_VOYAGE_HORIZON_DAYS) continue;
+
+    const voyageDate = trDateFromKey(voyageKey);
+    const times = (title.match(/\b([01]\d|2[0-3]):[0-5]\d\b/g) ?? []).filter(
+      (t, i, arr) => arr.indexOf(t) === i
+    );
+    const slug = normalizePierName(title).slice(0, 48) || "kayit";
+    const id = `ido-${kindRaw.toLowerCase() || "duyuru"}-${voyageDate.replace(/\./g, "")}-${times[0]?.replace(":", "") ?? "saatsiz"}-${slug}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+
+    out.push({
+      id,
+      operator: "İDO",
+      title: title || `İDO duyurusu — ${voyageDate}`,
+      body: body || undefined,
+      type: idoAnnouncementType(kindRaw),
+      mentionedTimes: times,
+      publishedAt: voyageDate,
+      publishedAtSource: "SOURCE",
+      sourceUrl: "https://www.ido.com.tr/tr/iptal-seferler",
+      sourceVerified: true,
+    });
+  }
+
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
 /* ORTAK SINIFLANDIRICI                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -446,17 +563,47 @@ export function classifyAnnouncement(title: string): OperatorAnnouncement["type"
  * olmadığı için doğrulama zinciri kırılır. Kaynak erişilemiyorsa doğru
  * davranış "doğrulanamadı" demektir, sahte başarı üretmek değil.
  */
-export interface AnnouncementSource {
-  operator: string;
+/**
+ * TEK KANAL — bir firmanın iptal bilgisini yayımladığı tek bir adres.
+ *
+ * NEDEN KANAL KAVRAMI: firmalar iptal bilgisini aynı yerde yayımlamıyor.
+ * Kimi ayrı "iptal seferler" sayfası, kimi duyuru listesi, kimi ana sayfada
+ * açılan popup, kimi AJAX ile yüklenen kayan yazı, kimi makine-okunur servis
+ * kullanıyor. Tek URL'ye bağlı tarama, diğer kanallardaki iptali KAÇIRIR ve
+ * kullanıcıya sessizce "iptal yok" der. Her firma bu yüzden birden çok kanalla
+ * tanımlanır; kanallar paralel taranır, sonuçlar birleştirilir.
+ */
+export interface AnnouncementChannel {
+  /** Kullanıcıya/rapora yazılacak kanal adı (ör. "resmî iptal seferler servisi"). */
+  label: string;
   url: string;
+  /** Varsayılan GET. İDO'nun duyuru servisi POST ister. */
+  method?: "GET" | "POST";
+  body?: string;
   /**
    * `nowMs` opsiyoneldir: parser'lar "bugün" kuralını gerçek saatten değil,
    * verilen andan hesaplar. Üretimde verilmez (Date.now()); testler fixture
    * tarihini vererek takvimden bağımsız doğrulama yapar.
    */
-  parser: (html: string, nowMs?: number) => OperatorAnnouncement[];
-  parseStatus?: (html: string, nowMs?: number) => unknown;
+  parser: (text: string, nowMs?: number) => OperatorAnnouncement[];
   validate?: (text: string) => boolean;
+  /**
+   * Kanal okundu ama duyuru üretmediğinde nedenini açıklar.
+   * Ör. durum akışı 3 hattı "iptal" gösteriyor ama akış 4 gündür güncellenmedi.
+   */
+  emptyReason?: (text: string, nowMs?: number) => string | undefined;
+  /**
+   * true → boş sonuç "iptal yok" DEĞİLDİR. `emptyReason` doluysa kanal
+   * doğrulanamadı sayılır (FAILED) ve arayüz "iptal yok" demez.
+   */
+  emptyIsUnverified?: boolean;
+}
+
+export interface AnnouncementSource {
+  operator: string;
+  /** Kullanıcıya gösterilen resmî sayfa; kanalların birincil adresi. */
+  url: string;
+  channels: AnnouncementChannel[];
 }
 
 function isSehirHatlariPage(text: string): boolean {
@@ -489,39 +636,153 @@ function isTuryolPage(text: string): boolean {
   return /AktifDuyurular|AktifPopupDuyurulari/i.test(text);
 }
 
+function isIdoAnnouncementFeed(text: string): boolean {
+  const feed = parseJsonLoose<{ results?: unknown }>(text);
+  return Array.isArray(feed?.results);
+}
+
+/**
+ * Mavi Marmara durum akışında "iptal" yazan hatlar varken boş sonuç neden
+ * güvenilmez? Çünkü akışın kendi `updated_at` damgası bugün değilse, bu
+ * "iptal yok" değil "elimizde bugüne ait doğrulanmış bilgi yok" demektir.
+ * Yolcuya sessizce "iptal yok" demek yerine nedenini söylüyoruz.
+ */
+function maviMarmaraStaleReason(
+  raw: string,
+  nowMs: number = Date.now()
+): string | undefined {
+  const feed = parseJsonLoose<{
+    updated_at?: unknown;
+    updatedAt?: unknown;
+    routes?: Record<string, { status?: unknown }>;
+  }>(raw);
+  const routes = feed?.routes;
+  if (!routes || typeof routes !== "object") return undefined;
+
+  const cancelled = Object.entries(routes).filter(([, row]) => row?.status === "cancelled");
+  if (cancelled.length === 0) return undefined;
+
+  const rawTs =
+    typeof feed?.updated_at === "string"
+      ? feed.updated_at
+      : typeof feed?.updatedAt === "string"
+        ? feed.updatedAt
+        : "";
+  const parsedMs = rawTs ? Date.parse(rawTs) : Number.NaN;
+  const feedTrDate = !Number.isNaN(parsedMs) ? toTrDate(parsedMs) : extractTrDate(rawTs);
+  if (feedTrDate && feedTrDate === toTrDate(nowMs)) return undefined;
+
+  const lines = cancelled.map(([key]) => MM_ROUTE_LABELS[key] ?? key).join(", ");
+  const ageDays = Number.isFinite(parsedMs)
+    ? Math.floor((nowMs - parsedMs) / 86_400_000)
+    : null;
+  const ageText = ageDays === null ? "" : ` (${ageDays} gün önce)`;
+
+  return (
+    `Mavi Marmara durum akışı şu hatları "iptal" gösteriyor: ${lines}. ` +
+    `Ancak akışın kendi güncelleme damgası ${feedTrDate ?? "okunamadı"}${ageText} ve ` +
+    `bugüne ait doğrulanmış bilgi yok. Bayat/doğrulanamaz bilgi yayımlanmadı; ` +
+    `resmî siteyi kontrol edin.`
+  );
+}
+
 export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
   {
     operator: "Şehir Hatları",
     url: "https://sehirhatlari.istanbul/tr/iptal-seferler",
-    parser: parseSehirHatlariAnnouncements,
-    parseStatus: parseSehirHatlariCancellationStatus,
-    validate: isSehirHatlariPage,
+    channels: [
+      {
+        label: "resmî iptal seferler sayfası",
+        url: "https://sehirhatlari.istanbul/tr/iptal-seferler",
+        parser: parseSehirHatlariAnnouncements,
+        validate: isSehirHatlariPage,
+      },
+    ],
   },
   {
     operator: "Dentur Avrasya",
     url: "https://www.denturavrasya.com/tr-TR/duyurular",
-    parser: parseDenturAnnouncements,
-    validate: isDenturPage,
+    channels: [
+      {
+        label: "resmî duyurular listesi",
+        url: "https://www.denturavrasya.com/tr-TR/duyurular",
+        parser: parseDenturAnnouncements,
+        validate: isDenturPage,
+      },
+    ],
   },
   {
     operator: "Mavi Marmara",
     url: "https://durum.mavimarmara.net/feed.json",
-    parser: parseMaviMarmaraStatusFeed,
-    validate: isMaviMarmaraFeed,
+    channels: [
+      {
+        label: "resmî canlı durum akışı",
+        url: "https://durum.mavimarmara.net/feed.json",
+        parser: parseMaviMarmaraStatusFeed,
+        validate: isMaviMarmaraFeed,
+        /*
+         * BOŞ SONUÇ GÜVENİLİR DEĞİL: durum akışı hat bazında "cancelled"
+         * diyorsa ama akışın kendi `updated_at` damgası bugün değilse, bu bir
+         * "iptal yok" bilgisi değildir; bayat/çelişkili bir durumdur. Boş
+         * sonucu "taranmış, iptal yok" diye raporlamak sessiz yalandır.
+         */
+        emptyIsUnverified: true,
+        emptyReason: maviMarmaraStaleReason,
+      },
+    ],
   },
   {
     operator: "Turyol",
     url: "https://turyol.com/Home/AktifPopupDuyurulari",
-    parser: parseTuryolAnnouncements,
-    validate: isTuryolPage,
+    channels: [
+      {
+        label: "resmî aktif popup duyurusu",
+        url: "https://turyol.com/Home/AktifPopupDuyurulari",
+        parser: parseTuryolAnnouncements,
+        validate: isTuryolPage,
+      },
+    ],
+  },
+  {
+    /*
+     * İDO — NEDEN EKLENDİ: daha önce "JS ile render ediliyor" denilerek kapsam
+     * dışı bırakılmıştı. Sitenin kendi kullandığı resmî servis JSON döndüğü
+     * için bu boşluk kapandı. İki kanal:
+     *  1) iptal seferler (CANCEL_VOYAGE)
+     *  2) ek/tarife değişikliği (ADDITIONAL_VOYAGE → içinde CANCEL_VOYAGE de var)
+     * Aynı kayıt iki kanalda da gelebilir; birleştirme tekilleştirir.
+     */
+    operator: "İDO",
+    url: "https://www.ido.com.tr/tr/iptal-seferler",
+    channels: [
+      {
+        label: "resmî iptal seferler servisi",
+        url: `${IDO_ANNOUNCEMENT_BASE}CANCEL_VOYAGE`,
+        method: "POST",
+        parser: parseIdoAnnouncements,
+        validate: isIdoAnnouncementFeed,
+      },
+      {
+        label: "resmî ek sefer / tarife değişikliği servisi",
+        url: `${IDO_ANNOUNCEMENT_BASE}ADDITIONAL_VOYAGE`,
+        method: "POST",
+        parser: parseIdoAnnouncements,
+        validate: isIdoAnnouncementFeed,
+      },
+    ],
   },
 ];
 
+/**
+ * Kaynak yok mu, yoksa biz mi okuyamıyoruz? Bu ayrım kanıtla yapılır.
+ * 03.12.2026: Prens Tur'un kendi SSS sayfası iptallerin web sitesi + Facebook +
+ * telefon üzerinden duyurulduğunu söylüyor; sitede duyuru bölümü yok
+ * (/duyurular, /duyuru.html, /haberler.html → 404; tek "Haberler" bağlantısı
+ * Facebook sayfasına gidiyor).
+ */
 const NO_SOURCE_NOTES: Record<string, string> = {
-  "İDO":
-    "ido.com.tr/tr/iptal-seferler HTTP 200 dönüyor ancak içerik JavaScript ile üretiliyor; statik HTML'de iptal kaydı yok (03.12.2026 doğrulandı). Sunucu tarafında güvenilir biçimde ayrıştırılamadığı için canlı tarama kapsamına alınmadı; kullanıcı resmî sayfaya yönlendirilir.",
   "Prens Tur":
-    "Resmi sitede duyuru bölümü yok: prenstur.net/duyurular, /duyuru.html, /haberler.html → tümü 404. Tarife yalnızca JPEG afiş; iptal duyurusu web'de yayınlanmıyor.",
+    "Prens Tur iptalleri kendi SSS'sine göre web sitesi, Facebook (facebook.com/prenstur) ve telefonla duyuruyor; sitede makine-okunur duyuru bölümü yok (/duyurular, /duyuru.html, /haberler.html → 404). Facebook içeriği kimlik doğrulama gerektirdiği için taranmıyor. Bu firma için 'iptal yok' DENMEZ; resmî kanalları kontrol edin.",
 };
 
 export interface OperatorScanCoverage {
@@ -564,16 +825,41 @@ export interface SourceFetchResult {
  * dürüst bir hata olarak yukarı taşınır; çağıran taraf "doğrulanamadı" gösterir.
  */
 export async function fetchAnnouncementSource(
-  source: Pick<AnnouncementSource, "url" | "validate">,
+  source: Pick<AnnouncementChannel, "url" | "validate" | "method" | "body">,
   timeoutMs: number
 ): Promise<SourceFetchResult> {
   const validate = source.validate ?? ((text: string) => text.length > 0);
 
-  const text = await fetchHtml(source.url, LIVE_SCRAPE_UA, {
-    timeoutMs,
-    fresh: true,
-    extraHeaders: LIVE_SCRAPE_HEADERS,
-  });
+  let text: string;
+  if (source.method === "POST") {
+    /**
+     * NEDEN AYRI: İDO'nun resmî duyuru servisi GET'e `405 Method Not Allowed`
+     * döner; aynı adres yalnız POST ile 200/JSON verir. İstek gövdesi boştur
+     * (filtre query string'de). Bu, WAF atlatma değildir: sitenin kendi
+     * Angular uygulaması da tam olarak bu isteği atıyor.
+     */
+    const res = await fetch(source.url, {
+      method: "POST",
+      headers: {
+        "User-Agent": LIVE_SCRAPE_UA,
+        Accept: "application/json, text/plain, */*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        Origin: "https://www.ido.com.tr",
+        Referer: "https://www.ido.com.tr/tr/iptal-seferler",
+      },
+      body: source.body ?? "",
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${source.url}`);
+    text = await res.text();
+  } else {
+    text = await fetchHtml(source.url, LIVE_SCRAPE_UA, {
+      timeoutMs,
+      fresh: true,
+      extraHeaders: LIVE_SCRAPE_HEADERS,
+    });
+  }
   if (!validate(text)) {
     throw new Error(`Kaynak alınamadı — direct: geçersiz içerik (${source.url})`);
   }
@@ -655,8 +941,53 @@ export async function scrapeAllAnnouncements(options?: {
     sources.map(async (source) => {
       const started = Date.now();
       try {
-        const { text: html, via } = await fetchAnnouncementSource(source, SOURCE_TIMEOUT_MS);
-        const announcements = source.parser(html, nowMs);
+        /**
+         * ÇOK KANAL: bir firma iptali birden çok yerde yayımlayabilir (ayrı
+         * iptal sayfası, duyuru listesi, ana sayfa popup'ı, AJAX kayan yazı,
+         * makine-okunur servis). Kanallar paralel taranır; TEK kanalın boş
+         * dönmesi diğerindeki iptali gizlemez. Birleştirme `id` ile tekilleştirir.
+         */
+        const channelResults = await Promise.allSettled(
+          source.channels.map(async (channel) => {
+            const { text, via } = await fetchAnnouncementSource(channel, SOURCE_TIMEOUT_MS);
+            const parsed = channel.parser(text, nowMs);
+            return { channel, text, announcements: parsed, via };
+          })
+        );
+
+        const announcements: OperatorAnnouncement[] = [];
+        const seen = new Set<string>();
+        const channelErrors: string[] = [];
+        /** Boş/geçersiz sonuç nedenleri — "iptal yok" demeden önce kanıt. */
+        const unverifiedReasons: string[] = [];
+        let via: "direct" | undefined;
+
+        channelResults.forEach((result) => {
+          if (result.status === "rejected") {
+            const msg = result.reason?.message || String(result.reason);
+            channelErrors.push(msg);
+            return;
+          }
+          const { channel, text, announcements: parsed, via: channelVia } = result.value;
+          via = channelVia;
+          for (const a of parsed) {
+            if (seen.has(a.id)) continue;
+            seen.add(a.id);
+            announcements.push(a);
+          }
+          /**
+           * Kanal okundu ama "bugün" için geçerli tek bir duyuru üretmedi:
+           * - saf boşsa ve kanal `emptyIsUnverified` diyorsa, bu "iptal yok"
+           *   DEĞİLDİR (ör. durum akışı hâlâ "iptal" diyor ama damgası bayat).
+           * - doğrulanamayan kanalın nedenini yukarı taşı.
+           */
+          const hasCurrent = parsed.some((a) => isAnnouncementCurrent(a, nowMs));
+          if (!hasCurrent && channel.emptyIsUnverified) {
+            const reason = channel.emptyReason?.(text, nowMs);
+            if (reason) unverifiedReasons.push(`${channel.label}: ${reason}`);
+          }
+        });
+
         // KESİN KURAL: Kaynaktan gerçek yayın tarihi (publishedAt) gelmeyen hiçbir
         // duyuru bugünün tarihiyle damgalanmaz! Yalnızca kaynaktan tarihi doğrulanmış
         // duyurular SOURCE olarak işaretlenir.
@@ -666,7 +997,7 @@ export async function scrapeAllAnnouncements(options?: {
           }
         }
         await enrichCancellationBodies(announcements, nowMs);
-        return { source, announcements, via };
+        return { source, announcements, via, channelErrors, unverifiedReasons };
       } finally {
         latencies.set(source.operator, Date.now() - started);
       }
@@ -676,7 +1007,41 @@ export async function scrapeAllAnnouncements(options?: {
   settled.forEach((result, idx) => {
     const source = sources[idx];
     if (result.status === "fulfilled") {
-      const { announcements, via } = result.value;
+      const { announcements, via, channelErrors, unverifiedReasons } = result.value;
+      const anyChannelWorked = channelErrors.length < source.channels.length;
+
+      if (!anyChannelWorked) {
+        // Hiçbir kanal okunamadı → dürüst FAILED (sahte "iptal yok" yok).
+        const error = channelErrors.join(" | ") || "Tüm kanallar başarısız";
+        failuresList.push({ operator: source.operator, error });
+        coverage.push({
+          operator: source.operator,
+          status: "FAILED",
+          url: source.url,
+          error,
+          latencyMs: latencies.get(source.operator),
+        });
+        return;
+      }
+
+      if (unverifiedReasons.length > 0) {
+        /**
+         * Kanal okundu ama "bugün" için doğrulanmış bilgi üretmedi. Yolcuya
+         * sessizce "iptal yok" demek yerine "doğrulanamadı" diyoruz.
+         */
+        const error = unverifiedReasons.join(" | ");
+        failuresList.push({ operator: source.operator, error });
+        coverage.push({
+          operator: source.operator,
+          status: "FAILED",
+          url: source.url,
+          error,
+          latencyMs: latencies.get(source.operator),
+          via,
+        });
+        return;
+      }
+
       snapshots.push({
         operator: source.operator,
         // Damga, taramanın ortak saatinden üretilir: gece yarısını geçen bir
@@ -692,6 +1057,8 @@ export async function scrapeAllAnnouncements(options?: {
         announcementCount: announcements.length,
         latencyMs: latencies.get(source.operator),
         via,
+        // Kısmi kanal hatası sessizce yutulmaz: notta görünür.
+        ...(channelErrors.length > 0 ? { note: channelErrors.join(" | ") } : {}),
       });
     } else {
       const error = result.reason?.message || String(result.reason);
