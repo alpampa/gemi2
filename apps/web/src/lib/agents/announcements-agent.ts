@@ -475,8 +475,18 @@ function isDenturPage(text: string): boolean {
   return text.includes("/tr-TR/duyurular/");
 }
 
-function isTuryolPage(): boolean {
-  return true;
+function isTuryolPage(text: string): boolean {
+  /**
+   * NEDEN KATI: eskiden `return true` idi. Bu, sayfa bozuk/boş/yönlendirme
+   * olsa bile yanıtı "geçerli" sayıyor ve sonuçta "SCANNED, 0 duyuru" —
+   * yani "iptal yok" — üretiyordu. Sessiz başarı, veri uydurmak kadar
+   * yanıltıcıdır.
+   *
+   * Gerçek sayfa (03.12.2026, HTTP 200) `<title>AktifDuyurular</title>` ve
+   * boş bir `.container` taşıyor: popup yoksa gövde boş olur, bu geçerlidir.
+   * Bu imza yoksa yanıt geçersiz sayılır ve kaynak FAILED raporlanır.
+   */
+  return /AktifDuyurular|AktifPopupDuyurulari/i.test(text);
 }
 
 export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
@@ -509,7 +519,7 @@ export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
 
 const NO_SOURCE_NOTES: Record<string, string> = {
   "İDO":
-    "ido.com.tr resmî duyuru sayfası mevcut; ancak makine-okunur iptal duyurusu ayrıştırıcısı henüz doğrulanmadığı için canlı tarama kapsamına alınmadı.",
+    "ido.com.tr/tr/iptal-seferler HTTP 200 dönüyor ancak içerik JavaScript ile üretiliyor; statik HTML'de iptal kaydı yok (03.12.2026 doğrulandı). Sunucu tarafında güvenilir biçimde ayrıştırılamadığı için canlı tarama kapsamına alınmadı; kullanıcı resmî sayfaya yönlendirilir.",
   "Prens Tur":
     "Resmi sitede duyuru bölümü yok: prenstur.net/duyurular, /duyuru.html, /haberler.html → tümü 404. Tarife yalnızca JPEG afiş; iptal duyurusu web'de yayınlanmıyor.",
 };

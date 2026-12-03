@@ -11,6 +11,7 @@
   "departed": "ABGEFAHREN",
   "countdownPrefix": "⏳",
   "activeTrips": "Kommende Fahrten",
+  "allDayTrips": "Ganztagsfahrplan",
   "nextDeparture": "Nächste Abfahrt",
   "swap": "Richtung tauschen",
   "allRoutes": "ALLE",

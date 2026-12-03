@@ -19,8 +19,8 @@ describe("i18n mesaj dosyaları", () => {
   const tr = load("tr");
   const trKeys = Object.keys(tr).sort();
 
-  it("70 anahtar taşır (useLanguageStore sözlüğü ile aynı)", () => {
-    expect(trKeys).toHaveLength(70);
+  it("71 anahtar taşır (useLanguageStore sözlüğü ile aynı)", () => {
+    expect(trKeys).toHaveLength(71);
   });
 
   it("her dil aynı anahtar kümesine sahiptir", () => {

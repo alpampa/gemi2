@@ -397,6 +397,44 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
     }
   });
 
+  it("Turyol tanınmayan sayfa dönerse FAILED olur (sessiz '0 iptal' yok)", async () => {
+    // Regresyon: validate eskiden `return true` idi; boş/bozuk HTML "SCANNED,
+    // 0 duyuru" — yani "iptal yok" — olarak raporlanıyordu.
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("turyol.com")) {
+        return new Response("<html><body>Bu bir bakım sayfası</body></html>", { status: 200 });
+      }
+      throw new Error(`beklenmeyen URL: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const { coverage, snapshots } = await scrapeAllAnnouncements({ operators: ["Turyol"] });
+      const t = coverage.find((c) => c.operator === "Turyol");
+      expect(t?.status).toBe("FAILED");
+      expect(t?.error).toContain("geçersiz içerik");
+      expect(snapshots).toHaveLength(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("Turyol gerçek sayfa imzasıyla boş popup → SCANNED, 0 duyuru", async () => {
+    const fetchMock = vi.fn(async () =>
+      new Response("<html><head><title>AktifDuyurular</title></head><body><div class='container'></div></body></html>", {
+        status: 200,
+      })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const { coverage, snapshots } = await scrapeAllAnnouncements({ operators: ["Turyol"] });
+      expect(coverage.find((c) => c.operator === "Turyol")?.status).toBe("SCANNED");
+      expect(snapshots[0]?.announcements).toHaveLength(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("bir firma kaynağı çökerse yalnız o firma FAILED olur; diğerleri taranmaya devam eder", async () => {
     const denturHtml = fixture("dentur-duyurular.html");
     const mmFeed = fixture("mavi-marmara-durum-feed.json");

@@ -80,6 +80,7 @@ import {
   type SponsoredAdOffer,
 } from "@/lib/data/sponsored-ads";
 import { getReachableDestinations, planJourney, type RouteOption } from "@/lib/services/route-planner";
+import { sortTripsForDisplay, tripListLabelKey } from "@/lib/utils/timetable-order";
 import { useFavoritesStore } from "@/store/useFavoritesStore";
 import { checkTurkishHoliday } from "@/lib/utils/holiday-calendar";
 
@@ -650,7 +651,7 @@ export function ScheduleListClient({
     const hasSearch = searchQuery.trim().length > 0;
     const q = searchQuery.toLowerCase().trim();
 
-    return activeSchedulesWithDyn.filter(({ schedule, dyn }) => {
+    const filtered = activeSchedulesWithDyn.filter(({ schedule, dyn }) => {
       if (hasSearch) {
         if (aiAnalysis.isAiUnderstood) {
           if (aiAnalysis.origin && !matchesTurkishSearch(schedule.origin, aiAnalysis.origin) && !matchesTurkishSearch(dyn.currentOrigin, aiAnalysis.origin)) {
@@ -711,12 +712,10 @@ export function ScheduleListClient({
       }
 
       return true;
-    }).sort((a, b) => {
-      if (isTimetablePreviewMode) {
-        return a.dyn.currentDepartureTime.localeCompare(b.dyn.currentDepartureTime);
-      }
-      return a.dyn.currentTargetIso.localeCompare(b.dyn.currentTargetIso);
     });
+    // Sıralama ayrı modülde: tüm gün modunda geçmiş seferler listenin başına
+    // konmaz (bkz. lib/utils/timetable-order.ts).
+    return sortTripsForDisplay(filtered, isTimetablePreviewMode);
   }, [
     activeSchedulesWithDyn,
     selectedOrigin,
@@ -1142,8 +1141,8 @@ export function ScheduleListClient({
               <Calendar size={12} className="text-blue-600 dark:text-blue-400 shrink-0" />
               <span>
                 {activeDate !== todayDateKey
-                  ? `${dayPreviewLabel} seferleri (Tüm Gün 06:00–00:30) inceleniyor`
-                  : "Bugünün 24 Saatlik Tüm Sefer Tarifesi (06:00–00:30) gösteriliyor"}
+                  ? `${dayPreviewLabel} seferleri (Tüm Gün 00:00–23:59) inceleniyor`
+                  : "Bugünün 24 Saatlik Tüm Sefer Tarifesi (00:00–23:59) gösteriliyor"}
               </span>
             </span>
             <button
@@ -1261,7 +1260,7 @@ export function ScheduleListClient({
           {/* SONUÇ & GÜVEN META SATIRI: sefer sayısı + tarife günü/kaynak tazeliği tek satır */}
           <div className="px-3 pt-1.5 pb-1 flex items-center gap-2 min-w-0 text-[11px] font-bold text-slate-500 dark:text-slate-400">
             <span className="shrink-0">
-              {t("activeTrips")}: <strong className="text-slate-900 dark:text-white text-xs">{upcomingTrips.length}</strong>
+              {t(tripListLabelKey(isTimetablePreviewMode))}: <strong className="text-slate-900 dark:text-white text-xs">{upcomingTrips.length}</strong>
             </span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 shrink-0">·</span>
             <ServiceDataTrustBar
@@ -1419,7 +1418,7 @@ export function ScheduleListClient({
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                   {isOnline
-                    ? "Günün tüm saatlerindeki (06:00–00:30) seferleri görmek için 'Tüm Gün Tarifesini Göster' butonuna tıklayabilir veya filtreleri sıfırlayabilirsiniz."
+                    ? "Günün tüm saatlerindeki (00:00–23:59) seferleri görmek için 'Tüm Gün Tarifesini Göster' butonuna tıklayabilir veya filtreleri sıfırlayabilirsiniz."
                     : "Bağlantı geri geldiğinde seferler otomatik olarak yüklenecek."}
                 </p>
 
@@ -1445,7 +1444,7 @@ export function ScheduleListClient({
                       className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-md transition-all cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <Clock size={13} />
-                      <span>Tüm Gün Tarifesini Göster (06:00–00:30)</span>
+                      <span>Tüm Gün Tarifesini Göster (00:00–23:59)</span>
                     </button>
                   )}
                   {selectedOrigin !== "ALL" && selectedDestination !== "ALL" && (

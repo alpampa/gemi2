@@ -11,6 +11,7 @@
   "departed": "DEPARTED",
   "countdownPrefix": "⏳",
   "activeTrips": "Upcoming Trips",
+  "allDayTrips": "All-Day Timetable",
   "nextDeparture": "Next Departure",
   "swap": "Swap",
   "allRoutes": "ALL",
