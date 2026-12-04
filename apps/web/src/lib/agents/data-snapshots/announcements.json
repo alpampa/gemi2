@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:45:24.673Z",
+  "generatedAt": "2026-12-04T11:00:30.888Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 731,
+      "latencyMs": 1471,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 411,
+      "latencyMs": 1190,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
-      "latencyMs": 701,
+      "latencyMs": 1342,
       "via": "direct",
       "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 29.11.2026, 5 gün önce."
     },
@@ -32,15 +32,15 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 317,
+      "latencyMs": 902,
       "via": "direct"
     },
     {
       "operator": "İDO",
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
-      "announcementCount": 76,
-      "latencyMs": 589,
+      "announcementCount": 74,
+      "latencyMs": 1174,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-04T10:45:23.864Z",
+      "fetchedAt": "2026-12-04T11:00:29.416Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-04T10:45:23.864Z",
+      "fetchedAt": "2026-12-04T11:00:29.416Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,13 +295,13 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-04T10:45:23.864Z",
+      "fetchedAt": "2026-12-04T11:00:29.416Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-04T10:45:23.864Z",
+      "fetchedAt": "2026-12-04T11:00:29.416Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
@@ -402,7 +402,7 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-04T10:45:23.864Z",
+      "fetchedAt": "2026-12-04T11:00:29.416Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
@@ -919,34 +919,6 @@
             "18:30"
           ],
           "publishedAt": "11.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-04122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa04122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 04.12.2026 15:00",
-          "body": "Değerli Misafirimiz; 04.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "15:00"
-          ],
-          "publishedAt": "04.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-04122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa04122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 04.12.2026 14:50",
-          "body": "Değerli Misafirimiz; 04.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:50"
-          ],
-          "publishedAt": "04.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
           "sourceVerified": true
