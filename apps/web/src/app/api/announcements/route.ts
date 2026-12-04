@@ -5,16 +5,15 @@ import {
   getStoredSourceVerifications,
   selectTodaySourceAnnouncements,
 } from "@/lib/agents/data-snapshot-store";
-import { OPERATOR_SCAN_COVERAGE, type OperatorScanReport } from "@/lib/agents/announcements-agent";
+import { OPERATOR_SCAN_COVERAGE } from "@/lib/agents/announcements-agent";
 import { getLiveScan } from "@/lib/agents/live-scan-cache";
-import { matchAnnouncementsToTrips } from "@/lib/agents/announcement-trip-matcher";
 import { getMonitorState } from "@/lib/agents/announcement-monitor";
-import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
+import {
+  buildAnnouncementsPayload,
+  type CoverageWithFallback,
+} from "@/lib/agents/announcements-response";
 import { toTrDate } from "@/lib/utils/istanbul-date";
-import type {
-  DisruptionFreshness,
-  OperatorAnnouncement,
-} from "@/lib/types/announcement";
+import type { OperatorAnnouncement } from "@/lib/types/announcement";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -26,9 +25,7 @@ export const maxDuration = 60;
  * Yerel toplayıcı 15 dakikada bir çalışır; içerik değişmediğinde en geç 45
  * dakikada bir "canlıyım" damgası commit edilir (bkz. collect-announcements.mjs
  * heartbeat seyreltmesi). 120 dakika, 45 dk heartbeat + 15 dk tur + deploy
- * gecikmesinin güvenli üstüdür: geçici bir ağ/deploy sorunu veriyi
- * "doğrulanamadı"ya düşürmez, ama toplayıcı gerçekten durduysa eski damga
- * güncelmiş gibi sunulmaz.
+ * gecikmesinin güvenli üstüdür.
  */
 const STORED_VERIFICATION_MAX_AGE_MS = 120 * 60 * 1000;
 
@@ -39,7 +36,7 @@ export async function GET() {
     const archive = monitor.archives;
     const healthByOperator = new Map(monitor.health.map((h) => [h.operator, h]));
     const storedVerificationByOperator = new Map(
-      getStoredSourceVerifications().map((v) => [v.operator, v])
+      getStoredSourceVerifications().map((v) => [v.operator, v]),
     );
 
     const isHealthFresh = (operator: string): boolean => {
@@ -66,7 +63,7 @@ export async function GET() {
       useLive.set(s.operator, s.announcements);
     }
 
-    const coverage: (OperatorScanReport & { usedFallback?: boolean; checkedAt?: string })[] = [];
+    const coverage: CoverageWithFallback[] = [];
     const rawAnnouncements: OperatorAnnouncement[] = [];
 
     for (const entry of OPERATOR_SCAN_COVERAGE) {
@@ -102,28 +99,10 @@ export async function GET() {
       }
 
       const fallbackList = archived?.announcements ?? storedByOperator.get(entry.operator);
-
-      /**
-       * ARŞİV KURTARMASI (neden var):
-       * Canlı tarama başarısız olduğunda (ör. Şehir Hatları sayfası veri
-       * merkezi IP'lerine Cloudflare bot doğrulaması gösteriyor) elimizdeki
-       * BUGÜN tarihli, kaynaktan doğrulanmış duyurular yok sayılıyordu.
-       * Sonuç: doğru veri arşivde dururken arayüz "doğrulanamadı" diyordu.
-       *
-       * KURAL KORUNUR: yalnız `publishedAt === todayTr` ve kaynak tarihli
-       * (`SOURCE`) kayıtlar kullanılır. Dünün iptali asla "bugün" sayılmaz;
-       * bu yüzden arşiv kurtarması yarın kendiliğinden devre dışı kalır.
-       */
       const todayVerified = selectTodaySourceAnnouncements(fallbackList, todayTr);
       const liveFailed = !live || liveReport?.status === "FAILED";
       const storedVerification = storedVerificationByOperator.get(entry.operator);
 
-      /**
-       * Yerel toplayıcı doğrulaması "kullanılabilir" mi?
-       * Yalnız başarıyla taranmış (SCANNED), BUGÜN tarihli ve son 90 dakika
-       * içinde alınmış damga güvenilir sayılır. Eski/başarısız damga ile
-       * "iptal yok" denmez.
-       */
       const storedMs = storedVerification ? Date.parse(storedVerification.fetchedAt) : Number.NaN;
       const storedVerificationUsable =
         storedVerification?.status === "SCANNED" &&
@@ -149,16 +128,6 @@ export async function GET() {
           continue;
         }
 
-        /**
-         * "BUGÜN İPTAL YOK" DA BİR BİLGİDİR.
-         *
-         * NEDEN: canlı tarama engellenince kaynak FAILED görünüyordu; bu,
-         * iptal duyurusu olmayan bir günde kullanıcıya yanlışlıkla "bilgi
-         * eksik olabilir" dedirtiyordu. Yerel toplayıcı resmî sayfayı az önce
-         * başarıyla okuduysa "bugün iptal duyurusu yok" sonucu doğrulanmış
-         * sayılır. Damga eskiyse bu yol KULLANILMAZ (bayat veri güncel
-         * gösterilmez).
-         */
         if (storedVerificationUsable) {
           coverage.push({
             operator: entry.operator,
@@ -191,53 +160,20 @@ export async function GET() {
             url: entry.url,
             announcementCount: 0,
             note: "Bugün aktif iptal duyurusu bulunmamaktadır.",
-          }
+          },
         );
       }
     }
 
-    // KESİN KURAL: Yalnızca BUGÜNÜN (todayTr) resmî kaynak tarihli (publishedAtSource === "SOURCE")
-    // ve gerçekten iptal bildiren duyurular kabul edilir.
-    //
-    // İSTİSNA — `ongoing` (süregelen durum): hat bazında CANLI DURUM yayımlayan
-    // kaynaklar (Mavi Marmara feed.json) bir olay değil durum bildirir. Kaynak
-    // hâlâ `cancelled` diyorsa bilgi geçerlidir; "bugün damgası yok" diye
-    // gizlemek firmanın açıkça yazdığı iptali yok saymak olur. Bayatlık sınırı
-    // `isAnnouncementCurrent` içinde (ONGOING_STATUS_MAX_AGE_DAYS) uygulanır.
-    const announcements = rawAnnouncements.filter((a) => {
-      if (!a.ongoing && a.publishedAt !== todayTr) return false;
-      if (a.publishedAtSource && a.publishedAtSource !== "SOURCE") return false;
-      if (!isAnnouncementCurrent(a)) return false;
-      if (a.type !== "CANCELLATION" && a.type !== "CANCELLED_TRIPS") return false;
-      const text = `${a.title || ""} ${a.body || ""}`.toLocaleLowerCase("tr-TR");
-      if (text.includes("bulunmamaktadır") || text.includes("bulunmamaktadir")) return false;
-      return text.includes("iptal") || text.includes("yapılamamakta") || text.includes("yapilamamakta");
+    const { announcements, disruptions } = buildAnnouncementsPayload({
+      rawAnnouncements,
+      coverage,
+      health: monitor.health,
+      todayTr,
     });
-
-    const fallbackOperators = new Set(
-      coverage.filter((c) => c.usedFallback).map((c) => c.operator)
-    );
-    const freshnessFor = (operator: string): DisruptionFreshness => {
-      const health = healthByOperator.get(operator);
-      if (fallbackOperators.has(operator) || health?.status === "UNREACHABLE") return "STALE";
-      if (health?.status === "OK") return "FRESH";
-      return "FRESH";
-    };
-
-    const disruptions = matchAnnouncementsToTrips(announcements)
-      .filter((d) => d.kind === "CANCELLED" && !fallbackOperators.has(d.operator))
-      .map((d) => ({ ...d, freshness: freshnessFor(d.operator) }));
 
     const storedMeta = getStoredAnnouncementsMeta();
 
-    /**
-     * BAYATLIK DAMGASI (kullanıcıya görünür).
-     *
-     * Snapshot'ın `generatedAt` damgası, yerel toplayıcının resmî kaynakları
-     * en son başarıyla okuduğu andır. 120 dakikayı aşan damga "güncel" kabul
-     * edilmez; arayüz bunu kırmızı uyarıyla gösterir. Damga hiç yoksa yaş
-     * uydurulmaz (`null`) ve `stale: true` kalır — "bilinmiyor" dürüst sonuçtur.
-     */
     const verificationMaxAgeMinutes = STORED_VERIFICATION_MAX_AGE_MS / 60_000;
     const storedSnapshotMs = storedMeta.generatedAt
       ? Date.parse(storedMeta.generatedAt)

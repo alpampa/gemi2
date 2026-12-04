@@ -34,51 +34,58 @@ jobs:
         run: npm ci
         working-directory: .
 
-      # 1. CANLI DENTUR TARİFESİNİ ÇEK ve dentur-schedules.json'i birebir yeniden üret
-      #
-      # `continue-on-error`: iki kaynak BİRBİRİNDEN BAĞIMSIZDIR. Önceden Dentur
-      # adımı düşünce duyuru adımı hiç çalışmıyordu; yani tek kaynağın arızası
-      # diğerinin de doğrulama damgasını durduruyordu. Artık ikisi de denenir,
-      # sonuç özet tablosunda ayrı ayrı raporlanır ve en sonda iş akışı yine
-      # kırmızıya çevrilir (hata sessizce yutulmaz).
+      # 1. CANLI DENTUR TARİFESİNİ ÇEK
       - name: Dentur tarifesini canlı çek (resmi site)
         id: dentur
         continue-on-error: true
         run: GENERATE_DENTUR=1 npx vitest run src/lib/agents/__tests__/generate-dentur-data.test.ts
 
-      # 2. CANLI DUYURULARI ÇEK (Şehir Hatları iptal-seferler + Dentur duyurular)
+      # 2. CANLI MAVİ MARMARA TARİFESİNİ ÇEK
+      - name: Mavi Marmara tarifesini canlı çek (resmi site)
+        id: mavimarmara
+        if: always()
+        continue-on-error: true
+        run: GENERATE_MAVI_MARMARA=1 npx vitest run src/lib/agents/__tests__/generate-mavi-marmara-data.test.ts
+
+      # 3. CANLI TURYOL TARİFESİNİ ÇEK
+      - name: Turyol tarifesini canlı çek (resmi site)
+        id: turyol
+        if: always()
+        continue-on-error: true
+        run: GENERATE_TURYOL=1 npx vitest run src/lib/agents/__tests__/generate-turyol-data.test.ts
+
+      # 4. CANLI DUYURULARI ÇEK (resmî kaynaklar)
       - name: Duyuruları canlı çek (resmi siteler)
         id: announcements
         if: always()
         continue-on-error: true
         run: GENERATE_ANNOUNCEMENTS=1 npx vitest run src/lib/agents/__tests__/generate-announcements.test.ts
 
-      # 2b. FİRMA BAZLI TARAMA DURUMU
-      #
-      # NEDEN: 2026-11-29'da Şehir Hatları kaynağı aylarca HTTP 403 döndü ama
-      # üretici "kısmi başarı" ile yeşil kaldığı için bu hiç görünmedi; eksiklik
-      # kullanıcı bildirinceye kadar fark edilmedi. Özet + ::warning:: ile her
-      # gece görünür olur. Engel kaynak tarafındaysa iş KIRMIZIYA çevrilmez
-      # (kalıcı kırmızı gerçek regresyonları gizler); veri uydurulmaz.
+      # 4b. FİRMA BAZLI TARAMA DURUMU + VERİ DOĞRULAMA KAPISI
       - name: Duyuru kaynak durumunu raporla
         if: always()
         continue-on-error: true
         run: npm run report:announcements
 
-      # 3. Değişiklik olup olmadığını git diff üzerinden kontrol et
+      - name: Veri doğrulama kapısı (validate:data)
+        id: validate
+        if: always()
+        run: npm run validate:data
+
+      # 5. Değişiklik olup olmadığını git diff üzerinden kontrol et
       - name: Değişiklik var mı kontrol et
         id: diff
         if: always()
         run: |
-          echo "changed=$(git status --porcelain -- src/lib/data/dentur-schedules.json src/lib/agents/data-snapshots/announcements.json src/lib/agents/data-snapshots/fingerprints.json | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "changed=$(git status --porcelain -- src/lib/data/dentur-schedules.json src/lib/data/mavi-marmara-schedules.json src/lib/data/turyol-scraped.json src/lib/agents/data-snapshots/announcements.json src/lib/agents/data-snapshots/fingerprints.json | wc -l)" >> "$GITHUB_OUTPUT"
 
-      # 4. Değişiklik varsa commit + push (20:00 UTC → 23:00 İstanbul günlük senkron)
+      # 6. Değişiklik varsa commit + push (20:00 UTC → 23:00 İstanbul günlük senkron)
       - name: Değişiklikleri işle (gerçek veri güncellemesi)
-        if: steps.diff.outputs.changed != '0'
+        if: steps.diff.outputs.changed != '0' && steps.validate.outcome == 'success'
         run: |
           git config user.name "vapur-sync-agent[bot]"
           git config user.email "vapur-sync-agent[bot]@users.noreply.github.com"
-          git add src/lib/data/dentur-schedules.json src/lib/agents/data-snapshots/announcements.json src/lib/agents/data-snapshots/fingerprints.json
+          git add src/lib/data/dentur-schedules.json src/lib/data/mavi-marmara-schedules.json src/lib/data/turyol-scraped.json src/lib/agents/data-snapshots/announcements.json src/lib/agents/data-snapshots/fingerprints.json
           git commit -m "Gecelik 23:00 tarife/duyuru senkronu: resmi kaynaklardan güncel veri"
           git push origin main
 
@@ -91,18 +98,17 @@ jobs:
             echo "| Kaynak | Sonuç |"
             echo "| --- | --- |"
             echo "| Dentur tarifesi | ${{ steps.dentur.outcome }} |"
+            echo "| Mavi Marmara tarifesi | ${{ steps.mavimarmara.outcome }} |"
+            echo "| Turyol tarifesi | ${{ steps.turyol.outcome }} |"
             echo "| Duyurular | ${{ steps.announcements.outcome }} |"
+            echo "| Veri doğrulama kapısı | ${{ steps.validate.outcome }} |"
             echo ""
             echo "Değişen dosya sayısı: ${{ steps.diff.outputs.changed }}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Kaynak doğrulanamadıysa iş akışı KIRMIZI olmalı. `continue-on-error`
-      # yalnızca yukarıdaki adımların birbirini engellememesi içindir; hata
-      # burada açıkça tekrar yükseltilir (AGENTS.md: sessiz yutma yok).
+      # Kaynak doğrulanamadıysa iş akışı KIRMIZI olmalı (AGENTS.md: sessiz yutma yok).
       - name: Doğrulanamayan kaynak varsa kırmızıya çevir
-        if: always() && (steps.dentur.outcome == 'failure' || steps.announcements.outcome == 'failure')
+        if: always() && (steps.dentur.outcome == 'failure' || steps.mavimarmara.outcome == 'failure' || steps.turyol.outcome == 'failure' || steps.announcements.outcome == 'failure' || steps.validate.outcome == 'failure')
         run: |
           echo "::error::Bir veya daha fazla resmî kaynak doğrulanamadı (adım loglarına bakın)."
-          echo "Veri dosyaları DEĞİŞTİRİLMEDİ. Yolcuya son doğrulanmış veri gösterilmeye devam eder;"
-          echo "tazelik süresi (SCHEDULE_EXPIRY_DAYS) dolunca kayıtlar yayımdan kalkar."
           exit 1

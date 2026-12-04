@@ -242,8 +242,10 @@ export function SharedSeaTaxiModal({
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              aria-label="Kapat"
+              className="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <X size={16} />
             </button>
@@ -261,7 +263,7 @@ export function SharedSeaTaxiModal({
               }`}
             >
               <Users size={13} />
-              <span>Canlı İskele Lobisi ({lobby?.totalPassengers ?? 3} Yolcu)</span>
+              <span>Canlı İskele Lobisi ({lobby?.totalPassengers ?? 0} Yolcu)</span>
             </button>
 
             <button
@@ -370,8 +372,8 @@ export function SharedSeaTaxiModal({
                     📍 {lobby?.meetupPoint}
                   </p>
                   <div className="flex items-center justify-between text-[11px] font-mono pt-1 text-slate-300">
-                    <span>Mevcut Doluluk: <strong className="text-emerald-400">{lobby?.totalPassengers ?? 3} / 10 Yolcu</strong></span>
-                    <span>Kişi Başı: <strong className="text-amber-400 font-bold">{lobby?.perPersonFare ?? 420} ₺</strong></span>
+                    <span>Mevcut Doluluk: <strong className="text-emerald-400">{lobby?.totalPassengers ?? 0} / 10 Yolcu</strong></span>
+                    <span>Kişi Başı: <strong className="text-amber-400 font-bold">{lobby?.perPersonFare ?? fare.totalBoatFare} ₺</strong></span>
                   </div>
                 </div>
 
@@ -388,8 +390,19 @@ export function SharedSeaTaxiModal({
                   </div>
 
                   <div className="space-y-2">
-                    {(lobby?.participants ?? []).map((p) => {
+                    {(lobby?.participants ?? []).length === 0 ? (
+                      <div className="p-3.5 rounded-2xl border border-dashed border-slate-700 bg-slate-950/50 text-center space-y-1">
+                        <p className="text-xs font-bold text-slate-300">
+                          Bu hat için henüz bekleyen yolcu yok.
+                        </p>
+                        <p className="text-[11px] text-slate-400">
+                          İlk grubu başlatarak diğer yolcularla tekne ücretini bölüşebilirsiniz.
+                        </p>
+                      </div>
+                    ) : (
+                    (lobby?.participants ?? []).map((p) => {
                       const isMe = p.id === currentUserId;
+                      const isMasked = p.phone.includes("*");
                       return (
                         <div
                           key={p.id}
@@ -421,6 +434,11 @@ export function SharedSeaTaxiModal({
                           {/* İletişim Aksiyonları */}
                           <div className="flex items-center gap-1.5 shrink-0">
                             {!isMe ? (
+                              isMasked ? (
+                                <span className="px-2.5 py-1 rounded-xl bg-slate-800/80 text-slate-300 text-[10px] font-bold border border-slate-700">
+                                  {p.maskedPhone} · Katılınca açılır
+                                </span>
+                              ) : (
                               <>
                                 <a
                                   href={`tel:${p.phone}`}
@@ -442,6 +460,7 @@ export function SharedSeaTaxiModal({
                                   <span>WhatsApp</span>
                                 </a>
                               </>
+                              )
                             ) : (
                               <button
                                 type="button"
@@ -455,7 +474,7 @@ export function SharedSeaTaxiModal({
                           </div>
                         </div>
                       );
-                    })}
+                    }))}
                   </div>
                 </div>
 
@@ -468,7 +487,7 @@ export function SharedSeaTaxiModal({
                       className="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <UserPlus size={15} />
-                      <span>Gruba Katıl & Yolcularla Eşleş (Kişi Başı {lobby?.perPersonFare ?? 420} ₺)</span>
+                      <span>Gruba Katıl & Yolcularla Eşleş (Kişi Başı {lobby?.perPersonFare ?? fare.totalBoatFare} ₺)</span>
                     </button>
                   ) : (
                     <form onSubmit={handleJoinLobby} className="p-4 rounded-2xl bg-slate-950 border border-slate-700 space-y-3">

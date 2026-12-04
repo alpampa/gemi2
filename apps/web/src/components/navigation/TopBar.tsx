@@ -93,14 +93,25 @@ export function TopBar() {
             type="button"
             onClick={() => setIsToolsMenuOpen(!isToolsMenuOpen)}
             aria-label="Hızlı Araçlar Menüsü"
+            aria-expanded={isToolsMenuOpen}
+            aria-haspopup="menu"
             className="w-11 h-11 rounded-xl text-xs font-black transition-all border flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs cursor-pointer active:scale-95"
           >
-            <span className="text-base">⚡</span>
+            <span className="text-base" aria-hidden="true">⚡</span>
           </button>
 
           {/* Mobil Araçlar Açılır Menüsü */}
           {isToolsMenuOpen && (
-            <div className="absolute right-0 top-10 w-48 bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl py-1.5 z-50 animate-fadeIn">
+            <>
+              <div
+                className="fixed inset-0 z-40"
+                onClick={() => setIsToolsMenuOpen(false)}
+                aria-hidden="true"
+              />
+              <div
+                role="menu"
+                className="absolute right-0 top-12 w-52 bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl py-1.5 z-50 animate-fadeIn"
+              >
               <button
                 type="button"
                 onClick={() => {
@@ -134,7 +145,8 @@ export function TopBar() {
                 <RotateCcw size={14} className="text-emerald-500" />
                 <span>Önbelleği Temizle & Güncelle</span>
               </button>
-            </div>
+              </div>
+            </>
           )}
         </div>
 

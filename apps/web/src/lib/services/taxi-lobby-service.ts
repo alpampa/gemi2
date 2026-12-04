@@ -1,4 +1,4 @@
-import { SeaTaxiLobby, LobbyParticipant, LobbyChatMessage } from "../types/taxi-share";
+import { SeaTaxiLobby, LobbyParticipant } from "../types/taxi-share";
 import { getSeaTaxiRoute, calculateSeaTaxiFare, SEA_TAXI_OFFICIAL_TARIFF } from "../data/sea-taxi";
 
 const lobbies = new Map<string, SeaTaxiLobby>();
@@ -30,51 +30,16 @@ export function maskPhoneNumber(phone: string): string {
   return `${clean.slice(0, 4)} *** ** ${clean.slice(-2)}`;
 }
 
-function initPrepopulatedLobby(origin: string, destination: string): SeaTaxiLobby {
+function initEmptyLobby(origin: string, destination: string): SeaTaxiLobby {
   const route = getSeaTaxiRoute(origin, destination);
   const now = Date.now();
-  const targetTime = new Date(now + 25 * 60 * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const targetTime = new Date(now + 25 * 60 * 1000).toLocaleTimeString("tr-TR", {
+    timeZone: "Europe/Istanbul",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-  const defaultParticipants: LobbyParticipant[] = [
-    {
-      id: "p-01",
-      name: "Murat T.",
-      phone: "0532 411 20 89",
-      maskedPhone: maskPhoneNumber("0532 411 20 89"),
-      passengerCount: 1,
-      joinedAt: now - 1000 * 60 * 12,
-      note: "Turnike önünde bekliyorum, siyah montluyum"
-    },
-    {
-      id: "p-02",
-      name: "Zeynep & Arkadaşı",
-      phone: "0544 883 15 42",
-      maskedPhone: maskPhoneNumber("0544 883 15 42"),
-      passengerCount: 2,
-      joinedAt: now - 1000 * 60 * 6,
-      note: "Saat kulesi yanındayız, 1 kişi daha gelse çıkarız"
-    }
-  ];
-
-  const defaultMessages: LobbyChatMessage[] = [
-    {
-      id: "m-01",
-      senderId: "p-01",
-      senderName: "Murat T.",
-      text: "Merhaba, Bostancı'dan Büyükada'ya geçeceğiz. 1-2 kişi daha katılırsa kişi başı çok uyguna geliyor.",
-      timestamp: new Date(now - 1000 * 60 * 10).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-    },
-    {
-      id: "m-02",
-      senderId: "p-02",
-      senderName: "Zeynep & Arkadaşı",
-      text: "Biz 2 kişiyiz, katıldık! Saat kulesinin oradayız.",
-      timestamp: new Date(now - 1000 * 60 * 5).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-    }
-  ];
-
-  const totalPassengers = defaultParticipants.reduce((acc, p) => acc + p.passengerCount, 0);
-  const fare = calculateSeaTaxiFare(route.nauticalMiles, totalPassengers);
+  const fare = calculateSeaTaxiFare(route.nauticalMiles, 1);
 
   return {
     id: `lobby-${origin}-${destination}`,
@@ -85,13 +50,17 @@ function initPrepopulatedLobby(origin: string, destination: string): SeaTaxiLobb
     totalBoatFare: fare.totalBoatFare,
     nauticalMiles: route.nauticalMiles,
     perPersonFare: fare.perPersonFare,
-    totalPassengers,
+    totalPassengers: 0,
     maxCapacity: SEA_TAXI_OFFICIAL_TARIFF.maxCapacity,
-    participants: defaultParticipants,
-    messages: defaultMessages,
+    participants: [],
+    messages: [],
     createdAt: now,
     expiresAt: now + 90 * 60 * 1000 // 90 dakika geçerli
   };
+}
+
+export function __resetTaxiLobbies(): void {
+  lobbies.clear();
 }
 
 export function getOrCreateLobby(origin: string, destination: string): SeaTaxiLobby {
@@ -105,7 +74,7 @@ export function getOrCreateLobby(origin: string, destination: string): SeaTaxiLo
   }
 
   if (!lobby) {
-    lobby = initPrepopulatedLobby(origin, destination);
+    lobby = initEmptyLobby(origin, destination);
     lobbies.set(key, lobby);
   }
 

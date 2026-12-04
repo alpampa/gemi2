@@ -35,6 +35,9 @@ jobs:
         run: npm ci
         working-directory: .
 
+      - name: Data validation gate
+        run: npm run validate:data
+
       - name: Unit tests (vitest)
         run: npm test
 

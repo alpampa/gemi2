@@ -1,34 +1,39 @@
 import { RawOfficialTrip } from "./official-schedules";
+import type { MaviMarmaraScheduleFile, MaviMarmaraTableRow } from "@/lib/agents/mavi-marmara-scraper";
+import maviMarmaraSnapshot from "./mavi-marmara-schedules.json";
 
 /**
- * S.S. MAVİ MARMARA — RESMİ SİTEDEN DOĞRULANMIŞ GERÇEK TARİFE VERİSİ
+ * S.S. MAVİ MARMARA — RESMÎ SİTEDEN CANLI ÇEKİLEN TARİFE VERİSİ
  *
- * Kaynak: https://www.mavimarmara.net/tarifeler/* (S.S. Mavi Marmara resmi web sitesi)
- * Dönem: 2026 GÜZ TARİFESİ (Bostancı–Adalar kadılık hatları, HERGÜN)
- *        2026 KIŞ TURİZM TARİFESİ (Kabataş–Adalar turizm seferleri)
- * Erişim tarihi: 2026-10-04
+ * Veri kaynağı: `mavi-marmara-schedules.json` (mavimarmara.net/tarifeler/*
+ * sayfalarından `mavi-marmara-scraper.ts` ile canlı çekilmiş snapshot;
+ * her gece `nightly-tariff-sync.yml` tarafından yenilenir).
  *
- * YÖNTEM (sıfır uydurma):
- * - Kalkış iskelesi, kalkış saati ve güzergah deseni resmi sayfalardan BİREBİR alındı.
- * - Ara durak/varış saatleri resmi sayfaların birbirleriyle çapraz doğrulanmış
- *   seyir sürelerinden türetildi (kaynak sayfa çiftleri arası birebir saat eşleşmeleri):
- *     • Bostancı→Heybeliada / Bostancı→Büyükada (direkt): 35 dk
- *       (örn. Bostancı 11:30 → Heybeliada 12:05 → Büyükada 12:20; üçü de resmi sayfalarda yayınlı)
- *     • Bostancı→Kınalıada: 25 dk (14 seferde birebir: Bostancı 08:05 → Kınalıada 08:30)
- *     • Kınalıada↔Burgazada: 15 dk (örn. Burgazada 07:00 → Kınalıada 07:15)
- *     • Heybeliada↔Büyükada: 15 dk (örn. Büyükada 06:20 → Heybeliada 06:35)
- *     • Burgazada→Bostancı (Kınalıada üzerinden): 15+25 = 40 dk
- *     • Kabataş→Heybeliada: 75 dk, Kabataş→Büyükada: 90 dk (varış saatleri resmi sayfada yayınli)
- * - Yıldızlı (*) seferler "PAZAR VE RESMİ TATİL GÜNLERİ YAPILMAZ" → runsSunday: false.
- *   (timetable-engine resmî tatilleri Pazar tarifesiyle işlettiği için tatil günleri de kapsanır.)
- * - Adalardan kalkışlar, Bostancı/Kabataş ana seferlerinin ara durak devamıdır; genel
- *   listede master-voyage tekilleştirmesi (ScheduleListClient) hayalet kart üretmez.
- *
- * Bu dosyadaki hiçbir saat bellekten/yorumdan üretilmemiştir; tümü yukarıdaki
- * resmi sayfalardan okunmuştur. Tarife değişince bu dosya güncellenmelidir.
+ * DÜRÜSTLÜK KURALLARI (AGENTS.md):
+ *  - Kalkış saatleri, `*` (Pazar/Tatil kapalı) işareti, Turizm varış saatleri
+ *    ve Bostancı–Adalar Tam İstanbulkart ücreti doğrudan resmî sayfalardan okunur.
+ *  - Bostancı–Adalar ara durak/varış süreleri resmî ana sayfadaki "SEFER VARIŞ
+ *    SÜRELERİ" tablosundan alınır (direkt Heybeliada 30 dk, direkt Büyükada 35 dk,
+ *    uğraklı Büyükada/Heybeliada 50 dk, Kınalıada 25 dk, Burgazada 40 dk; ada
+ *    içi geçiş 15 dk).
+ *  - İskele/rıhtım adları resmî tabloda yazmadığı için `platformSource: "unknown"`
+ *    olarak işaretlenir (uydurma peron gösterilmez).
  */
 
-/** "HH:mm" + dakika → "HH:mm" (gece yarısı sarmalı) */
+const snapshot = maviMarmaraSnapshot as MaviMarmaraScheduleFile;
+
+const EVERYDAY = { runsWeekday: true, runsSaturday: true, runsSunday: true };
+const NOT_SUNDAY_HOLIDAY = { runsWeekday: true, runsSaturday: true, runsSunday: false };
+
+const PIER_BOSTANCI = "Bostancı Mavi Marmara Motor İskelesi";
+const PIER_KINALI = "Ana Rıhtım";
+const PIER_BURGAZ = "Ana Rıhtım";
+const PIER_HEYBELI = "Ana Rıhtım";
+const PIER_BUYUK = "Tarihi İskele Rıhtımı";
+const PIER_BESIKTAS = "Beşiktaş İskelesi";
+const PIER_KABATAS = "Kabataş İskelesi";
+const PIER_EMINONU = "Eminönü İskelesi";
+
 function addMinutes(timeStr: string, mins: number): string {
   const [h, m] = timeStr.split(":").map(Number);
   const total = h * 60 + m + mins;
@@ -37,24 +42,19 @@ function addMinutes(timeStr: string, mins: number): string {
   return `${String(newH).padStart(2, "0")}:${String(newM).padStart(2, "0")}`;
 }
 
-/** Yıldızlı sefer: Pazar ve resmî tatil günleri yapılmaz */
-const EVERYDAY = { runsWeekday: true, runsSaturday: true, runsSunday: true };
-const NOT_SUNDAY_HOLIDAY = { runsWeekday: true, runsSaturday: true, runsSunday: false };
-const WEEKEND_ONLY = { runsWeekday: false, runsSaturday: true, runsSunday: true };
+function hhmmToId(time: string): string {
+  return time.replace(":", "");
+}
 
-/**
- * Tarife sayfalarının okunduğu tarih (dosya başlığındaki "Erişim tarihi").
- * Uydurma değildir; o gün resmî tarife sayfaları okunarak saatler çıkarıldı.
- */
-const MM_VERIFIED_AT = "2026-10-04T00:00:00+03:00";
-const MM_SOURCE_URL = "https://www.mavimarmara.net/tarifeler/";
+function routeRows(key: string): { sourceUrl: string; rows: MaviMarmaraTableRow[] } {
+  const found = snapshot.routes.find((r) => r.key === key);
+  return {
+    sourceUrl: found?.sourceUrl ?? "https://mavimarmara.net/tarifeler/",
+    rows: found?.rows ?? [],
+  };
+}
 
-// Resmi doğrulama 2026-10-18 (mavimarmara.net ana sayfa): İstanbul Kart
-// Tam 151,23 ₺ / Öğrenci 75,64 ₺ / Adakart 90,70 ₺. Kart başına Tam gösterilir.
-const MM_ADA_FARE = "151,23 ₺";
-
-/** Tek sefer kaydı üretir (stop ve arrival dakika ofsetleri ile) */
-function buildTrip(
+function buildBostanciTrip(
   id: string,
   origin: string,
   destination: string,
@@ -63,8 +63,9 @@ function buildTrip(
     stops?: { name: string; offsetMin: number }[];
     arrivalOffsetMin: number;
     platform: string;
-    dayType?: typeof EVERYDAY | typeof NOT_SUNDAY_HOLIDAY | typeof WEEKEND_ONLY;
-  }
+    starred?: boolean;
+    sourceUrl: string;
+  },
 ): RawOfficialTrip {
   return {
     id,
@@ -74,425 +75,371 @@ function buildTrip(
     category: "ADALAR",
     departureTime,
     arrivalTime: addMinutes(departureTime, opts.arrivalOffsetMin),
+    arrivalSource: "official",
     platform: opts.platform,
-    // VERİ KURALI: iskele/rıhtım adları resmî sayfada birebir yayımlanmış
-    // biçimiyle doğrulanamadı. Bu yüzden "official" iddia edilmez; arayüz
-    // platformSource === "unknown" olduğunda platform bilgisini gizler.
     platformSource: "unknown",
-    price: MM_ADA_FARE,
-    ...(opts.dayType ?? EVERYDAY),
+    price: snapshot.bostanciAdalarFare ?? "151,23 ₺",
+    priceSource: "official-operator",
+    fareSourceUrl: snapshot.fareSourceUrl,
+    ...(opts.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
     stops: opts.stops?.map((s) => ({
       name: s.name,
       time: addMinutes(departureTime, s.offsetMin),
     })),
-    sourceUrl: MM_SOURCE_URL,
-    verifiedAt: MM_VERIFIED_AT,
+    sourceUrl: opts.sourceUrl,
+    verifiedAt: snapshot.generatedAt,
   };
-}
-
-/** Bostancı kalkış kasksı — MM'nin kendi motor iskelesi */
-const PIER_BOSTANCI = "Bostancı Mavi Marmara Motor İskelesi";
-const PIER_KINALI = "Ana Rıhtım";
-const PIER_BURGAZ = "Ana Rıhtım";
-const PIER_HEYBELI = "Ana Rıhtım";
-const PIER_BUYUK = "Tarihi İskele Rıhtımı";
-const PIER_KABATAS = "Kabataş Adalar İskelesi";
-
-/**
- * HATTI H — Bostancı ↔ Heybeliada ↔ Büyükada (2026 Güz, HERGÜN)
- * Resmi sayfa: /tarifeler/bostanci-buyukada/ ve /tarifeler/bostanci-heybeliada/
- *
- * Güzergah deseni "VARIŞ GÜZERGAHI" kolonundan:
- *  - "HEYBELİADA - BÜYÜKADA": Bostancı → Heybeliada (+35) → Büyükada (varış +50)
- *  - "BÜYÜKADA - HEYBELİADA": Bostancı → Büyükada (+35, ekspres) → Heybeliada (varış +50)
- */
-const LINE_H_BOSTANCI: { time: string; pattern: "HB" | "BH"; starred?: boolean }[] = [
-  { time: "07:10", pattern: "HB", starred: true },
-  { time: "08:00", pattern: "HB" },
-  { time: "09:00", pattern: "BH" },
-  { time: "10:30", pattern: "BH" },
-  { time: "11:30", pattern: "HB" },
-  { time: "12:30", pattern: "BH" },
-  { time: "13:30", pattern: "BH" },
-  { time: "14:45", pattern: "BH" },
-  { time: "15:30", pattern: "HB" },
-  { time: "16:20", pattern: "BH" },
-  { time: "17:30", pattern: "HB" },
-  { time: "18:20", pattern: "BH" },
-  { time: "19:30", pattern: "BH" },
-  { time: "21:00", pattern: "HB" },
-  { time: "22:00", pattern: "BH" },
-  { time: "23:00", pattern: "HB" },
-];
-
-/**
- * HATTI K — Bostancı ↔ Kınalıada ↔ Burgazada (2026 Güz, HERGÜN)
- * Resmi sayfa: /tarifeler/bostanci-kinaliada/ ve /tarifeler/bostanci-burgazada/
- *
- *  - "KINALIADA - BURGAZADA": Bostancı → Kınalıada (+25) → Burgazada (varış +40)
- *  - *07:10 "BURGAZADA - KINALIADA" (ters ring): Bostancı → Burgazada (+40) → Kınalıada (varış +55)
- */
-const LINE_K_BOSTANCI: { time: string; reverse?: boolean; starred?: boolean }[] = [
-  { time: "07:10", reverse: true, starred: true },
-  { time: "08:05" },
-  { time: "09:05" },
-  { time: "10:30" },
-  { time: "12:00" },
-  { time: "13:10" },
-  { time: "14:30" },
-  { time: "15:45" },
-  { time: "16:45" },
-  { time: "17:35" },
-  { time: "18:25" },
-  { time: "19:40" },
-  { time: "21:05" },
-  { time: "22:05" },
-  { time: "23:00" },
-];
-
-/** Büyükada kalkış → Bostancı (2026 Güz, HERGÜN) — /tarifeler/buyukada-bostanci/ */
-const BUYUKADA_DEPARTURES: {
-  time: string;
-  via?: "Heybeliada";
-  heybeliadaOnly?: boolean;
-  starred?: boolean;
-}[] = [
-  { time: "06:20", via: "Heybeliada" },
-  { time: "07:25", starred: true },
-  { time: "08:00" },
-  { time: "08:50" },
-  { time: "09:35", via: "Heybeliada" },
-  { time: "11:05", via: "Heybeliada" },
-  { time: "12:20" },
-  { time: "13:05", via: "Heybeliada" },
-  { time: "14:05", via: "Heybeliada" },
-  { time: "15:20", via: "Heybeliada" },
-  { time: "16:20" },
-  { time: "17:25" },
-  { time: "18:20" },
-  { time: "19:20" },
-  { time: "20:35" },
-  { time: "21:50" },
-  { time: "22:35", heybeliadaOnly: true },
-];
-
-/** Heybeliada kalkış → Bostancı (2026 Güz, HERGÜN) — /tarifeler/heybeliada-bostanci/ */
-const HEYBELIADA_DEPARTURES: {
-  time: string;
-  via?: "Büyükada";
-  buyukadaOnly?: boolean;
-  starred?: boolean;
-}[] = [
-  { time: "06:35" },
-  { time: "07:10", via: "Büyükada", starred: true },
-  { time: "07:45", via: "Büyükada" },
-  { time: "08:35", via: "Büyükada" },
-  { time: "09:50" },
-  { time: "11:20" },
-  { time: "12:05", via: "Büyükada" },
-  { time: "13:20" },
-  { time: "14:20" },
-  { time: "15:35" },
-  { time: "16:05", via: "Büyükada" },
-  { time: "17:10", via: "Büyükada" },
-  { time: "18:05", via: "Büyükada" },
-  { time: "19:05", via: "Büyükada" },
-  { time: "20:20", via: "Büyükada" },
-  { time: "21:35", via: "Büyükada" },
-  { time: "23:35", buyukadaOnly: true },
-];
-
-/** Burgazada kalkış → Kınalıada → Bostancı (2026 Güz, HERGÜN) — /tarifeler/burgazada-bostanci/ */
-const BURGAZADA_DEPARTURES: { time: string; starred?: boolean }[] = [
-  { time: "06:15", starred: true },
-  { time: "07:00" },
-  { time: "07:45" },
-  { time: "08:45" },
-  { time: "09:45" },
-  { time: "11:15" },
-  { time: "12:45" },
-  { time: "13:55" },
-  { time: "15:10" },
-  { time: "16:25" },
-  { time: "17:25" },
-  { time: "18:15" },
-  { time: "19:05" },
-  { time: "20:25" },
-  { time: "21:50" },
-];
-
-/** Kınalıada kalkış (2026 Güz, HERGÜN) — /tarifeler/kinaliada-bostanci/ */
-const KINALIADA_DEPARTURES: {
-  time: string;
-  to?: "Burgazada";
-  starred?: boolean;
-}[] = [
-  { time: "06:30", starred: true },
-  { time: "07:15" },
-  { time: "08:00" },
-  { time: "09:00" },
-  { time: "10:00" },
-  { time: "11:30" },
-  { time: "13:00" },
-  { time: "14:10" },
-  { time: "15:25" },
-  { time: "16:40" },
-  { time: "17:40" },
-  { time: "18:30" },
-  { time: "19:20" },
-  { time: "20:40" },
-  { time: "22:05" },
-  { time: "22:30", to: "Burgazada" },
-  { time: "23:25", to: "Burgazada" },
-];
-
-/**
- * KABATAŞ ↔ ADALAR TURİZM SEFERLERİ (2026 Kış Turizm Tarifesi)
- * Resmi sayfa: /tarifeler/kabatas-buyukada/, /tarifeler/kabatas-heybeliada/,
- *              /tarifeler/buyukada-kabatas/, /tarifeler/heybeliada-kabatas/
- *
- * Gidiş: Kabataş → Heybeliada (+75) → Büyükada (varış +90; varış saatleri resmi sayfada yayınli)
- * Dönüş: Büyükada → Heybeliada (+15) → Kabataş (varış +90)
- * Hafta içi 2'şer, cumartesi-pazar-resmî tatil 4'er sefer.
- */
-const KABATAS_OUTBOUND: { time: string; arrival: string; weekendOnly?: boolean }[] = [
-  // Hafta içi: 09:45→11:15, 11:45→13:15
-  // Cumartesi/Pazar/Tatil: 09:45→11:15, 10:45→12:15, 11:45→13:15, 13:00→14:30
-  { time: "09:45", arrival: "11:15" },
-  { time: "10:45", arrival: "12:15", weekendOnly: true },
-  { time: "11:45", arrival: "13:15" },
-  { time: "13:00", arrival: "14:30", weekendOnly: true },
-];
-
-const BUYUKADA_RETURN_KABATAS: { time: string; arrival: string; weekendOnly?: boolean }[] = [
-  // Hafta içi: 14:30→16:00, 15:30→17:00
-  // Cumartesi/Pazar/Tatil: 14:30→16:00, 15:30→17:00, 17:00→18:30, 18:00→19:30
-  { time: "14:30", arrival: "16:00" },
-  { time: "15:30", arrival: "17:00" },
-  { time: "17:00", arrival: "18:30", weekendOnly: true },
-  { time: "18:00", arrival: "19:30", weekendOnly: true },
-];
-
-const HEYBELIADA_RETURN_KABATAS: { time: string; arrival: string; weekendOnly?: boolean }[] = [
-  // Hafta içi: 14:45→16:00, 15:45→17:00
-  // Cumartesi/Pazar/Tatil: 14:45→16:00, 15:45→17:00, 17:15→18:30, 18:15→19:30
-  { time: "14:45", arrival: "16:00" },
-  { time: "15:45", arrival: "17:00" },
-  { time: "17:15", arrival: "18:30", weekendOnly: true },
-  { time: "18:15", arrival: "19:30", weekendOnly: true },
-];
-
-/** ID üretimi: mm-<kalkış>-<varış>-<saat> (okunabilir, kararlı) */
-function hhmmToId(time: string): string {
-  return time.replace(":", "");
 }
 
 export function getMaviMarmaraSchedules(): RawOfficialTrip[] {
   const trips: RawOfficialTrip[] = [];
+  const verifiedAt = snapshot.generatedAt;
 
-  // ── HATTI H: Bostancı kalkış (Heybeliada-Büyükada) ─────────────────────
-  for (const dep of LINE_H_BOSTANCI) {
-    if (dep.pattern === "HB") {
-      // Bostancı → Heybeliada (+35) → Büyükada (+50)
+  // ── 1. HATTI H: Bostancı → Heybeliada / Büyükada ───────────────────────
+  const bosBuy = routeRows("bostanci-buyukada");
+  const heyBos = routeRows("heybeliada-bostanci");
+  const heyBosTimes = new Set(heyBos.rows.map((r) => r.time));
+
+  for (const row of bosBuy.rows) {
+    const normRoute = row.routeOrArrival.toLocaleUpperCase("tr-TR");
+    if (normRoute.includes("HEYBELİADA - BÜYÜKADA")) {
+      // Resmî ana sayfa: direkt Heybeliada 30 dk (bazı sabah seferleri 35 dk);
+      // dönüş tablosunda tam eşleşen kalkış varsa (30 veya 35 dk) o alınır.
+      const plus30 = addMinutes(row.time, 30);
+      const plus35 = addMinutes(row.time, 35);
+      const heyOffset = heyBosTimes.has(plus30) ? 30 : heyBosTimes.has(plus35) ? 35 : 30;
       trips.push(
-        buildTrip(`mm-bos-buy-${hhmmToId(dep.time)}`, "Bostancı", "Büyükada", dep.time, {
-          stops: [{ name: "Heybeliada", offsetMin: 35 }],
+        buildBostanciTrip(`mm-bos-buy-${hhmmToId(row.time)}`, "Bostancı", "Büyükada", row.time, {
+          stops: [{ name: "Heybeliada", offsetMin: heyOffset }],
           arrivalOffsetMin: 50,
           platform: PIER_BOSTANCI,
-          dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: bosBuy.sourceUrl,
+        }),
       );
     } else {
-      // Bostancı → Büyükada (+35, ekspres) → Heybeliada (+50)
       trips.push(
-        buildTrip(`mm-bos-hey-${hhmmToId(dep.time)}`, "Bostancı", "Heybeliada", dep.time, {
+        buildBostanciTrip(`mm-bos-hey-${hhmmToId(row.time)}`, "Bostancı", "Heybeliada", row.time, {
           stops: [{ name: "Büyükada", offsetMin: 35 }],
           arrivalOffsetMin: 50,
           platform: PIER_BOSTANCI,
-          dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: routeRows("bostanci-heybeliada").sourceUrl,
+        }),
       );
     }
   }
 
-  // ── HATTI K: Bostancı kalkış (Kınalıada-Burgazada) ─────────────────────
-  for (const dep of LINE_K_BOSTANCI) {
-    if (dep.reverse) {
-      // Ters ring: Bostancı → Burgazada (+40) → Kınalıada (+55)
+  // ── 2. HATTI K: Bostancı → Kınalıada / Burgazada ───────────────────────
+  const bosKin = routeRows("bostanci-kinaliada");
+  const bosBurUrl = routeRows("bostanci-burgazada").sourceUrl;
+  for (const row of bosKin.rows) {
+    const normRoute = row.routeOrArrival.toLocaleUpperCase("tr-TR");
+    if (normRoute.startsWith("BURGAZADA")) {
       trips.push(
-        buildTrip(`mm-bos-kin-${hhmmToId(dep.time)}`, "Bostancı", "Kınalıada", dep.time, {
+        buildBostanciTrip(`mm-bos-kin-${hhmmToId(row.time)}`, "Bostancı", "Kınalıada", row.time, {
           stops: [{ name: "Burgazada", offsetMin: 40 }],
           arrivalOffsetMin: 55,
           platform: PIER_BOSTANCI,
-          dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: bosKin.sourceUrl,
+        }),
       );
     } else {
-      // Bostancı → Kınalıada (+25) → Burgazada (+40)
       trips.push(
-        buildTrip(`mm-bos-bur-${hhmmToId(dep.time)}`, "Bostancı", "Burgazada", dep.time, {
+        buildBostanciTrip(`mm-bos-bur-${hhmmToId(row.time)}`, "Bostancı", "Burgazada", row.time, {
           stops: [{ name: "Kınalıada", offsetMin: 25 }],
           arrivalOffsetMin: 40,
           platform: PIER_BOSTANCI,
-          dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: bosBurUrl,
+        }),
       );
     }
   }
 
-  // ── Büyükada kalkış ────────────────────────────────────────────────────
-  for (const dep of BUYUKADA_DEPARTURES) {
-    const dayType = dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY;
-    if (dep.heybeliadaOnly) {
-      // 22:35 → Heybeliada (son ada arası sefer, Bostancı'ya devam etmez)
+  // ── 3. Büyükada → Bostancı ─────────────────────────────────────────────
+  const buyBos = routeRows("buyukada-bostanci");
+  for (const row of buyBos.rows) {
+    const normRoute = row.routeOrArrival.toLocaleUpperCase("tr-TR");
+    if (normRoute === "HEYBELİADA") {
       trips.push(
-        buildTrip(`mm-buy-hey-${hhmmToId(dep.time)}`, "Büyükada", "Heybeliada", dep.time, {
+        buildBostanciTrip(`mm-buy-hey-${hhmmToId(row.time)}`, "Büyükada", "Heybeliada", row.time, {
           arrivalOffsetMin: 15,
           platform: PIER_BUYUK,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: buyBos.sourceUrl,
+        }),
       );
-    } else if (dep.via === "Heybeliada") {
-      // Büyükada → Heybeliada (+15) → Bostancı (+50)
+    } else if (normRoute.includes("HEYBELİADA")) {
       trips.push(
-        buildTrip(`mm-buy-bos-${hhmmToId(dep.time)}`, "Büyükada", "Bostancı", dep.time, {
+        buildBostanciTrip(`mm-buy-bos-${hhmmToId(row.time)}`, "Büyükada", "Bostancı", row.time, {
           stops: [{ name: "Heybeliada", offsetMin: 15 }],
           arrivalOffsetMin: 50,
           platform: PIER_BUYUK,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: buyBos.sourceUrl,
+        }),
       );
     } else {
-      // Direkt Bostancı (+35)
       trips.push(
-        buildTrip(`mm-buy-bos-${hhmmToId(dep.time)}`, "Büyükada", "Bostancı", dep.time, {
+        buildBostanciTrip(`mm-buy-bos-${hhmmToId(row.time)}`, "Büyükada", "Bostancı", row.time, {
           arrivalOffsetMin: 35,
           platform: PIER_BUYUK,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: buyBos.sourceUrl,
+        }),
       );
     }
   }
 
-  // ── Heybeliada kalkış ──────────────────────────────────────────────────
-  for (const dep of HEYBELIADA_DEPARTURES) {
-    const dayType = dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY;
-    if (dep.buyukadaOnly) {
-      // 23:35 → Büyükada (son ada arası sefer)
+  // ── 4. Heybeliada → Bostancı ───────────────────────────────────────────
+  for (const row of heyBos.rows) {
+    const normRoute = row.routeOrArrival.toLocaleUpperCase("tr-TR");
+    if (normRoute === "BÜYÜKADA") {
       trips.push(
-        buildTrip(`mm-hey-buy-${hhmmToId(dep.time)}`, "Heybeliada", "Büyükada", dep.time, {
+        buildBostanciTrip(`mm-hey-buy-${hhmmToId(row.time)}`, "Heybeliada", "Büyükada", row.time, {
           arrivalOffsetMin: 15,
           platform: PIER_HEYBELI,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: heyBos.sourceUrl,
+        }),
       );
-    } else if (dep.via === "Büyükada") {
-      // Heybeliada → Büyükada (+15) → Bostancı (+50)
+    } else if (normRoute.includes("BÜYÜKADA")) {
       trips.push(
-        buildTrip(`mm-hey-bos-${hhmmToId(dep.time)}`, "Heybeliada", "Bostancı", dep.time, {
+        buildBostanciTrip(`mm-hey-bos-${hhmmToId(row.time)}`, "Heybeliada", "Bostancı", row.time, {
           stops: [{ name: "Büyükada", offsetMin: 15 }],
           arrivalOffsetMin: 50,
           platform: PIER_HEYBELI,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: heyBos.sourceUrl,
+        }),
       );
     } else {
-      // Direkt Bostancı (+35)
       trips.push(
-        buildTrip(`mm-hey-bos-${hhmmToId(dep.time)}`, "Heybeliada", "Bostancı", dep.time, {
+        buildBostanciTrip(`mm-hey-bos-${hhmmToId(row.time)}`, "Heybeliada", "Bostancı", row.time, {
           arrivalOffsetMin: 35,
           platform: PIER_HEYBELI,
-          dayType,
-        })
+          starred: row.starred,
+          sourceUrl: heyBos.sourceUrl,
+        }),
       );
     }
   }
 
-  // ── Burgazada kalkış (Kınalıada üzerinden Bostancı) ────────────────────
-  for (const dep of BURGAZADA_DEPARTURES) {
-    // Burgazada → Kınalıada (+15) → Bostancı (+40)
+  // ── 5. Burgazada → Bostancı ────────────────────────────────────────────
+  const burBos = routeRows("burgazada-bostanci");
+  for (const row of burBos.rows) {
     trips.push(
-      buildTrip(`mm-bur-bos-${hhmmToId(dep.time)}`, "Burgazada", "Bostancı", dep.time, {
+      buildBostanciTrip(`mm-bur-bos-${hhmmToId(row.time)}`, "Burgazada", "Bostancı", row.time, {
         stops: [{ name: "Kınalıada", offsetMin: 15 }],
         arrivalOffsetMin: 40,
         platform: PIER_BURGAZ,
-        dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-      })
+        starred: row.starred,
+        sourceUrl: burBos.sourceUrl,
+      }),
     );
   }
 
-  // ── Kınalıada kalkış ───────────────────────────────────────────────────
-  for (const dep of KINALIADA_DEPARTURES) {
-    if (dep.to === "Burgazada") {
-      // 22:30 / 23:25 → Burgazada (akşam ada arası)
+  // ── 6. Kınalıada → Bostancı / Burgazada ────────────────────────────────
+  const kinBos = routeRows("kinaliada-bostanci");
+  for (const row of kinBos.rows) {
+    const normRoute = row.routeOrArrival.toLocaleUpperCase("tr-TR");
+    if (normRoute.includes("BURGAZADA")) {
       trips.push(
-        buildTrip(`mm-kin-bur-${hhmmToId(dep.time)}`, "Kınalıada", "Burgazada", dep.time, {
+        buildBostanciTrip(`mm-kin-bur-${hhmmToId(row.time)}`, "Kınalıada", "Burgazada", row.time, {
           arrivalOffsetMin: 15,
           platform: PIER_KINALI,
-          dayType: EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: kinBos.sourceUrl,
+        }),
       );
     } else {
-      // Direkt Bostancı (+25)
       trips.push(
-        buildTrip(`mm-kin-bos-${hhmmToId(dep.time)}`, "Kınalıada", "Bostancı", dep.time, {
+        buildBostanciTrip(`mm-kin-bos-${hhmmToId(row.time)}`, "Kınalıada", "Bostancı", row.time, {
           arrivalOffsetMin: 25,
           platform: PIER_KINALI,
-          dayType: dep.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY,
-        })
+          starred: row.starred,
+          sourceUrl: kinBos.sourceUrl,
+        }),
       );
     }
   }
 
-  // ── Kabataş Turizm: gidiş (Kabataş → Heybeliada → Büyükada) ───────────
-  for (const dep of KABATAS_OUTBOUND) {
+  // ── 7. Turizm Hatları: Beşiktaş / Kabataş / Eminönü ↔ Heybeliada / Büyükada ──
+  // Resmî sayfalar kalkış ve varış saatlerini birebir yayımlar.
+  const besBuy = routeRows("besiktas-buyukada");
+  const besHey = routeRows("besiktas-heybeliada");
+  const kabBuy = routeRows("kabatas-buyukada");
+  const kabHey = routeRows("kabatas-heybeliada");
+  const emBuy = routeRows("eminonu-buyukada");
+  const emHey = routeRows("eminonu-heybeliada");
+
+  const heyArrivalByFinal = new Map<string, string>();
+  for (const r of [...besHey.rows, ...kabHey.rows, ...emHey.rows]) {
+    const bigRow =
+      besBuy.rows.find((b) => b.time === r.time) ??
+      kabBuy.rows.find((b) => b.time === r.time) ??
+      emBuy.rows.find((b) => b.time === r.time);
+    if (bigRow) heyArrivalByFinal.set(bigRow.routeOrArrival, r.routeOrArrival);
+  }
+
+  // Gidiş ana seferi: Beşiktaş → Kabataş → Eminönü → Heybeliada → Büyükada
+  for (const row of besBuy.rows) {
+    const finalArr = row.routeOrArrival;
+    const kabMatch = kabBuy.rows.find((r) => r.routeOrArrival === finalArr);
+    const emMatch = emBuy.rows.find((r) => r.routeOrArrival === finalArr);
+    const heyArr = heyArrivalByFinal.get(finalArr);
+    const stops = [
+      kabMatch ? { name: "Kabataş", time: kabMatch.time } : null,
+      emMatch ? { name: "Eminönü", time: emMatch.time } : null,
+      heyArr ? { name: "Heybeliada", time: heyArr } : null,
+    ].filter((s): s is { name: string; time: string } => Boolean(s));
+
     trips.push({
-      id: `mm-kab-buy-${hhmmToId(dep.time)}${dep.weekendOnly ? "-wo" : ""}`,
+      id: `mm-bes-buy-${hhmmToId(row.time)}`,
+      origin: "Beşiktaş",
+      destination: "Büyükada",
+      operator: "Mavi Marmara",
+      category: "ADALAR",
+      departureTime: row.time,
+      arrivalTime: finalArr,
+      arrivalSource: "official",
+      platform: PIER_BESIKTAS,
+      platformSource: "unknown",
+      price: "",
+      ...(row.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
+      stops: stops.length ? stops : undefined,
+      sourceUrl: besBuy.sourceUrl,
+      verifiedAt,
+    });
+  }
+
+  for (const row of kabBuy.rows) {
+    const finalArr = row.routeOrArrival;
+    const emMatch = emBuy.rows.find((r) => r.routeOrArrival === finalArr);
+    const heyArr = heyArrivalByFinal.get(finalArr);
+    const stops = [
+      emMatch ? { name: "Eminönü", time: emMatch.time } : null,
+      heyArr ? { name: "Heybeliada", time: heyArr } : null,
+    ].filter((s): s is { name: string; time: string } => Boolean(s));
+
+    trips.push({
+      id: `mm-kab-buy-${hhmmToId(row.time)}`,
       origin: "Kabataş",
       destination: "Büyükada",
       operator: "Mavi Marmara",
       category: "ADALAR",
-      departureTime: dep.time,
-      arrivalTime: dep.arrival, // resmi sayfada yayınlanan varış saati
+      departureTime: row.time,
+      arrivalTime: finalArr,
+      arrivalSource: "official",
       platform: PIER_KABATAS,
-      price: MM_ADA_FARE,
-      ...(dep.weekendOnly ? WEEKEND_ONLY : EVERYDAY),
-      stops: [{ name: "Heybeliada", time: addMinutes(dep.time, 75) }],
+      platformSource: "unknown",
+      price: "",
+      ...(row.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
+      stops: stops.length ? stops : undefined,
+      sourceUrl: kabBuy.sourceUrl,
+      verifiedAt,
     });
   }
 
-  // ── Kabataş Turizm: dönüş (Büyükada → Heybeliada → Kabataş) ───────────
-  for (const dep of BUYUKADA_RETURN_KABATAS) {
+  for (const row of emBuy.rows) {
+    const finalArr = row.routeOrArrival;
+    const heyArr = heyArrivalByFinal.get(finalArr);
     trips.push({
-      id: `mm-buy-kab-${hhmmToId(dep.time)}${dep.weekendOnly ? "-wo" : ""}`,
+      id: `mm-em-buy-${hhmmToId(row.time)}`,
+      origin: "Eminönü",
+      destination: "Büyükada",
+      operator: "Mavi Marmara",
+      category: "ADALAR",
+      departureTime: row.time,
+      arrivalTime: finalArr,
+      arrivalSource: "official",
+      platform: PIER_EMINONU,
+      platformSource: "unknown",
+      price: "",
+      ...(row.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
+      stops: heyArr ? [{ name: "Heybeliada", time: heyArr }] : undefined,
+      sourceUrl: emBuy.sourceUrl,
+      verifiedAt,
+    });
+  }
+
+  // Dönüş ana seferi: Büyükada → Heybeliada → Eminönü → Kabataş → Beşiktaş
+  const buyBes = routeRows("buyukada-besiktas");
+  const buyKab = routeRows("buyukada-kabatas");
+  const buyEm = routeRows("buyukada-eminonu");
+  const heyBes = routeRows("heybeliada-besiktas");
+  const heyKab = routeRows("heybeliada-kabatas");
+  const heyEm = routeRows("heybeliada-eminonu");
+
+  buyBes.rows.forEach((row, idx) => {
+    const heyRow = heyBes.rows[idx];
+    const emArr = buyEm.rows[idx]?.routeOrArrival;
+    const kabArr = buyKab.rows[idx]?.routeOrArrival;
+    const stops = [
+      heyRow ? { name: "Heybeliada", time: heyRow.time } : null,
+      emArr ? { name: "Eminönü", time: emArr } : null,
+      kabArr ? { name: "Kabataş", time: kabArr } : null,
+    ].filter((s): s is { name: string; time: string } => Boolean(s));
+
+    trips.push({
+      id: `mm-buy-bes-${hhmmToId(row.time)}`,
       origin: "Büyükada",
-      destination: "Kabataş",
+      destination: "Beşiktaş",
       operator: "Mavi Marmara",
       category: "ADALAR",
-      departureTime: dep.time,
-      arrivalTime: dep.arrival,
+      departureTime: row.time,
+      arrivalTime: row.routeOrArrival,
+      arrivalSource: "official",
       platform: PIER_BUYUK,
-      price: MM_ADA_FARE,
-      ...(dep.weekendOnly ? WEEKEND_ONLY : EVERYDAY),
-      stops: [{ name: "Heybeliada", time: addMinutes(dep.time, 15) }],
+      platformSource: "unknown",
+      price: "",
+      ...(row.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
+      stops: stops.length ? stops : undefined,
+      sourceUrl: buyBes.sourceUrl,
+      verifiedAt,
     });
-  }
+  });
 
-  // ── Kabataş Turizm: dönüş (Heybeliada → Kabataş, aynı botların ara durak kalkışı) ──
-  for (const dep of HEYBELIADA_RETURN_KABATAS) {
+  heyBes.rows.forEach((row, idx) => {
+    const emArr = heyEm.rows[idx]?.routeOrArrival;
+    const kabArr = heyKab.rows[idx]?.routeOrArrival;
+    const stops = [
+      emArr ? { name: "Eminönü", time: emArr } : null,
+      kabArr ? { name: "Kabataş", time: kabArr } : null,
+    ].filter((s): s is { name: string; time: string } => Boolean(s));
+
     trips.push({
-      id: `mm-hey-kab-${hhmmToId(dep.time)}${dep.weekendOnly ? "-wo" : ""}`,
+      id: `mm-hey-bes-${hhmmToId(row.time)}`,
       origin: "Heybeliada",
-      destination: "Kabataş",
+      destination: "Beşiktaş",
       operator: "Mavi Marmara",
       category: "ADALAR",
-      departureTime: dep.time,
-      arrivalTime: dep.arrival,
+      departureTime: row.time,
+      arrivalTime: row.routeOrArrival,
+      arrivalSource: "official",
       platform: PIER_HEYBELI,
-      price: MM_ADA_FARE,
-      ...(dep.weekendOnly ? WEEKEND_ONLY : EVERYDAY),
+      platformSource: "unknown",
+      price: "",
+      ...(row.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
+      stops: stops.length ? stops : undefined,
+      sourceUrl: heyBes.sourceUrl,
+      verifiedAt,
     });
-  }
+  });
 
   return trips;
+}
+
+export function getMaviMarmaraSyncMetadata(): {
+  generatedAt: string;
+  routeCount: number;
+  failures: { route: string; error: string }[];
+} {
+  return {
+    generatedAt: snapshot.generatedAt,
+    routeCount: snapshot.routes.length,
+    failures: snapshot.failures ?? [],
+  };
 }

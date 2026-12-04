@@ -1,0 +1,934 @@
+{
+  "operator": "Mavi Marmara",
+  "sourceBase": "https://mavimarmara.net/tarifeler/*",
+  "generatedAt": "2026-12-04T18:50:42.370Z",
+  "bostanciAdalarFare": "151,23 ₺",
+  "fareSourceUrl": "https://mavimarmara.net/",
+  "failures": [],
+  "routes": [
+    {
+      "key": "bostanci-buyukada",
+      "origin": "Bostancı",
+      "destination": "Büyükada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/bostanci-buyukada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "07:10",
+          "starred": true,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "08:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "09:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "10:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "11:35",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "12:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "13:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "14:45",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "15:30",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "16:20",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "17:30",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "18:20",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "19:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "21:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "22:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "23:00",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        }
+      ]
+    },
+    {
+      "key": "bostanci-heybeliada",
+      "origin": "Bostancı",
+      "destination": "Heybeliada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/bostanci-heybeliada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "07:10",
+          "starred": true,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "08:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "09:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "10:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "11:35",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "12:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "13:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "14:45",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "15:30",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "16:20",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "17:30",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "18:20",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "19:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "21:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        },
+        {
+          "time": "22:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - HEYBELİADA"
+        },
+        {
+          "time": "23:00",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BÜYÜKADA"
+        }
+      ]
+    },
+    {
+      "key": "bostanci-kinaliada",
+      "origin": "Bostancı",
+      "destination": "Kınalıada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/bostanci-kinaliada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "08:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "09:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "10:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "12:00",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "14:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "16:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "17:35",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "18:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "19:40",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "21:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "23:00",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        }
+      ]
+    },
+    {
+      "key": "bostanci-burgazada",
+      "origin": "Bostancı",
+      "destination": "Burgazada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/bostanci-burgazada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "08:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "09:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "10:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "12:00",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "14:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "16:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "17:35",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "18:30",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "19:40",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "21:05",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        },
+        {
+          "time": "23:00",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BURGAZADA"
+        }
+      ]
+    },
+    {
+      "key": "buyukada-bostanci",
+      "origin": "Büyükada",
+      "destination": "Bostancı",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "06:20",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "07:25",
+          "starred": true,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "08:00",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "08:50",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "09:35",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "11:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "12:20",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "13:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "14:05",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "15:20",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA - BOSTANCI"
+        },
+        {
+          "time": "16:15",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "17:25",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "18:15",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "19:20",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "20:35",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "21:50",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "22:35",
+          "starred": false,
+          "routeOrArrival": "HEYBELİADA"
+        }
+      ]
+    },
+    {
+      "key": "heybeliada-bostanci",
+      "origin": "Heybeliada",
+      "destination": "Bostancı",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "06:35",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "07:10",
+          "starred": true,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "07:45",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "08:35",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "09:50",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "11:20",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "12:05",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "13:20",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "14:20",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "15:35",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "16:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "17:10",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "18:00",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "19:05",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "20:20",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "21:35",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA - BOSTANCI"
+        },
+        {
+          "time": "23:30",
+          "starred": false,
+          "routeOrArrival": "BÜYÜKADA"
+        }
+      ]
+    },
+    {
+      "key": "burgazada-bostanci",
+      "origin": "Burgazada",
+      "destination": "Bostancı",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "07:00",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "07:45",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "08:45",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "09:45",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "11:15",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "12:45",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "15:10",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "17:10",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "18:15",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "19:10",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        },
+        {
+          "time": "20:25",
+          "starred": false,
+          "routeOrArrival": "KINALIADA - BOSTANCI"
+        }
+      ]
+    },
+    {
+      "key": "kinaliada-bostanci",
+      "origin": "Kınalıada",
+      "destination": "Bostancı",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/kinaliada-bostanci/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "07:15",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "08:00",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "09:00",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "10:00",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "11:30",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "13:00",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "15:25",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "17:25",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "18:30",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "19:25",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "20:40",
+          "starred": false,
+          "routeOrArrival": "DİREKT BOSTANCI"
+        },
+        {
+          "time": "21:30",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "23:25",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        }
+      ]
+    },
+    {
+      "key": "kinaliada-burgazada",
+      "origin": "Kınalıada",
+      "destination": "Burgazada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "08:30",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "09:30",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "10:55",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "12:25",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "14:55",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "16:55",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "18:00",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "18:55",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "20:05",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "21:30",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        },
+        {
+          "time": "23:25",
+          "starred": false,
+          "routeOrArrival": "BURGAZADA"
+        }
+      ]
+    },
+    {
+      "key": "besiktas-buyukada",
+      "origin": "Beşiktaş",
+      "destination": "Büyükada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/besiktas-buyukada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "09:30",
+          "starred": false,
+          "routeOrArrival": "11:15"
+        },
+        {
+          "time": "11:30",
+          "starred": false,
+          "routeOrArrival": "13:15"
+        }
+      ]
+    },
+    {
+      "key": "besiktas-heybeliada",
+      "origin": "Beşiktaş",
+      "destination": "Heybeliada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/besiktas-heybeliada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "09:30",
+          "starred": false,
+          "routeOrArrival": "11:00"
+        },
+        {
+          "time": "11:30",
+          "starred": false,
+          "routeOrArrival": "13:00"
+        }
+      ]
+    },
+    {
+      "key": "kabatas-buyukada",
+      "origin": "Kabataş",
+      "destination": "Büyükada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/kabatas-buyukada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "09:45",
+          "starred": false,
+          "routeOrArrival": "11:15"
+        },
+        {
+          "time": "11:45",
+          "starred": false,
+          "routeOrArrival": "13:15"
+        }
+      ]
+    },
+    {
+      "key": "kabatas-heybeliada",
+      "origin": "Kabataş",
+      "destination": "Heybeliada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/kabatas-heybeliada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "09:45",
+          "starred": false,
+          "routeOrArrival": "11:00"
+        },
+        {
+          "time": "11:45",
+          "starred": false,
+          "routeOrArrival": "13:00"
+        }
+      ]
+    },
+    {
+      "key": "eminonu-buyukada",
+      "origin": "Eminönü",
+      "destination": "Büyükada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/eminonu-buyukada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "10:00",
+          "starred": false,
+          "routeOrArrival": "11:15"
+        },
+        {
+          "time": "12:00",
+          "starred": false,
+          "routeOrArrival": "13:15"
+        }
+      ]
+    },
+    {
+      "key": "eminonu-heybeliada",
+      "origin": "Eminönü",
+      "destination": "Heybeliada",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/eminonu-heybeliada/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "10:00",
+          "starred": false,
+          "routeOrArrival": "11:00"
+        },
+        {
+          "time": "12:00",
+          "starred": false,
+          "routeOrArrival": "13:00"
+        }
+      ]
+    },
+    {
+      "key": "buyukada-besiktas",
+      "origin": "Büyükada",
+      "destination": "Beşiktaş",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-besiktas/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:30",
+          "starred": false,
+          "routeOrArrival": "16:15"
+        },
+        {
+          "time": "15:30",
+          "starred": false,
+          "routeOrArrival": "17:15"
+        }
+      ]
+    },
+    {
+      "key": "buyukada-kabatas",
+      "origin": "Büyükada",
+      "destination": "Kabataş",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-kabatas/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:30",
+          "starred": false,
+          "routeOrArrival": "16:00"
+        },
+        {
+          "time": "15:30",
+          "starred": false,
+          "routeOrArrival": "17:00"
+        }
+      ]
+    },
+    {
+      "key": "buyukada-eminonu",
+      "origin": "Büyükada",
+      "destination": "Eminönü",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-eminonu/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:30",
+          "starred": false,
+          "routeOrArrival": "15:45"
+        },
+        {
+          "time": "15:30",
+          "starred": false,
+          "routeOrArrival": "16:45"
+        }
+      ]
+    },
+    {
+      "key": "heybeliada-besiktas",
+      "origin": "Heybeliada",
+      "destination": "Beşiktaş",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-besiktas/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:45",
+          "starred": false,
+          "routeOrArrival": "16:15"
+        },
+        {
+          "time": "15:45",
+          "starred": false,
+          "routeOrArrival": "17:15"
+        }
+      ]
+    },
+    {
+      "key": "heybeliada-kabatas",
+      "origin": "Heybeliada",
+      "destination": "Kabataş",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-kabatas/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:45",
+          "starred": false,
+          "routeOrArrival": "16:00"
+        },
+        {
+          "time": "15:45",
+          "starred": false,
+          "routeOrArrival": "17:00"
+        }
+      ]
+    },
+    {
+      "key": "heybeliada-eminonu",
+      "origin": "Heybeliada",
+      "destination": "Eminönü",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-eminonu/",
+      "seasonLabel": "2026 KIŞ TARİFESİ",
+      "rows": [
+        {
+          "time": "14:45",
+          "starred": false,
+          "routeOrArrival": "15:45"
+        },
+        {
+          "time": "15:45",
+          "starred": false,
+          "routeOrArrival": "16:45"
+        }
+      ]
+    }
+  ]
+}

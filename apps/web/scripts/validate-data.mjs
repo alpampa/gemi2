@@ -4,11 +4,9 @@
  * AGENTS.md kuralı: kaynağı doğrulanamayan yolcu verisi yayına çıkamaz.
  * Bu betik:
  *  1. Yapısal doğrulama: zorunlu alanlar + HH:mm biçimleri + origin≠destination.
- *  2. Provens (kaynak) doğrulaması: her veri dosyası snapshot-seviyesi bir
- *     damga (generatedAt/fetchedAt) taşımalı; eksikse HATA.
- *  3. Kayıt-seviyesi sourceUrl/verifiedAt eksikse: UYDURMA TARİH YAZILMAZ;
- *     sayı raporlanır ve bu kayıtlar "kaynak-seviyesi doğrulanmamış" sayılır
- *     (yayın için inceleme gerekir — rapor sonunda listelenir).
+ *  2. Provens (kaynak) doğrulaması: canlı snapshot dosyaları (Dentur, Mavi Marmara,
+ *     Turyol, Duyurular) geçerli `generatedAt` damgası ve 0 failure taşımalıdır.
+ *  3. Zaman mantığı: varış kalkıştan önce olamaz; durak saatleri geriye gidemez.
  *
  * Çıkış kodu: yapısal hata veya snapshot damgası eksikse 1, aksi halde 0.
  */
@@ -38,6 +36,10 @@ function readJson(rel) {
   }
 }
 
+function isIsoDate(val) {
+  return typeof val === "string" && Number.isFinite(Date.parse(val));
+}
+
 function checkTripLike(rec, where, fallbackProv) {
   if (!rec || typeof rec !== "object") {
     errors.push(`${where}: kayıt nesne değil`);
@@ -57,9 +59,6 @@ function checkTripLike(rec, where, fallbackProv) {
   if (rec.arrivalSource === "official" && !rec.arrivalTime) {
     errors.push(`${where}: arrivalSource=official ama arrivalTime yok`);
   }
-  // ZAMAN MANTIĞI: vapur kalkışından önce varamaz; durak listesi geriye gidemez.
-  // Böyle bir satır gerçek tarife değildir (kaynak sütunları kaymış olabilir).
-  // Tutarsız kayıt yayımlanmamalı: düzeltilmeden BU KAPI GEÇİLMEZ.
   if (dep && HHMM.test(dep) && rec.arrivalTime && HHMM.test(rec.arrivalTime)) {
     const toMin = (v) => {
       const [h, m] = v.split(":").map(Number);
@@ -68,7 +67,7 @@ function checkTripLike(rec, where, fallbackProv) {
     const step = (toMin(rec.arrivalTime) - toMin(dep) + 1440) % 1440;
     if (step === 0 || step > 180) {
       errors.push(
-        `${where}: varış (${rec.arrivalTime}) kalkışa (${dep}) göre mantıksız (${step} dk)`
+        `${where}: varış (${rec.arrivalTime}) kalkışa (${dep}) göre mantıksız (${step} dk)`,
       );
     }
   }
@@ -88,61 +87,114 @@ function checkTripLike(rec, where, fallbackProv) {
         const hh = String(Math.floor(prev / 60)).padStart(2, "0");
         const mm = String(prev % 60).padStart(2, "0");
         errors.push(
-          `${where}: durak sırası bozuk (${st.name} ${st.time}, önceki ${hh}:${mm})`
+          `${where}: durak sırası bozuk (${st.name} ${st.time}, önceki ${hh}:${mm})`,
         );
         break;
       }
       prev = toMin(st.time);
     }
   }
-  // Dosya-seviyesi provens (örn. Dentur JSON `generatedAt` + `sourceBase`)
-  // kayıtlara aktarılıyorsa kayıt-seviyesi eksik sayılmaz.
   const prov = rec.sourceUrl || rec.verifiedAt || rec.sourceVerifiedAt || fallbackProv;
   if (!prov) {
     warnings.push(`${where}: kayıt-seviyesi sourceUrl/verifiedAt yok`);
   }
 }
 
-// ---------- 1. Tarife dosyaları ----------
-const denturPath = path.join(DATA_DIR, "dentur-schedules.json");
-const dentur = readJson(denturPath);
+// ---------- 1. Dentur ----------
+const dentur = readJson(path.join(DATA_DIR, "dentur-schedules.json"));
 if (dentur) {
-  if (!dentur.generatedAt) errors.push("dentur-schedules.json: snapshot generatedAt eksik (kaynak doğrulanamaz)");
-  // Dentur verisi dosya damgasını kayıtlara aktarır (dentur-schedules.ts).
+  if (!isIsoDate(dentur.generatedAt)) {
+    errors.push("dentur-schedules.json: geçerli snapshot generatedAt eksik");
+  }
+  if (Array.isArray(dentur.failures) && dentur.failures.length > 0) {
+    errors.push(`dentur-schedules.json: ${dentur.failures.length} çekim hatası içeriyor`);
+  }
   const denturProv = dentur.generatedAt ? { verifiedAt: dentur.generatedAt } : null;
   const lines = dentur.lines ?? [];
+  if (lines.length === 0) errors.push("dentur-schedules.json: 0 kayıt");
   lines.forEach((l, i) => checkTripLike({ id: `dentur-${i}`, ...l }, `dentur[${i}]`, denturProv));
   console.log(`• dentur-schedules.json: ${lines.length} hat doğrulandı (generatedAt: ${dentur.generatedAt ?? "YOK"})`);
 }
 
-const scrapedPath = path.join(DATA_DIR, "official-scraped-schedules.json");
-const scraped = readJson(scrapedPath);
+// ---------- 2. Mavi Marmara ----------
+const mm = readJson(path.join(DATA_DIR, "mavi-marmara-schedules.json"));
+if (mm) {
+  if (!isIsoDate(mm.generatedAt)) {
+    errors.push("mavi-marmara-schedules.json: geçerli snapshot generatedAt eksik");
+  }
+  if (Array.isArray(mm.failures) && mm.failures.length > 0) {
+    errors.push(`mavi-marmara-schedules.json: ${mm.failures.length} çekim hatası içeriyor`);
+  }
+  const routes = mm.routes ?? [];
+  if (routes.length === 0) errors.push("mavi-marmara-schedules.json: 0 hat");
+  let rowTotal = 0;
+  routes.forEach((r, i) => {
+    if (!r.origin || !r.destination || !r.sourceUrl) {
+      errors.push(`mavi-marmara.routes[${i}]: origin/destination/sourceUrl eksik`);
+    }
+    for (const row of r.rows ?? []) {
+      if (!HHMM.test(row.time ?? "")) {
+        errors.push(`mavi-marmara.routes[${i}]: geçersiz saat "${row.time}"`);
+      }
+      rowTotal++;
+    }
+  });
+  console.log(`• mavi-marmara-schedules.json: ${routes.length} hat / ${rowTotal} satır doğrulandı (generatedAt: ${mm.generatedAt ?? "YOK"})`);
+}
+
+// ---------- 3. Turyol ----------
+const turyol = readJson(path.join(DATA_DIR, "turyol-scraped.json"));
+if (turyol) {
+  if (!isIsoDate(turyol.generatedAt)) {
+    errors.push("turyol-scraped.json: geçerli snapshot generatedAt eksik");
+  }
+  if (!turyol.sourceUrl) {
+    errors.push("turyol-scraped.json: sourceUrl eksik");
+  }
+  if (Array.isArray(turyol.failures) && turyol.failures.length > 0) {
+    errors.push(`turyol-scraped.json: ${turyol.failures.length} çekim hatası içeriyor`);
+  }
+  const routes = turyol.routes ?? [];
+  if (routes.length === 0) errors.push("turyol-scraped.json: 0 hat");
+  let timeTotal = 0;
+  routes.forEach((r, i) => {
+    if (!r.origin || !r.destination) {
+      errors.push(`turyol.routes[${i}]: origin/destination eksik`);
+    }
+    const all = [...(r.weekdayTimes ?? []), ...(r.saturdayTimes ?? []), ...(r.sundayTimes ?? [])];
+    for (const t of all) {
+      if (!HHMM.test(t)) errors.push(`turyol.routes[${i}]: geçersiz saat "${t}"`);
+      timeTotal++;
+    }
+  });
+  console.log(`• turyol-scraped.json: ${routes.length} hat / ${timeTotal} saat doğrulandı (generatedAt: ${turyol.generatedAt ?? "YOK"})`);
+}
+
+// ---------- 4. Şehir Hatları (scraped) ----------
+const scraped = readJson(path.join(DATA_DIR, "official-scraped-schedules.json"));
 if (scraped) {
   const arr = Array.isArray(scraped) ? scraped : scraped.trips ?? scraped.schedules ?? [];
-  if (!Array.isArray(scraped) && !scraped.generatedAt) {
-    warnings.push("official-scraped-schedules.json: snapshot generatedAt yok");
-  }
   arr.forEach((t, i) => checkTripLike(t, `scraped[${i}]`));
   console.log(`• official-scraped-schedules.json: ${arr.length} sefer doğrulandı`);
 }
 
-// ---------- 2. Duyuru snapshot'ı ----------
-const annPath = path.join(SNAP_DIR, "announcements.json");
-const ann = readJson(annPath);
+// ---------- 5. Duyuru snapshot'ı ----------
+const ann = readJson(path.join(SNAP_DIR, "announcements.json"));
 if (ann) {
-  if (!ann.generatedAt) errors.push("announcements.json: generatedAt eksik");
-  const snaps = ann.snapshots ?? [];
-  snaps.forEach((s, i) => {
-    if (!s.operator) errors.push(`announcements.snapshots[${i}]: operator eksik`);
-    if (!s.sourceUrl) errors.push(`announcements.snapshots[${i}]: sourceUrl eksik`);
-    if (!s.fetchedAt) errors.push(`announcements.snapshots[${i}]: fetchedAt eksik`);
+  if (!isIsoDate(ann.generatedAt)) errors.push("announcements.json: geçerli generatedAt eksik");
+  const sources = ann.sources ?? ann.snapshots ?? [];
+  if (sources.length === 0) errors.push("announcements.json: 0 kaynak kaydı");
+  sources.forEach((s, i) => {
+    if (!s.operator) errors.push(`announcements.sources[${i}]: operator eksik`);
+    if (!s.sourceUrl) errors.push(`announcements.sources[${i}]: sourceUrl eksik`);
+    if (!isIsoDate(s.fetchedAt)) errors.push(`announcements.sources[${i}]: fetchedAt eksik/geçersiz`);
     (s.announcements ?? []).forEach((a, j) => {
       if (!a.id || !a.title) errors.push(`announcements[${i}][${j}]: id/title eksik`);
       if (!a.sourceUrl) warnings.push(`announcements[${i}][${j}]: sourceUrl yok`);
     });
   });
   console.log(
-    `• announcements.json: ${snaps.length} snapshot doğrulandı (generatedAt: ${ann.generatedAt ?? "YOK"})`,
+    `• announcements.json: ${sources.length} kaynak doğrulandı (generatedAt: ${ann.generatedAt ?? "YOK"})`,
   );
 }
 

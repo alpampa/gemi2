@@ -258,7 +258,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
     const shareUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}/?from=${encodeURIComponent(org)}&to=${encodeURIComponent(props.destination)}`
-        : "https://adalar-sefer-asistani.vercel.app";
+        : "https://gemi2-one.vercel.app";
     const shareText = `⛴️ ${dep} ${org} → ${dst} (${props.operator}) vapur seferi · ${shareUrl}`;
 
     if (typeof navigator !== "undefined" && navigator.share) {

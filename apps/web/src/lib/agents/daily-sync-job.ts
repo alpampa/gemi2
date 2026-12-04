@@ -20,6 +20,8 @@ import {
   scrapeAllDenturSchedules,
   DENTUR_LINE_ENDPOINTS,
 } from "@/lib/agents/dentur-scraper";
+import { scrapeAllMaviMarmaraSchedules } from "@/lib/agents/mavi-marmara-scraper";
+import { scrapeAllTuryolSchedules } from "@/lib/agents/turyol-scraper";
 import { scrapeAllAnnouncements } from "@/lib/agents/announcements-agent";
 import { computeFingerprint, compareSnapshots, buildSnapshotState } from "@/lib/agents/scraper-agent";
 import type { OperatorScraperConfig } from "./daily-sync-job-types";
@@ -39,7 +41,6 @@ export interface SyncChangeReport {
 export async function runDailyVerificationAudit(): Promise<import("./daily-sync-job-types").ScraperAgentLog[]> {
   const nowStr = new Date().toISOString();
   const logs: import("./daily-sync-job-types").ScraperAgentLog[] = [];
-  const totalVerifiedInDb = OFFICIAL_SCHEDULES_DATA.length;
 
   // Bu uygulamada gerçekten saklanan operatörler (resmi veriye dayalı)
   const storedByOperator: Record<string, number> = {};
@@ -134,7 +135,80 @@ export async function runNightlyTariffSync(): Promise<{
     });
   }
 
-  // 2. DUYURU TARAMASI
+  // 2. MAVİ MARMARA TARİFE TARAMASI + DIFF
+  try {
+    const { routes, failures } = await scrapeAllMaviMarmaraSchedules();
+    const rowCount = routes.reduce((sum, r) => sum + r.rows.length, 0);
+    const fingerprint = computeFingerprint(
+      routes
+        .map((r) => `${r.key}:${r.rows.map((row) => `${row.starred ? "*" : ""}${row.time}=${row.routeOrArrival}`).join(",")}`)
+        .join("\n"),
+      rowCount,
+    );
+    const prev = await readFingerprint("Mavi Marmara");
+    const report = compareSnapshots("Mavi Marmara", prev, fingerprint);
+    reports.push({
+      operator: "Mavi Marmara",
+      kind: "TARIFE",
+      changed: report.changed,
+      detail: report.changed
+        ? `${routes.length} hat / ${rowCount} satır canlı çekildi. Değişiklik algılandı. ${failures.length} hata.`
+        : `${routes.length} hat / ${rowCount} satır canlı çekildi. Tarife önceki ile birebir aynı.`,
+      recordCounts: { previous: prev?.recordCount, current: rowCount },
+      checkedAt: report.checkedAt,
+    });
+    if (report.changed && failures.length === 0) {
+      await writeFingerprint("Mavi Marmara", buildSnapshotState(fingerprint));
+    }
+  } catch (err: unknown) {
+    reports.push({
+      operator: "Mavi Marmara",
+      kind: "TARIFE",
+      changed: false,
+      detail: `Mavi Marmara tarife taraması başarısız: ${getErrorMessage(err, "bilinmeyen hata")}`,
+      checkedAt: executedAt,
+    });
+  }
+
+  // 3. TURYOL TARİFE TARAMASI + DIFF
+  try {
+    const { routes, failures } = await scrapeAllTuryolSchedules();
+    const timeCount = routes.reduce(
+      (sum, r) => sum + r.weekdayTimes.length + r.saturdayTimes.length + r.sundayTimes.length,
+      0,
+    );
+    const fingerprint = computeFingerprint(
+      routes
+        .map((r) => `${r.origin}-${r.destination}|W:${r.weekdayTimes.join(",")}|S:${r.saturdayTimes.join(",")}|U:${r.sundayTimes.join(",")}`)
+        .join("\n"),
+      timeCount,
+    );
+    const prev = await readFingerprint("Turyol");
+    const report = compareSnapshots("Turyol", prev, fingerprint);
+    reports.push({
+      operator: "Turyol",
+      kind: "TARIFE",
+      changed: report.changed,
+      detail: report.changed
+        ? `${routes.length} hat / ${timeCount} saat canlı çekildi. Değişiklik algılandı. ${failures.length} hata.`
+        : `${routes.length} hat / ${timeCount} saat canlı çekildi. Tarife önceki ile birebir aynı.`,
+      recordCounts: { previous: prev?.recordCount, current: timeCount },
+      checkedAt: report.checkedAt,
+    });
+    if (report.changed && failures.length === 0) {
+      await writeFingerprint("Turyol", buildSnapshotState(fingerprint));
+    }
+  } catch (err: unknown) {
+    reports.push({
+      operator: "Turyol",
+      kind: "TARIFE",
+      changed: false,
+      detail: `Turyol tarife taraması başarısız: ${getErrorMessage(err, "bilinmeyen hata")}`,
+      checkedAt: executedAt,
+    });
+  }
+
+  // 4. DUYURU TARAMASI
   try {
     const { snapshots, failures } = await scrapeAllAnnouncements();
     const fingerprint = computeFingerprint(
@@ -211,7 +285,7 @@ async function writeFingerprint(
 
 /* Dışa açık crawler listesi registry'den türetilir (tek kaynak) */
 function _crawlers(): OperatorScraperConfig[] {
-  return OPERATOR_REGISTRY.map((op, i) => ({
+  return OPERATOR_REGISTRY.map((op) => ({
     operatorName: op.name,
     officialWebsite: op.officialWebsite,
     timetableEndpoint: op.timetableEndpoints[0] ?? op.officialWebsite,

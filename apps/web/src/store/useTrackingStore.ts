@@ -29,7 +29,11 @@ export const useTrackingStore = create<TrackingState>((set, get) => ({
     // Only connect if we aren't already connected or trying to connect
     if (get().socket) return;
 
-    const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3001';
+    const configuredWsUrl = process.env.NEXT_PUBLIC_WS_URL?.trim();
+    const wsUrl =
+      configuredWsUrl ||
+      (process.env.NODE_ENV === 'development' ? 'http://localhost:3001' : '');
+    if (!wsUrl) return;
     
     const socket = io(`${wsUrl}/ws/tracking`, {
       transports: ["websocket"],

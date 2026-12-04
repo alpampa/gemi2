@@ -1585,7 +1585,12 @@ export function ScheduleListClient({
         onClose={() => setIsMissedFerryOpen(false)}
         origin={selectedOrigin !== "ALL" ? selectedOrigin : "Kadıköy"}
         destination={selectedDestination !== "ALL" ? selectedDestination : "Eminönü"}
-        missedDepartureTime={new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}
+        missedDepartureTime={new Date(now).toLocaleTimeString("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        })}
       />
     </>
   );

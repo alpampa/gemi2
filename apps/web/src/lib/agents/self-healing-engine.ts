@@ -74,11 +74,13 @@ export function selfHealTripRecord(rawTrip: RawOfficialTrip): RawOfficialTrip {
   } else {
     const missingBefore = healed.arrivalTime || "YOK";
     healed.arrivalTime = undefined;
-    healed.derivedArrivalTime = computeRealisticArrivalTime(
-      healed.origin,
-      healed.destination,
-      healed.departureTime,
-    );
+    if (!healed.derivedArrivalTime || !timeRegex.test(healed.derivedArrivalTime)) {
+      healed.derivedArrivalTime = computeRealisticArrivalTime(
+        healed.origin,
+        healed.destination,
+        healed.departureTime,
+      );
+    }
     healed.arrivalSource = "derived";
     logSelfHealingAction({
       targetType: "TRIP_ARRIVAL_TIME",

@@ -1,15 +1,23 @@
 import { RawOfficialTrip, RawStop } from "./official-schedules";
+import type { TuryolScheduleFile } from "@/lib/agents/turyol-scraper";
 import rawTuryolData from "./turyol-scraped.json";
 
-interface ScrapedRoute {
-  mainHatTuruId: string;
-  kalkisVal: string;
-  varisId: string;
-  origin: string;
-  destination: string;
-  category: "BOGAZ" | "ADALAR";
-  times: string[];
-}
+/**
+ * TURYOL — RESMÎ SİTEDEN CANLI ÇEKİLEN TARİFE YÜKLEYİCİSİ
+ *
+ * Veri kaynağı: `turyol-scraped.json` (POST turyol.com/Home/Tarifeler üzerinden
+ * `turyol-scraper.ts` ile canlı çekilen 3 sütunlu resmi tablo + ücret; her gece
+ * `nightly-tariff-sync.yml` tarafından yenilenir).
+ *
+ * DÜRÜSTLÜK KURALLARI (AGENTS.md):
+ *  - Gün kapsamı (`runsWeekday`, `runsSaturday`, `runsSunday`) doğrudan tablodaki
+ *    HAFTAİÇİ / CUMARTESİ / PAZAR sütunlarından alınır; tahmin yapılmaz.
+ *  - Turyol resmî tablosu varış saati yayımlamadığı için `arrivalTime` BOŞ
+ *    bırakılır; tahmini varış yalnızca `derivedArrivalTime` (`arrivalSource: "derived"`)
+ *    olarak taşınır.
+ */
+
+const snapshot = rawTuryolData as TuryolScheduleFile;
 
 function addMinutes(timeStr: string, mins: number): string {
   const [h, m] = timeStr.split(":").map(Number);
@@ -19,80 +27,38 @@ function addMinutes(timeStr: string, mins: number): string {
   return `${String(newH).padStart(2, "0")}:${String(newM).padStart(2, "0")}`;
 }
 
+function estimateLegMinutes(category: "BOGAZ" | "ADALAR", destination: string): number {
+  if (category === "ADALAR") {
+    if (destination === "Kınalıada") return 40;
+    if (destination === "Heybeliada") return 55;
+    if (destination === "Kadıköy") return 60;
+    if (destination === "Büyükada") return 70;
+    return 75; // Eminönü (Kadıköy durağının ötesi)
+  }
+  if (destination === "Eminönü" || destination === "Üsküdar") return 15;
+  if (destination === "Karaköy") return 20;
+  return 25; // Kadıköy
+}
+
 export function getTuryolSchedules(): RawOfficialTrip[] {
   const trips: RawOfficialTrip[] = [];
-  const routes = rawTuryolData as ScrapedRoute[];
+  const routes = snapshot.routes ?? [];
 
   routes.forEach((route, rIdx) => {
-    // Turyol tablosu 3 sütunludur (Hafta İçi / Cumartesi / Pazar).
-    // Bir saat 3 kez geçiyorsa her gün, 2 kez geçiyorsa Hafta Sonu (Cmt+Paz) veya H.İçi+Cmt,
-    // tek sütunlu mesai hatlarında (17:05-18:20 Kadıköy-Karaköy/Eminönü) sadece Hafta İçi çalışır.
-    const freqMap = new Map<string, number>();
-    for (const t of route.times) {
-      freqMap.set(t, (freqMap.get(t) ?? 0) + 1);
-    }
-    const maxFreqInRoute = Math.max(...Array.from(freqMap.values()), 1);
-    const uniqueTimes = Array.from(freqMap.keys()).sort();
+    const weekdaySet = new Set(route.weekdayTimes);
+    const saturdaySet = new Set(route.saturdayTimes);
+    const sundaySet = new Set(route.sundayTimes);
+    const allTimes = Array.from(
+      new Set([...route.weekdayTimes, ...route.saturdayTimes, ...route.sundayTimes]),
+    ).sort();
 
-    uniqueTimes.forEach((depTime, tIdx) => {
-      const count = freqMap.get(depTime) ?? 1;
-      let runsWeekday = true;
-      let runsSaturday = true;
-      let runsSunday = true;
+    const estDurationMins = estimateLegMinutes(route.category, route.destination);
+    const fallbackPrice = route.category === "ADALAR" ? "230 ₺" : "65 ₺";
+    const resolvedPrice = route.price ?? fallbackPrice;
+    const platform = `${route.origin} Turyol İskelesi`;
 
-      if (maxFreqInRoute === 1) {
-        // Tek sütunlu akşam mesai hattı (Karaköy/Eminönü ↔ Kadıköy): yalnızca Hafta İçi
-        runsWeekday = true;
-        runsSaturday = false;
-        runsSunday = false;
-      } else if (route.category === "ADALAR") {
-        // Adalar hattında 3 sütun: H.İçi, Cumartesi, Pazar.
-        // 2 kez geçen akşam/öğleden sonra ek seferleri (14:40 gidiş, 19:15/20:15 dönüş) yalnızca Hafta Sonu (Cmt+Paz) çalışır!
-        if (count === 2) {
-          runsWeekday = false;
-          runsSaturday = true;
-          runsSunday = true;
-        } else if (count === 1) {
-          // 14:15 gibi tek sütun geçişi yalnızca Hafta İçi
-          runsWeekday = true;
-          runsSaturday = false;
-          runsSunday = false;
-        }
-      } else {
-        // Boğaz hattı (Üsküdar ↔ Eminönü / Karaköy): 2 kez geçen sabah erken/akşam seferleri H.İçi + Cumartesi çalışır, Pazar çalışmaz
-        if (count === 2) {
-          runsWeekday = true;
-          runsSaturday = true;
-          runsSunday = false;
-        } else if (count === 1) {
-          runsWeekday = true;
-          runsSaturday = false;
-          runsSunday = false;
-        }
-      }
-
-      let estDurationMins = 20;
-      if (route.category === "ADALAR") {
-        if (route.destination === "Büyükada") estDurationMins = 70;
-        else if (route.destination === "Heybeliada") estDurationMins = 55;
-        else if (route.destination === "Kınalıada") estDurationMins = 40;
-        else if (route.destination === "Kadıköy") estDurationMins = 60;
-        else estDurationMins = 75; // Eminönü (Kadıköy durağının ötesi)
-      } else {
-        // Varış süresi hedef iskeleye göre; aynı dakikadaki çoklu kayıtların
-        // en uzak varışta birleşmesini (Eminönü < Karaköy, Üsküdar < Kadıköy) sağlar.
-        if (route.destination === "Eminönü") estDurationMins = 15;
-        else if (route.destination === "Üsküdar") estDurationMins = 15;
-        else if (route.destination === "Karaköy") estDurationMins = 20;
-        else estDurationMins = 25; // Kadıköy
-      }
-
-      const arrTime = addMinutes(depTime, estDurationMins);
-      const platform = `${route.origin} Turyol İskelesi`;
-      // Resmi doğrulama 2026-10-18: turyol.com/Home/Tarifeler (POST) —
-      // Adalar hatları Tam 230 TL; Boğaz hatları Kurumsal Bilet 65 TL.
-      const price = route.category === "ADALAR" ? "230 ₺" : "65 ₺";
-
+    allTimes.forEach((depTime, tIdx) => {
+      const estArr = addMinutes(depTime, estDurationMins);
       trips.push({
         id: `turyol-${route.origin.toLowerCase()}-${route.destination.toLowerCase()}-${rIdx}-${tIdx}`,
         origin: route.origin,
@@ -100,21 +66,26 @@ export function getTuryolSchedules(): RawOfficialTrip[] {
         operator: "Turyol",
         category: route.category,
         departureTime: depTime,
-        arrivalTime: arrTime,
+        // Resmî tabloda varış saati yok → arrivalTime boş, tahmini süre ayrı alanda.
+        derivedArrivalTime: estArr,
+        arrivalSource: "derived",
         platform,
-        price,
-        runsWeekday,
-        runsSaturday,
-        runsSunday,
+        platformSource: "unknown",
+        price: resolvedPrice,
+        priceSource: "official-operator",
+        fareSourceUrl: snapshot.sourceUrl,
+        runsWeekday: weekdaySet.has(depTime),
+        runsSaturday: saturdaySet.has(depTime),
+        runsSunday: sundaySet.has(depTime),
         lineName: `Turyol ${route.origin} - ${route.destination} Hattı`,
+        sourceUrl: snapshot.sourceUrl,
+        verifiedAt: snapshot.generatedAt,
       });
     });
   });
 
-  // Çoklu kart düzeltmesi: Aynı iskeleden aynı saatte kalkan Ada hattı kayıtları
-  // tek fiziksel gemiye aittir (örn. Eminönü 10:40 Kınalıada+Heybeliada+Büyükada
-  // aynı seferin ayrı satılan bacaklarıdır). Gün bayrakları aynı olan kayıtlar tek
-  // kartta en uzak varışa göre birleştirilir; ara adalar alt şeritte durak olur.
+  // Çoklu kart düzeltmesi: Aynı iskeleden aynı saatte aynı gün bayraklarıyla
+  // kalkan aynı kategori kayıtları tek fiziksel geminin ayrı satılan bacaklarıdır.
   const grouped = new Map<string, RawOfficialTrip[]>();
   for (const trip of trips) {
     const key = `${trip.origin}|${trip.departureTime}|${trip.runsWeekday}|${trip.runsSaturday}|${trip.runsSunday}`;
@@ -125,8 +96,6 @@ export function getTuryolSchedules(): RawOfficialTrip[] {
 
   const mergedTrips: RawOfficialTrip[] = [];
   for (const group of grouped.values()) {
-    // Aynı kategorideki (Ada / Boğaz) eşleşmeler tek geminin ayrı satılan
-    // bacaklarıdır; farklı kategori (aynı dakikada ada + boğaz gemisi) ayrı gemidir.
     const byCategory = new Map<string, RawOfficialTrip[]>();
     for (const t of group) {
       const cat = t.category ?? "DIGER";
@@ -140,19 +109,35 @@ export function getTuryolSchedules(): RawOfficialTrip[] {
         continue;
       }
       const sorted = [...catGroup].sort((a, b) =>
-        (a.arrivalTime ?? a.departureTime).localeCompare(b.arrivalTime ?? b.departureTime)
+        estimateLegMinutes(a.category as "BOGAZ" | "ADALAR", a.destination) -
+        estimateLegMinutes(b.category as "BOGAZ" | "ADALAR", b.destination),
       );
       const target = sorted[sorted.length - 1];
       const hopStops: RawStop[] = sorted
         .slice(0, -1)
-        .map((t) => ({ name: t.destination, time: t.arrivalTime ?? t.departureTime }));
+        .map((t) => ({
+          name: t.destination,
+          time: t.derivedArrivalTime ?? t.departureTime,
+        }));
       mergedTrips.push({
         ...target,
         stops: hopStops,
-        lineName: `Turyol ${target.origin} - ${target.destination} Hattı (${hopStops.map((s) => s.name).join(", ")} uğramalı)`
+        lineName: `Turyol ${target.origin} - ${target.destination} Hattı (${hopStops.map((s) => s.name).join(", ")} uğramalı)`,
       });
     }
   }
 
   return mergedTrips;
+}
+
+export function getTuryolSyncMetadata(): {
+  generatedAt: string;
+  routeCount: number;
+  failures: { route: string; error: string }[];
+} {
+  return {
+    generatedAt: snapshot.generatedAt,
+    routeCount: (snapshot.routes ?? []).length,
+    failures: snapshot.failures ?? [],
+  };
 }
