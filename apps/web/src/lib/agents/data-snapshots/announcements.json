@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:45:23.503Z",
+  "generatedAt": "2026-12-04T17:00:17.665Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 711,
+      "latencyMs": 632,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 1300,
+      "latencyMs": 493,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
-      "latencyMs": 676,
+      "latencyMs": 634,
       "via": "direct",
       "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 29.11.2026, 5 gün önce."
     },
@@ -32,15 +32,15 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 307,
+      "latencyMs": 508,
       "via": "direct"
     },
     {
       "operator": "İDO",
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
-      "announcementCount": 68,
-      "latencyMs": 619,
+      "announcementCount": 66,
+      "latencyMs": 607,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-04T16:45:22.105Z",
+      "fetchedAt": "2026-12-04T17:00:16.953Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-04T16:45:22.105Z",
+      "fetchedAt": "2026-12-04T17:00:16.953Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,13 +295,13 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-04T16:45:22.105Z",
+      "fetchedAt": "2026-12-04T17:00:16.953Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-04T16:45:22.105Z",
+      "fetchedAt": "2026-12-04T17:00:16.953Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
@@ -402,7 +402,7 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-04T16:45:22.105Z",
+      "fetchedAt": "2026-12-04T17:00:16.953Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
@@ -863,34 +863,6 @@
             "18:30"
           ],
           "publishedAt": "11.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-04122026-2000-yalovapendik041220262000",
-          "operator": "İDO",
-          "title": "Yalova-Pendik 04.12.2026 20:00",
-          "body": "Değerli Misafirimiz; 04.12.2026 Yalova-Pendik 20:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "20:00"
-          ],
-          "publishedAt": "04.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-04122026-2000-pendikyalova041220262000",
-          "operator": "İDO",
-          "title": "Pendik-Yalova 04.12.2026 20:00",
-          "body": "Değerli Misafirimiz; 04.12.2026 Pendik-Yalova 20:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "20:00"
-          ],
-          "publishedAt": "04.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
           "sourceVerified": true
