@@ -184,7 +184,7 @@ export function TripDetailsSheet({
             role="dialog"
             aria-modal="true"
             aria-label={`Sefer detayı: ${schedule.origin}'den ${schedule.destination}'na ${schedule.departureTime}`}
-            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white dark:bg-[#0c1322] border-t border-slate-200 dark:border-slate-800 rounded-t-[28px] z-50 p-4 sm:p-6 text-slate-900 dark:text-white shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto overscroll-contain"
+            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:max-w-3xl bg-white dark:bg-[#0c1322] border-t lg:border border-slate-200 dark:border-slate-800 rounded-t-[28px] lg:rounded-3xl z-50 p-4 sm:p-6 text-slate-900 dark:text-white shadow-2xl flex flex-col max-h-[90vh] lg:max-h-[calc(100vh-48px)] overflow-y-auto overscroll-contain"
             style={{ paddingBottom: "max(24px, env(safe-area-inset-bottom))" }}
           >
             {/* Grab Handle */}

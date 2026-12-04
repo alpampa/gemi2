@@ -7,6 +7,7 @@ import { NotificationContainer } from "@/components/ui/NotificationToast";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { HydrationSignal } from "@/components/pwa/HydrationSignal";
 import { ReducedMotionProvider } from "@/components/providers/ReducedMotionProvider";
+import { DeviceProfileSync } from "@/components/providers/DeviceProfileSync";
 import { DARK_THEME_IDS, DEFAULT_THEME_ID, THEME_STORAGE_KEY } from "@/lib/theme-ids";
 
 const inter = Inter({
@@ -89,6 +90,7 @@ export default function RootLayout({
           />
         ) : null}
         <ReducedMotionProvider>
+          <DeviceProfileSync />
           <HydrationSignal />
           <ServiceWorkerRegister />
           {children}

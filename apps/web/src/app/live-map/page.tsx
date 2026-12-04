@@ -15,14 +15,14 @@ export default async function LiveMapPage() {
     <div className="flex flex-col min-h-screen bg-[#070b14] text-white">
       <TopBar />
 
-      <main className="flex-1 p-3 sm:p-4 pb-[85px] overflow-y-auto">
+      <main className="flex-1 p-3 sm:p-4 pb-[85px] pointer-fine:lg:pb-6 overflow-y-auto">
         <TripPlannerWithMap
           schedules={schedules}
           serverTimeIso={serverTimeIso}
         />
       </main>
 
-      <BottomNav />
+      <BottomNav hideOnDesktop />
     </div>
   );
 }

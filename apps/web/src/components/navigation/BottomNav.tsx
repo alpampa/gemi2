@@ -6,6 +6,11 @@ import { useLanguageStore } from "@/store/useLanguageStore";
 interface BottomNavProps {
   activeTab?: string;
   onTabChange?: (tab: string) => void;
+  /**
+   * Ana uygulama kabuğunda masaüstünde yan gezinme (DesktopNav) devraldığı için
+   * alt gezinme gizlenir. Tek başına kullanılan sayfalarda görünür kalır.
+   */
+  hideOnDesktop?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -15,13 +20,15 @@ const NAV_ITEMS = [
   { id: "favorites", labelKey: "navFavorites", Icon: Star }
 ] as const;
 
-export function BottomNav({ activeTab = "schedules", onTabChange }: BottomNavProps) {
+export function BottomNav({ activeTab = "schedules", onTabChange, hideOnDesktop = false }: BottomNavProps) {
   const { t } = useLanguageStore();
 
   return (
     <nav
       aria-label="Ana gezinme"
-      className="fixed bottom-0 left-0 right-0 max-w-2xl mx-auto bg-[#070e1e]/95 backdrop-blur-xl border-t border-slate-800/90 pb-[env(safe-area-inset-bottom)] z-50 shadow-2xl"
+      className={`fixed bottom-0 left-0 right-0 max-w-2xl mx-auto pointer-coarse:md:max-w-3xl ${
+        hideOnDesktop ? "pointer-fine:lg:hidden" : ""
+      } bg-[#070e1e]/95 backdrop-blur-xl border-t border-slate-800/90 pb-[env(safe-area-inset-bottom)] z-50 shadow-2xl`}
     >
       <div className="flex justify-around items-center px-3 h-16">
         {NAV_ITEMS.map(({ id, labelKey, Icon }) => {

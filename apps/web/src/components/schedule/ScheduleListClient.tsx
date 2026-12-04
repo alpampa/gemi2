@@ -1306,8 +1306,10 @@ export function ScheduleListClient({
             )}
           </div>
 
-          {/* Schedules List */}
-          <div className={`px-3 flex flex-col ${isCompactDensity ? "gap-1.5" : "gap-2"} pb-36 sm:pb-28 mt-1`}>
+          {/* Schedules List — telefonda/tablette/dizüstünde 1 sütun, geniş ekranda (≥1536px)
+              2 sütun. Durak şeridi okunabilir genişlik ister; dar sütuna sıkıştırılmaz.
+              İlk sefer iki sütunu kaplar. */}
+          <div className={`px-3 grid grid-cols-1 pointer-fine:2xl:grid-cols-2 items-start ${isCompactDensity ? "gap-1.5" : "gap-2"} pb-36 sm:pb-28 pointer-fine:lg:pb-6 mt-1`}>
             {upcomingTrips.length > 0 ? (
               upcomingTrips.map(({ schedule, dyn }, idx) => {
                 const shouldShowSponsoredRowHere =
@@ -1315,7 +1317,12 @@ export function ScheduleListClient({
                   ((upcomingTrips.length >= 2 && idx === 1) || (upcomingTrips.length === 1 && idx === 0));
 
                 return (
-                  <div key={`${schedule.id}-${dyn.currentOrigin}-${dyn.currentDepartureTime}`} className="contents">
+                  <div
+                    key={`${schedule.id}-${dyn.currentOrigin}-${dyn.currentDepartureTime}`}
+                    className={`flex flex-col min-w-0 ${isCompactDensity ? "gap-1.5" : "gap-2"} ${
+                      idx === 0 ? "pointer-fine:2xl:col-span-2" : ""
+                    }`}
+                  >
                     <ScheduleCard
                       id={schedule.id}
                       origin={schedule.origin}

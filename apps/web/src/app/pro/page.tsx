@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function ProPage() {
   return (
-    <div className="flex flex-col min-h-screen max-w-lg mx-auto">
+    <div className="flex flex-col min-h-screen max-w-lg mx-auto pointer-fine:lg:max-w-4xl">
       <TopBar />
 
-      <main className="flex-1 px-4 pt-4 pb-24">
+      <main className="flex-1 px-4 pt-4 pb-24 pointer-fine:lg:px-6">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 transition-colors"

@@ -103,7 +103,7 @@ export default function ProfilePage() {
     <div className="flex flex-col min-h-screen">
       <TopBar />
 
-      <main className="flex-1 overflow-y-auto hide-scrollbar pb-[100px] px-5 pt-4">
+      <main className="flex-1 overflow-y-auto hide-scrollbar pb-[100px] pointer-fine:lg:pb-8 px-5 pt-4 mx-auto w-full max-w-2xl pointer-fine:lg:max-w-4xl">
         {/* Profile Header — dürüst yerel kullanıcı gösterimi (sahte hesap verisi yok) */}
         <div className="flex items-center gap-4 mb-8">
           <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-[var(--primary-blue)] to-blue-300 p-1">
@@ -186,7 +186,7 @@ export default function ProfilePage() {
         <FavoritesList />
       </main>
 
-      <BottomNav />
+      <BottomNav hideOnDesktop />
     </div>
   );
 }

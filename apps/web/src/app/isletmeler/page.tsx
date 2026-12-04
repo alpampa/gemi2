@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function IsletmelerPage() {
   return (
-    <div className="flex flex-col min-h-screen max-w-lg mx-auto">
+    <div className="flex flex-col min-h-screen max-w-lg mx-auto pointer-fine:lg:max-w-5xl">
       <TopBar />
 
-      <main className="flex-1 px-4 pt-4 pb-24">
+      <main className="flex-1 px-4 pt-4 pb-24 pointer-fine:lg:px-6">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 transition-colors"
@@ -38,11 +38,11 @@ export default function IsletmelerPage() {
           </p>
         </header>
 
-        <div className="space-y-4">
+        <div className="space-y-4 pointer-fine:lg:grid pointer-fine:lg:grid-cols-3 pointer-fine:lg:items-start pointer-fine:lg:gap-4 pointer-fine:lg:space-y-0">
           {BUSINESS_PACKAGES.map((pkg) => (
             <section
               key={pkg.id}
-              className={`rounded-2xl border p-4 ${
+              className={`rounded-2xl border p-4 flex flex-col ${
                 pkg.highlighted
                   ? "border-amber-400/70 bg-amber-50/60 dark:bg-amber-950/20"
                   : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
@@ -66,7 +66,7 @@ export default function IsletmelerPage() {
                 <span className="text-[10px] font-semibold text-slate-400">{pkg.priceNote}</span>
               </div>
 
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-3 mb-3 space-y-1.5 flex-1">
                 {pkg.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                     <Check size={12} className="text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function IsletmelerPage() {
 
               <a
                 href={BUSINESS_MAILTO}
-                className="mt-4 w-full min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors"
+                className="mt-auto pt-3 w-full min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors"
               >
                 <MonitorPlay size={14} aria-hidden="true" />
                 <span>{pkg.ctaLabel}</span>

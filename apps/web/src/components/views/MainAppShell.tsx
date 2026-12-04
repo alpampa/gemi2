@@ -7,6 +7,7 @@ import { PiersDirectoryView } from "@/components/views/PiersDirectoryView";
 import { MarineWeatherSafetyCenter } from "@/components/views/MarineWeatherSafetyCenter";
 import { FavoritesAlarmsView } from "@/components/views/FavoritesAlarmsView";
 import { BottomNav } from "@/components/navigation/BottomNav";
+import { DesktopNav } from "@/components/navigation/DesktopNav";
 import { PreferenceEffects } from "@/components/settings/PreferenceEffects";
 import type { ScheduleCardDto } from "@/lib/types/schedule";
 import type { MarineWeatherStatus } from "@/lib/services/marine-weather";
@@ -49,45 +50,59 @@ export function MainAppShell({
     <>
       <PreferenceEffects />
 
-      {activeTab === "schedules" && (
-        <ScheduleListClient
-          schedules={schedules}
-          serverTimeIso={serverTimeIso}
-          marineWeather={marineWeather}
-          sourceFreshness={sourceFreshness}
-          initialOrigin={forcedPierFilter || undefined}
+      {/* Masaüstünde yan gezinme + içerik; telefonda/tablette tek sütun. */}
+      <div className="w-full lg:flex lg:items-start">
+        <DesktopNav
+          activeTab={activeTab}
+          onTabChange={(tab) => {
+            setActiveTab(tab);
+            if (tab !== "schedules") setForcedPierFilter(null);
+          }}
         />
-      )}
 
-      {activeTab === "board" && (
-        <DepartureBoardView
-          schedules={todaySchedules}
-          serverTimeIso={serverTimeIso}
-        />
-      )}
+        <div className="flex-1 min-w-0 w-full">
+          {activeTab === "schedules" && (
+            <ScheduleListClient
+              schedules={schedules}
+              serverTimeIso={serverTimeIso}
+              marineWeather={marineWeather}
+              sourceFreshness={sourceFreshness}
+              initialOrigin={forcedPierFilter || undefined}
+            />
+          )}
 
-      {activeTab === "piers" && (
-        <PiersDirectoryView
-          schedules={todaySchedules}
-          onSelectPierForSchedules={handleSelectPierForSchedules}
-        />
-      )}
+          {activeTab === "board" && (
+            <DepartureBoardView
+              schedules={todaySchedules}
+              serverTimeIso={serverTimeIso}
+            />
+          )}
 
-      {activeTab === "weather" && (
-        <MarineWeatherSafetyCenter
-          weather={marineWeather}
-        />
-      )}
+          {activeTab === "piers" && (
+            <PiersDirectoryView
+              schedules={todaySchedules}
+              onSelectPierForSchedules={handleSelectPierForSchedules}
+            />
+          )}
 
-      {activeTab === "favorites" && (
-        <FavoritesAlarmsView
-          schedules={todaySchedules}
-          serverTimeIso={serverTimeIso}
-          onNavigateToSchedules={() => setActiveTab("schedules")}
-        />
-      )}
+          {activeTab === "weather" && (
+            <MarineWeatherSafetyCenter
+              weather={marineWeather}
+            />
+          )}
+
+          {activeTab === "favorites" && (
+            <FavoritesAlarmsView
+              schedules={todaySchedules}
+              serverTimeIso={serverTimeIso}
+              onNavigateToSchedules={() => setActiveTab("schedules")}
+            />
+          )}
+        </div>
+      </div>
 
       <BottomNav
+        hideOnDesktop
         activeTab={activeTab}
         onTabChange={(tab) => {
           setActiveTab(tab);

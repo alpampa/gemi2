@@ -53,7 +53,7 @@ export default async function IptallerPage({ params }: IptalPageProps) {
 
   return (
     <div className="min-h-screen w-full bg-[#040914] text-slate-100 flex justify-center">
-      <div className="flex flex-col min-h-screen w-full max-w-2xl theme-app-shell bg-[#070e1e] text-[#f8fafc] border-x border-slate-800/80 shadow-2xl relative">
+      <div className="flex flex-col min-h-screen w-full max-w-2xl pointer-fine:lg:max-w-4xl theme-app-shell bg-[#070e1e] text-[#f8fafc] border-x border-slate-800/80 shadow-2xl relative">
         <TopBar />
         <OperatorCancellationDetail
           operator={record.name}

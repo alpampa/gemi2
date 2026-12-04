@@ -59,10 +59,15 @@ export default async function Home({
 
   return (
     <div className="min-h-screen w-full bg-[#040914] text-slate-100 flex justify-center">
-      <div className="flex flex-col min-h-screen w-full max-w-2xl theme-app-shell bg-[#070e1e] text-[#f8fafc] border-x border-slate-800/80 shadow-2xl relative">
+      {/*
+        Cihaz uyarlaması: telefonda/tablette dar uygulama kabuğu (max-w-2xl),
+        masaüstünde geniş yerleşim (max-w-7xl) + yan gezinme. Kullanıcıya
+        sorulmaz; CSS kırılımı ve useDeviceLayout birlikte karar verir.
+      */}
+      <div className="flex flex-col min-h-screen w-full max-w-2xl pointer-coarse:md:max-w-3xl pointer-fine:lg:max-w-7xl pointer-fine:2xl:max-w-[1600px] theme-app-shell bg-[#070e1e] text-[#f8fafc] border-x border-slate-800/80 shadow-2xl relative">
         <TopBar />
 
-        <main className="flex-1 relative pb-24">
+        <main className="flex-1 relative pb-24 pointer-fine:lg:pb-10">
           <MainAppShell
             schedules={schedules}
             serverTimeIso={serverTimeIso}
