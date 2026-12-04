@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:45:18.141Z",
+  "generatedAt": "2026-12-04T19:45:16.893Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 892,
+      "latencyMs": 526,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 504,
+      "latencyMs": 994,
       "via": "direct"
     },
     {
@@ -32,7 +32,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 271,
+      "latencyMs": 290,
       "via": "direct"
     },
     {
@@ -40,7 +40,7 @@
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcementCount": 66,
-      "latencyMs": 445,
+      "latencyMs": 558,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-04T18:45:17.248Z",
+      "fetchedAt": "2026-12-04T19:45:15.837Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-04T18:45:17.248Z",
+      "fetchedAt": "2026-12-04T19:45:15.837Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,13 +295,13 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-04T18:45:17.248Z",
+      "fetchedAt": "2026-12-04T19:45:15.837Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-04T18:45:17.248Z",
+      "fetchedAt": "2026-12-04T19:45:15.837Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
@@ -402,7 +402,7 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-04T18:45:17.248Z",
+      "fetchedAt": "2026-12-04T19:45:15.837Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
