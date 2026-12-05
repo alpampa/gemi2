@@ -6,11 +6,12 @@ import { OperatorLogo } from "@/components/ui/OperatorLogo";
 import { MarqueeTicker } from "@/components/ui/MarqueeTicker";
 import { AnnouncementDetailSheet } from "@/components/announcements/AnnouncementDetailSheet";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
-import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
+import { isAnnouncementCurrent, announcementMatchesCategory, type AnnouncementCategoryFilter } from "@/lib/utils/announcement-filter";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 
 interface AnnouncementBannerProps {
   announcements: OperatorAnnouncement[];
+  category?: AnnouncementCategoryFilter;
   className?: string;
 }
 
@@ -35,7 +36,7 @@ const TYPE_META: Record<
  * KULLANICI KURALI: İptal duyuruları asla yok sayılamaz — kapatma düğmesi YOKTUR,
  * uzun resmi açıklama kayan yazı olarak harfiyen akar.
  */
-export function AnnouncementBanner({ announcements, className = "" }: AnnouncementBannerProps) {
+export function AnnouncementBanner({ announcements, category = "ALL", className = "" }: AnnouncementBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   // KULLANICI KURALI: Detay UYGULAMA İÇİNDE açılır (dış siteye yönlendirme YOK).
   // Açıkken rotasyon donar; pencere kayan metinle birlikte değişmez.
@@ -51,6 +52,7 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
   const activeList = announcements.filter((a) => {
     if (!a.sourceVerified || !isAnnouncementCurrent(a)) return false;
     if (a.type === "CANCELLATION" || a.type === "CANCELLED_TRIPS") return false;
+    if (!announcementMatchesCategory(a, category)) return false;
     return Boolean(a.title || a.body);
   });
 
@@ -152,7 +154,7 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
             )}
             {/* MOBİL: firma logosu + kısa adı rozetin yanında (bildirim kartı deseni) —
                 böylece kayan metne ALT SATIRDA tam genişlik kalır */}
-            <OperatorLogo operator={currentItem.operator} size="sm" className="sm:hidden" />
+            <OperatorLogo operator={currentItem.operator} size="sm" variant="emblem" className="sm:hidden" />
           </div>
           {activeList.length > 1 && (
             <div className="flex sm:hidden items-center text-slate-400">{navControls}</div>
@@ -162,7 +164,7 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
         {/* Mobilde ALT SATIR tam genişlik kayan metin; masaüstünde logo + metin yan yana */}
         <div className="min-w-0 flex-1 flex items-center gap-1.5 text-xs">
           <span className="hidden sm:inline-flex">
-            <OperatorLogo operator={currentItem.operator} size="sm" showName={false} />
+            <OperatorLogo operator={currentItem.operator} size="sm" variant="emblem" showName={false} />
           </span>
           <MarqueeTicker
             speedPxPerSec={55}

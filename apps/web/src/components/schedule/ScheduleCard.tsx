@@ -401,7 +401,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
 
           {/* Orta: Güzergah + Operatör + Durak & Gece Rozetleri */}
           <div className="relative z-10 flex flex-wrap sm:flex-nowrap items-center gap-1.5 min-w-0 w-full sm:flex-1 text-xs">
-            <OperatorLogo operator={props.operator} size="sm" showName={false} />
+            <OperatorLogo operator={props.operator} size="sm" variant="emblem" showName={false} />
             <span title={dynState.currentOrigin} className={`font-bold whitespace-normal break-words max-w-[42%] sm:max-w-none ${isCancelled ? "line-through text-slate-600 dark:text-slate-300" : ""}`}>
               {dynState.currentOrigin}
             </span>
@@ -500,101 +500,80 @@ export function ScheduleCard(props: ScheduleCardProps) {
       {/* ARGON + APPLE HIG KAHRAMAN SEFER VITRINI (İLK AKTİF SEFER) */}
       {/* 1. ANA SATIR: Kalkış Zamanı, Rota, Operatör ve Eylemler */}
       <div className="flex items-center justify-between gap-2.5 w-full">
-        {/* 1. Sol: Kalkış Saati & Dairesel Geri Sayım Progress Halkası */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Son 60 Saniye Kalan Saniye Dairesel Progress Halkası */}
-          {isLastMinute && (
-            <div className="relative w-10 h-10 flex items-center justify-center shrink-0" title={`Kalkışa ${remainingSec} saniye kaldı!`}>
-              <svg className="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  className="text-slate-200 dark:text-slate-800"
-                />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15"
-                  fill="none"
-                  stroke={ringColor}
-                  strokeWidth="3"
-                  strokeDasharray={ringCircumference}
-                  strokeDashoffset={ringOffset}
-                  strokeLinecap="round"
-                  className="transition-all duration-1000 ease-linear"
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                <span aria-live="off" className="text-[10px] font-mono font-bold tabular-nums text-rose-600 dark:text-rose-400">
-                  {remainingSec}s
-                </span>
-                <span className="text-[7px] font-bold tracking-wider text-slate-500 dark:text-slate-400">KALDI</span>
-              </div>
-            </div>
+        {/* 1. Sol: Sabit Genişlikli Kalkış Saati & Durum Sütunu (Swiss Grid Hizası) */}
+        <div className="flex flex-col items-start justify-center w-[90px] sm:w-[100px] shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span
+              className={`font-mono font-extrabold text-xl sm:text-2xl leading-none tabular-nums tracking-tight transition-colors ${
+                isCancelled
+                  ? "line-through text-rose-700 dark:text-rose-400 font-bold"
+                  : dynState.isDeparted
+                  ? "text-slate-400 dark:text-slate-500"
+                  : isLastMinute
+                  ? "text-rose-600 dark:text-rose-400"
+                  : isLast5Minutes
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-blue-600 dark:text-blue-400"
+              }`}
+            >
+              {dynState.currentDepartureTime}
+            </span>
+          </div>
+          {props.isContinuous && !isCancelled && (
+            <span className="mt-1 inline-flex items-start gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 shrink-0 max-w-full leading-tight">
+              <Timer size={9} aria-hidden="true" className="mt-px shrink-0" />
+              <span className="truncate">
+                SÜREKLİ{props.continuousUntil ? ` ${props.continuousUntil}` : ""}
+              </span>
+            </span>
           )}
-
-          <div className="flex flex-col items-start justify-center shrink-0 min-w-16">
-            <div className="flex items-center gap-1.5 min-w-0">
+          <div className="mt-1.5 flex items-center gap-1.5">
+            {isOtherDayPreview ? (
+              <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 inline-flex items-center gap-1 border border-blue-200 dark:border-blue-800 whitespace-nowrap">
+                <Calendar size={9} aria-hidden="true" />
+                <span>{props.dayPreviewLabel}</span>
+              </span>
+            ) : isCancelled ? (
+              <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold bg-rose-600 text-white inline-flex items-center gap-1 shadow-2xs">
+                <Ban size={10} aria-hidden="true" /> İPTAL
+              </span>
+            ) : dynState.isDeparted ? (
+              <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 inline-flex items-center gap-1 border border-slate-300 dark:border-slate-700">
+                <Ship size={10} />
+                <span>{t("departed")}</span>
+              </span>
+            ) : isLastMinute ? (
               <span
-                className={`font-mono font-extrabold text-xl sm:text-2xl leading-none tabular-nums tracking-tight transition-colors ${
-                  isCancelled
-                    ? "line-through text-rose-700 dark:text-rose-400 font-bold"
-                    : dynState.isDeparted
-                    ? "text-slate-400 dark:text-slate-500"
-                    : isLastMinute
-                    ? "text-rose-600 dark:text-rose-400"
-                    : isLast5Minutes
-                    ? "text-amber-600 dark:text-amber-400"
-                    : "text-blue-600 dark:text-blue-400"
-                }`}
+                title={`Kalkışa ${remainingSec} saniye kaldı!`}
+                className="px-1.5 py-0.5 rounded-md text-[9.5px] font-mono font-bold inline-flex items-center gap-1 bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/30 tabular-nums whitespace-nowrap"
               >
-                {dynState.currentDepartureTime}
+                <svg className="w-3.5 h-3.5 -rotate-90 shrink-0" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" strokeWidth="4" className="opacity-20" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="14"
+                    fill="none"
+                    stroke={ringColor}
+                    strokeWidth="4"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringOffset}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span aria-live="off">{remainingSec}s</span>
               </span>
-            </div>
-            {props.isContinuous && !isCancelled && (
-              <span className="mt-1 inline-flex items-start gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 shrink-0 max-w-[9rem] leading-tight">
-                <Timer size={9} aria-hidden="true" className="mt-px shrink-0" />
-                <span>
-                  SÜREKLİ{props.continuousUntil ? ` ${props.continuousUntil}` : ""}
-                  {props.serviceFrequencyLabel ? ` · ${props.serviceFrequencyLabel}` : ""}
-                </span>
+            ) : dynState.countdown ? (
+              <span aria-live="off" className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 whitespace-nowrap inline-flex items-center gap-1">
+                <Timer size={10} aria-hidden="true" /> {dynState.countdown}
               </span>
+            ) : dynState.minutesUntilDeparture != null && dynState.status === "ON_TIME" ? (
+              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap inline-flex items-center gap-0.5">
+                {formatRemainingShort(dynState.minutesUntilDeparture)}
+              </span>
+            ) : (
+              <TripStatusBadge status={dynState.status} delayText={props.delayText} />
             )}
-            <div className="mt-1">
-              {isOtherDayPreview ? (
-                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 inline-flex items-center gap-1 border border-blue-200 dark:border-blue-800 whitespace-nowrap">
-                  <Calendar size={9} aria-hidden="true" />
-                  <span>{props.dayPreviewLabel}</span>
-                </span>
-              ) : isCancelled ? (
-                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold bg-rose-600 text-white inline-flex items-center gap-1 shadow-2xs">
-                  <Ban size={10} aria-hidden="true" /> İPTAL
-                </span>
-              ) : dynState.isDeparted ? (
-                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 inline-flex items-center gap-1 border border-slate-300 dark:border-slate-700">
-                  <Ship size={10} />
-                  <span>{t("departed")}</span>
-                </span>
-              ) : isLastMinute ? (
-                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wide inline-flex items-center gap-1 bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/30 whitespace-nowrap">
-                  <Siren size={10} aria-hidden="true" /> Son çağrı
-                </span>
-              ) : dynState.countdown ? (
-                <span aria-live="off" className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 whitespace-nowrap inline-flex items-center gap-1">
-                  <Timer size={10} aria-hidden="true" /> {dynState.countdown}
-                </span>
-              ) : dynState.minutesUntilDeparture != null && dynState.status === "ON_TIME" ? (
-                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap inline-flex items-center gap-0.5">
-                  {formatRemainingShort(dynState.minutesUntilDeparture)}
-                </span>
-              ) : (
-                <TripStatusBadge status={dynState.status} delayText={props.delayText} />
-              )}
-            </div>
           </div>
         </div>
 
@@ -629,7 +608,13 @@ export function ScheduleCard(props: ScheduleCardProps) {
           )}
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 min-w-0">
-            <OperatorLogo operator={props.operator} size="sm" showName={false} />
+            <OperatorLogo
+              operator={props.operator}
+              size="sm"
+              variant="emblem"
+              showName
+              className="sm:w-[132px] shrink-0"
+            />
 
             <span className="hidden sm:inline text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
 

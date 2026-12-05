@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash } from "node:crypto";
-import { kvIncrementWithTtl } from "@/lib/agents/kv-store";
 import { recordTelemetryEvent } from "@/lib/services/passenger-analytics-service";
 import { parseTelemetryPayload } from "@/lib/utils/telemetry-validation";
+import { checkIpRateLimit, rateLimitExceededResponse } from "@/lib/utils/rate-limit";
 
 export const dynamic = "force-dynamic";
 const RATE_LIMIT = 90;
@@ -37,36 +36,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const clientIp =
-      req.headers.get("x-real-ip") ||
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      body.sessionId ||
-      "unknown";
-    const ipHash = createHash("sha256")
-      .update(clientIp)
-      .digest("hex")
-      .slice(0, 24);
-    const windowId = Math.floor(Date.now() / (RATE_WINDOW_SECONDS * 1000));
-    const requestCount = await kvIncrementWithTtl(
-      `vapur:telemetry-rate:${ipHash}:${windowId}`,
-      RATE_WINDOW_SECONDS + 10,
-    );
-    if (requestCount > RATE_LIMIT) {
-      return NextResponse.json(
-        { error: "Rate limit exceeded" },
-        {
-          status: 429,
-          headers: {
-            "Retry-After": String(
-              Math.max(
-                1,
-                (windowId + 1) * RATE_WINDOW_SECONDS -
-                  Math.floor(Date.now() / 1000),
-              ),
-            ),
-          },
-        },
-      );
+    const rate = await checkIpRateLimit(req, {
+      prefix: "telemetry",
+      limit: RATE_LIMIT,
+      windowSeconds: RATE_WINDOW_SECONDS,
+      fallbackSeed: body.sessionId,
+    });
+    if (!rate.allowed) {
+      return rateLimitExceededResponse(rate.retryAfterSeconds);
     }
 
     const summary = await recordTelemetryEvent(body);

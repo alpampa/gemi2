@@ -170,3 +170,114 @@ export function isAnnouncementCurrent(
 
   return true;
 }
+
+export type AnnouncementCategoryFilter = "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+
+const DIS_HAT_ANNOUNCEMENT_KEYWORDS = [
+  "bursa",
+  "armutlu",
+  "mudanya",
+  "bandırma",
+  "bandirma",
+  "yalova",
+  "çınarcık",
+  "cinarcik",
+  "esenköy",
+  "esenkoy",
+  "kocadere",
+  "avşa",
+  "avsa",
+  "marmara adası",
+  "marmara adasi",
+  "dış hat",
+  "dis hat",
+];
+
+const ADALAR_ANNOUNCEMENT_KEYWORDS = [
+  "adalar",
+  "büyükada",
+  "buyukada",
+  "heybeliada",
+  "burgazada",
+  "kınalıada",
+  "kinaliada",
+  "sedefadası",
+  "sedefadasi",
+  "maltepe",
+];
+
+const BOGAZ_ANNOUNCEMENT_KEYWORDS = [
+  "boğaz",
+  "bogaz",
+  "üsküdar",
+  "uskudar",
+  "beşiktaş",
+  "besiktas",
+  "kuzguncuk",
+  "çengelköy",
+  "cengelkoy",
+  "beykoz",
+  "sarıyer",
+  "sariyer",
+  "rumeli kavağı",
+  "anadolu kavağı",
+  "istinye",
+  "çubuklu",
+  "emirgan",
+  "bebek",
+  "ortaköy",
+  "ortakoy",
+  "arnavutköy",
+  "arnavutkoy",
+  "kanlıca",
+  "kanlica",
+  "haliç",
+  "halic",
+  "eyüp",
+  "eyup",
+  "moda",
+  "kadıköy",
+  "kadikoy",
+  "kabataş",
+  "kabatas",
+  "eminönü",
+  "eminonu",
+  "karaköy",
+  "karakoy",
+  "bostancı",
+  "bostanci",
+];
+
+/**
+ * Üst duyuru bandındaki duyurunun seçili hat kategorisiyle ilgili olup olmadığını
+ * belirler; böylece Dış Hat (ör. Bursa–Armutlu) duyuruları Adalar/Boğaz sekmesini
+ * işgal etmez. Hava durumu (`WEATHER`) duyuruları tüm hatları etkileyebilir.
+ */
+export function announcementMatchesCategory(
+  announcement: Pick<OperatorAnnouncement, "operator" | "title" | "body" | "type">,
+  category: AnnouncementCategoryFilter
+): boolean {
+  if (category === "ALL") return true;
+  if (announcement.type === "WEATHER") return true;
+
+  const text = `${announcement.title || ""} ${announcement.body || ""}`.toLocaleLowerCase("tr-TR");
+  const hasDisHat = DIS_HAT_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
+  if (hasDisHat) {
+    return category === "DIS_HATLAR";
+  }
+
+  const hasAdalar = ADALAR_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
+  const hasBogaz = BOGAZ_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
+
+  if (hasAdalar && !hasBogaz) return category === "ADALAR";
+  if (hasAdalar && hasBogaz) return category === "ADALAR" || category === "BOGAZ";
+  if (hasBogaz) return category === "BOGAZ";
+
+  if (announcement.operator === "Mavi Marmara" || announcement.operator === "Prens Tur") {
+    return category === "ADALAR";
+  }
+  if (announcement.operator === "İDO") {
+    return category === "DIS_HATLAR";
+  }
+  return true;
+}

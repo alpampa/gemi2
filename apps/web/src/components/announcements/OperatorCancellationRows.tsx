@@ -7,9 +7,11 @@ import { MarqueeTicker } from "@/components/ui/MarqueeTicker";
 import { getOperatorRecord } from "@/lib/data/operator-registry";
 import { operatorDetailHref } from "@/lib/utils/operator-slug";
 import type { OperatorCancellationRow } from "@/lib/utils/cancellation-analysis";
+import type { OperatorCoverageOverview } from "@/lib/utils/announcement-source-status";
 
 interface OperatorCancellationRowsProps {
   rows: OperatorCancellationRow[];
+  coverageOverview?: OperatorCoverageOverview;
   className?: string;
 }
 
@@ -41,6 +43,7 @@ function checkedAtLabel(iso?: string): string | null {
  */
 export function OperatorCancellationRows({
   rows,
+  coverageOverview,
   className = "",
 }: OperatorCancellationRowsProps) {
   if (rows.length === 0) return null;
@@ -50,11 +53,11 @@ export function OperatorCancellationRows({
 
   return (
     <section
-      className={`px-3 sm:px-4 pt-1.5 animate-fadeIn ${className}`}
+      className={`animate-fadeIn ${className}`}
       aria-labelledby="cancelled-trips-heading"
     >
       <div className="rounded-2xl border border-rose-200 dark:border-rose-500/35 bg-rose-50/75 dark:bg-rose-950/25 shadow-xs overflow-hidden">
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-rose-100/80 dark:bg-rose-950/50 border-b border-rose-200/80 dark:border-rose-500/20">
+        <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5 bg-rose-100/80 dark:bg-rose-950/50 border-b border-rose-200/80 dark:border-rose-500/20">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-2xs">
             <AlertTriangle size={11} className="shrink-0" aria-hidden />
             <span id="cancelled-trips-heading">İptal Seferler</span>
@@ -67,6 +70,12 @@ export function OperatorCancellationRows({
           {unverifiedCount > 0 && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950">
               {unverifiedCount} doğrulanamadı
+            </span>
+          )}
+          {coverageOverview && (
+            <span className="ml-auto text-[10px] font-medium text-rose-800/80 dark:text-rose-200/80 whitespace-nowrap">
+              {coverageOverview.normalCount} normal
+              {coverageOverview.noSourceCount > 0 ? ` · ${coverageOverview.noSourceCount} kaynak yok` : ""}
             </span>
           )}
         </div>
@@ -88,7 +97,7 @@ export function OperatorCancellationRows({
                       : "bg-white/75 dark:bg-slate-900/55 border-rose-200/70 dark:border-rose-500/20"
                   }`}
                 >
-                  <OperatorLogo operator={row.operator} size="sm" showName={false} />
+                  <OperatorLogo operator={row.operator} size="sm" variant="emblem" showName={false} />
                   <span className="text-xs font-bold text-slate-900 dark:text-white whitespace-nowrap">
                     {record?.shortName ?? row.operator}
                   </span>

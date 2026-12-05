@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
+import { isAnnouncementCurrent, announcementMatchesCategory } from "@/lib/utils/announcement-filter";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
 
 type CurrentInput = Pick<
@@ -69,5 +69,44 @@ describe("isAnnouncementCurrent — genel duyurular 14 günlük pencere", () => 
         NOW
       )
     ).toBe(false);
+  });
+});
+
+describe("announcementMatchesCategory — kategori bazlı duyuru filtresi", () => {
+  it("İDO Bursa-Armutlu Dış Hat duyurusu Adalar ve Boğaz sekmelerinde GİZLENİR, Dış Hatlarda GÖSTERİLİR", () => {
+    const idoDisHat = {
+      operator: "İDO",
+      type: "SCHEDULE_CHANGE" as const,
+      title: "Bursa-Armutlu-Armutlu Tatil Köyü-Yenikapı-Kadıköy 06.12.2026 Seferi",
+      body: "Dış hat sefer saat düzenlemesi.",
+    };
+    expect(announcementMatchesCategory(idoDisHat, "ADALAR")).toBe(false);
+    expect(announcementMatchesCategory(idoDisHat, "BOGAZ")).toBe(false);
+    expect(announcementMatchesCategory(idoDisHat, "DIS_HATLAR")).toBe(true);
+    expect(announcementMatchesCategory(idoDisHat, "ALL")).toBe(true);
+  });
+
+  it("Maltepe-Adalar duyurusu Adalar'da gösterilir, Boğaz'da gizlenir", () => {
+    const adalarDuyuru = {
+      operator: "Şehir Hatları",
+      type: "SCHEDULE_CHANGE" as const,
+      title: "Maltepe-Adalar Hattı Sefer Saat Düzenlemeleri",
+      body: "",
+    };
+    expect(announcementMatchesCategory(adalarDuyuru, "ADALAR")).toBe(true);
+    expect(announcementMatchesCategory(adalarDuyuru, "BOGAZ")).toBe(false);
+    expect(announcementMatchesCategory(adalarDuyuru, "DIS_HATLAR")).toBe(false);
+  });
+
+  it("Hava uyarısı (WEATHER) tüm kategorilerde görünür", () => {
+    const lodos = {
+      operator: "Şehir Hatları",
+      type: "WEATHER" as const,
+      title: "Lodos Uyarısı",
+      body: "Güneybatı rüzgarı.",
+    };
+    expect(announcementMatchesCategory(lodos, "ADALAR")).toBe(true);
+    expect(announcementMatchesCategory(lodos, "BOGAZ")).toBe(true);
+    expect(announcementMatchesCategory(lodos, "DIS_HATLAR")).toBe(true);
   });
 });

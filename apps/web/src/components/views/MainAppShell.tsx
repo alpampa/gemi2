@@ -68,6 +68,7 @@ export function MainAppShell({
               marineWeather={marineWeather}
               sourceFreshness={sourceFreshness}
               initialOrigin={forcedPierFilter || undefined}
+              onOpenWeather={() => setActiveTab("weather")}
             />
           )}
 

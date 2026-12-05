@@ -62,7 +62,8 @@ import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 import { AnnouncementBanner } from "@/components/announcements/AnnouncementBanner";
 import { OperatorCancellationRows } from "@/components/announcements/OperatorCancellationRows";
 import { buildOperatorCancellationRows } from "@/lib/utils/cancellation-analysis";
-import { selectUnverifiedSources } from "@/lib/utils/announcement-source-status";
+import { selectUnverifiedSources, summarizeOperatorCoverage } from "@/lib/utils/announcement-source-status";
+import { DesktopRightRailContent } from "@/components/schedule/DesktopRightRail";
 import { ScheduleToolsSheet } from "@/components/schedule/ScheduleToolsSheet";
 import { LastFerrySafeguardBanner } from "@/components/schedule/LastFerrySafeguardBanner";
 import { ServiceDataTrustBar, type SourceFreshnessMeta, type SelectedDayFilter } from "@/components/trust/ServiceDataTrustBar";
@@ -93,6 +94,7 @@ interface ScheduleListClientProps {
   marineWeather?: MarineWeatherStatus | null;
   /** GÜVEN KATMANI: resmî kaynakların son doğrulanma üst verisi (sunucudan gelir). */
   sourceFreshness: SourceFreshnessMeta;
+  onOpenWeather?: () => void;
 }
 
 function getIstanbulDateKey(timestamp: number | string): string {
@@ -139,6 +141,7 @@ export function ScheduleListClient({
   initialOrigin,
   marineWeather,
   sourceFreshness,
+  onOpenWeather,
 }: ScheduleListClientProps) {
   const { t, language } = useLanguageStore();
   const { touristMode, setTouristMode, proUnlocked, scheduleCategory, setScheduleCategory } = usePreferencesStore();
@@ -809,12 +812,31 @@ export function ScheduleListClient({
     });
   }, [announcements, cancelledTrips, coverage]);
 
+  const coverageOverview = useMemo(() => {
+    const cancelledOps = new Set(
+      cancellationRows
+        .filter((r) => r.status === "HAS_CANCELLATIONS")
+        .map((r) => r.operator)
+    );
+    const unverifiedOps = new Set(
+      cancellationRows
+        .filter((r) => r.status === "UNVERIFIED_ONLY")
+        .map((r) => r.operator)
+    );
+    return summarizeOperatorCoverage({
+      operators: OPERATOR_REGISTRY.map((op) => op.name),
+      coverage,
+      cancelledOperators: cancelledOps,
+      unverifiedOperators: unverifiedOps,
+    });
+  }, [cancellationRows, coverage]);
+
   return (
     <>
       <AlarmManager schedules={dayFilteredSchedules} />
 
-      {/* CANLI FIRMA DUYURU BANDI (iptal / tarife / ek sefer) */}
-      <AnnouncementBanner announcements={announcements} />
+      {/* CANLI FIRMA DUYURU BANDI — seçili kategoriye göre filtrelenir (Dış Hatlar Adalar'a sızmaz) */}
+      <AnnouncementBanner announcements={announcements} category={selectedCategory} />
 
       {/* ÇEVRİMDIŞI PWA GÖSTERGESİ — Yalnızca gerçek çevrimdışı durumda tek satır olarak görünür */}
       {false && !isOnline && (
@@ -1261,12 +1283,9 @@ export function ScheduleListClient({
         </div>
       )}
 
-      {/* FİRMA BAŞINA TEK İPTAL SATIRI — iptal yoksa hiç render edilmez */}
-      <OperatorCancellationRows rows={cancellationRows} />
-
       {/* AI 2: LODOS & METEOROLOJİ ERKEN TAHMİN BİLDİRİMİ */}
       {disruptionForecast.isPredictiveAlertActive && (
-        <div className="px-3 pt-1.5 animate-fadeIn">
+        <div className="px-3 sm:px-4 pt-1.5 animate-fadeIn">
           <div className="p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-400/30 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2 shadow-xs">
             <Wind size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
@@ -1286,7 +1305,7 @@ export function ScheduleListClient({
 
       {/* Genişletilmiş Harita & Rota Planlayıcı (Açıldığında Görünür) */}
       {showPlanner && (
-        <div className="px-3 pt-2 animate-fadeIn">
+        <div className="px-3 sm:px-4 pt-2 animate-fadeIn">
           <TripPlannerWithMap
             schedules={dayFilteredSchedules}
             serverTimeIso={serverTimeIso}
@@ -1298,87 +1317,102 @@ export function ScheduleListClient({
       {touristMode ? (
         <TouristTripList items={upcomingTrips} onExitTouristMode={() => setTouristMode(false)} />
       ) : (
-        <>
-          {/* SONUÇ & GÜVEN META SATIRI: sefer sayısı + tarife günü/kaynak tazeliği tek satır */}
-          <div className="px-3 sm:px-4 pt-2 pb-1.5 flex items-center gap-2 min-w-0 text-[11px] font-bold text-slate-600 dark:text-slate-400">
-            <span className="shrink-0">
-              {t(tripListLabelKey(isTimetablePreviewMode))}: <strong className="text-slate-900 dark:text-white text-xs tabular-nums">{upcomingTrips.length}</strong>
-            </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 shrink-0">·</span>
-            <ServiceDataTrustBar
-              serverTimeIso={serverTimeIso}
-              freshness={sourceFreshness}
-              selectedDayType={selectedDayType}
+        <div className="px-3 sm:px-4 pt-1.5 pb-36 sm:pb-28 pointer-fine:lg:pb-8 flex flex-col pointer-fine:lg:grid pointer-fine:lg:grid-cols-[minmax(0,1fr)_316px] xl:grid-cols-[minmax(0,1fr)_344px] pointer-fine:lg:gap-5 pointer-fine:lg:items-start">
+          {/* MASAÜSTÜ SAĞ SABİT PANEL (Mobilde zaman çizelgesinin üstünde iptal şeridi) */}
+          <aside className="order-1 pointer-fine:lg:order-2 pointer-fine:lg:sticky pointer-fine:lg:top-[72px] space-y-3 mb-2 pointer-fine:lg:mb-0">
+            <OperatorCancellationRows
+              rows={cancellationRows}
+              coverageOverview={coverageOverview}
             />
-            {searchQuery.trim().length > 0 && (
-              <span className="ml-auto shrink-0 text-blue-700 dark:text-blue-300 font-extrabold bg-blue-100 dark:bg-blue-950/60 border border-blue-300 dark:border-blue-500/30 px-2 py-0.5 rounded text-[11px]">
-                🔍 {upcomingTrips.length}
+            <DesktopRightRailContent
+              coverageOverview={coverageOverview}
+              marineWeather={marineWeather}
+              activeSponsoredAd={activeSponsoredAd}
+              onOpenWeather={onOpenWeather}
+            />
+          </aside>
+
+          {/* SOL ANA KOLON: TEK SÜTUN KRONOLOJİK SEFER ZAMAN ÇİZELGESİ */}
+          <div className="order-2 pointer-fine:lg:order-1 min-w-0">
+            {/* SONUÇ & GÜVEN META SATIRI: sefer sayısı + tarife günü/kaynak tazeliği tek satır */}
+            <div className="pt-0.5 pb-2 flex items-center gap-2 min-w-0 text-[11px] font-bold text-slate-600 dark:text-slate-400">
+              <span className="shrink-0">
+                {t(tripListLabelKey(isTimetablePreviewMode))}: <strong className="text-slate-900 dark:text-white text-xs tabular-nums">{upcomingTrips.length}</strong>
               </span>
-            )}
-          </div>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 shrink-0">·</span>
+              <ServiceDataTrustBar
+                serverTimeIso={serverTimeIso}
+                freshness={sourceFreshness}
+                selectedDayType={selectedDayType}
+              />
+              {searchQuery.trim().length > 0 && (
+                <span className="ml-auto shrink-0 text-blue-700 dark:text-blue-300 font-extrabold bg-blue-100 dark:bg-blue-950/60 border border-blue-300 dark:border-blue-500/30 px-2 py-0.5 rounded text-[11px]">
+                  🔍 {upcomingTrips.length}
+                </span>
+              )}
+            </div>
 
-          {/* Schedules List — telefonda/tablette 1 sütun, masaüstünde (≥1280px) dengeli 2 sütun grid */}
-          <div className={`px-3 sm:px-4 grid grid-cols-1 pointer-fine:xl:grid-cols-2 items-stretch ${isCompactDensity ? "gap-2" : "gap-3"} pb-36 sm:pb-28 pointer-fine:lg:pb-8 mt-0.5`}>
-            {upcomingTrips.length > 0 ? (
-              upcomingTrips.map(({ schedule, dyn }, idx) => {
-                const shouldShowSponsoredRowHere =
-                  activeSponsoredAd != null &&
-                  ((upcomingTrips.length >= 2 && idx === 1) || (upcomingTrips.length === 1 && idx === 0));
+            {/* Schedules List — Swiss tek sütun kronolojik zaman çizelgesi */}
+            <div className={`flex flex-col ${isCompactDensity ? "gap-2" : "gap-2.5"}`}>
+              {upcomingTrips.length > 0 ? (
+                upcomingTrips.map(({ schedule, dyn }, idx) => {
+                  const shouldShowMobileSponsoredRowHere =
+                    activeSponsoredAd != null && idx === 7 && upcomingTrips.length >= 8;
 
-                return (
-                  <div
-                    key={`${schedule.id}-${dyn.currentOrigin}-${dyn.currentDepartureTime}`}
-                    className={`flex flex-col min-w-0 h-full ${isCompactDensity ? "gap-2" : "gap-3"} ${
-                      upcomingTrips.length === 1 ? "pointer-fine:xl:col-span-2" : ""
-                    }`}
-                  >
-                    <ScheduleCard
-                      id={schedule.id}
-                      origin={schedule.origin}
-                      destination={schedule.destination}
-                      operator={schedule.operator}
-                      routeTitle={schedule.routeTitle}
-                      departureTime={schedule.departureTime}
-                      departureTime12={schedule.departureTime12}
-                      status={schedule.status}
-                      targetTimeIso={schedule.targetTimeIso}
-                      serverTimeIso={serverTimeIso}
-                      nowMs={nowMs}
-                      delayText={schedule.delayText}
-                      vessel={schedule.vessel}
-                      platform={schedule.platform}
-                      platformSource={schedule.platformSource}
-                      price={schedule.price}
-                      priceSource={schedule.priceSource}
-                      progress={schedule.progress}
-                      stops={schedule.stops}
-                      stopsUnverified={schedule.stopsUnverified}
-                      arrivalTime={schedule.arrivalTime}
-                      derivedArrivalTime={schedule.derivedArrivalTime}
-                      arrivalSource={schedule.arrivalSource}
-                      isContinuous={schedule.isContinuous}
-                      continuousUntil={schedule.continuousUntil}
-                      serviceFrequencyLabel={schedule.serviceFrequencyLabel}
-                      serviceNote={schedule.serviceNote}
-                      isCompact={isCompactDensity}
-                      isFeaturedHero={idx === 0 && !isTimetablePreviewMode}
-                      highlightStopName={searchQuery}
-                      isTimetablePreview={isTimetablePreviewMode}
-                      dayPreviewLabel={dayPreviewLabel}
-                      userSelectedOrigin={selectedOrigin}
-                      userSelectedDestination={selectedDestination}
-                      onClick={() => setSelectedSchedule(schedule)}
-                      onSelectHop={(s) => setSelectedHopSchedule(s)}
-                    />
-                    {shouldShowSponsoredRowHere && (
-                      <SponsoredTripRow ad={activeSponsoredAd} isCompact={isCompactDensity} />
-                    )}
-                    {idx === 7 && upcomingTrips.length > 10 && (
-                      <AdSlot slotId="sefer-listesi" className="pt-1" />
-                    )}
-                  </div>
-                );
-              })
+                  return (
+                    <div
+                      key={`${schedule.id}-${dyn.currentOrigin}-${dyn.currentDepartureTime}`}
+                      className={`flex flex-col min-w-0 ${isCompactDensity ? "gap-2" : "gap-2.5"}`}
+                    >
+                      <ScheduleCard
+                        id={schedule.id}
+                        origin={schedule.origin}
+                        destination={schedule.destination}
+                        operator={schedule.operator}
+                        routeTitle={schedule.routeTitle}
+                        departureTime={schedule.departureTime}
+                        departureTime12={schedule.departureTime12}
+                        status={schedule.status}
+                        targetTimeIso={schedule.targetTimeIso}
+                        serverTimeIso={serverTimeIso}
+                        nowMs={nowMs}
+                        delayText={schedule.delayText}
+                        vessel={schedule.vessel}
+                        platform={schedule.platform}
+                        platformSource={schedule.platformSource}
+                        price={schedule.price}
+                        priceSource={schedule.priceSource}
+                        progress={schedule.progress}
+                        stops={schedule.stops}
+                        stopsUnverified={schedule.stopsUnverified}
+                        arrivalTime={schedule.arrivalTime}
+                        derivedArrivalTime={schedule.derivedArrivalTime}
+                        arrivalSource={schedule.arrivalSource}
+                        isContinuous={schedule.isContinuous}
+                        continuousUntil={schedule.continuousUntil}
+                        serviceFrequencyLabel={schedule.serviceFrequencyLabel}
+                        serviceNote={schedule.serviceNote}
+                        isCompact={isCompactDensity}
+                        isFeaturedHero={idx === 0 && !isTimetablePreviewMode}
+                        highlightStopName={searchQuery}
+                        isTimetablePreview={isTimetablePreviewMode}
+                        dayPreviewLabel={dayPreviewLabel}
+                        userSelectedOrigin={selectedOrigin}
+                        userSelectedDestination={selectedDestination}
+                        onClick={() => setSelectedSchedule(schedule)}
+                        onSelectHop={(s) => setSelectedHopSchedule(s)}
+                      />
+                      {shouldShowMobileSponsoredRowHere && (
+                        <div className="pointer-fine:lg:hidden">
+                          <SponsoredTripRow ad={activeSponsoredAd} isCompact={isCompactDensity} />
+                        </div>
+                      )}
+                      {idx === 9 && upcomingTrips.length > 10 && (
+                        <AdSlot slotId="sefer-listesi" className="pt-1 pointer-fine:lg:hidden" />
+                      )}
+                    </div>
+                  );
+                })
             ) : transferSuggestions.length > 0 ? (
               /* P1-2: Doğrudan Sefer Olmayan Hatlarda Otomatik 1-Aktarmalı Deniz Rota Önerileri */
               <div className="pointer-fine:xl:col-span-2 rounded-2xl border border-blue-300 dark:border-blue-800/80 bg-white dark:bg-slate-900/80 p-4 space-y-3 shadow-xs">
@@ -1532,8 +1566,9 @@ export function ScheduleListClient({
                 </div>
               </div>
             )}
+            </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* Persistent Live Activity Bar (Sticky Bottom) */}

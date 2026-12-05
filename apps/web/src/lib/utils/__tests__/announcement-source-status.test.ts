@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   describeSourceFetchError,
   selectUnverifiedSources,
+  summarizeOperatorCoverage,
   type SourceCoverageLike,
 } from "@/lib/utils/announcement-source-status";
 
@@ -85,5 +86,28 @@ describe("selectUnverifiedSources — erişilemeyen kaynaklar gizlenmez", () => 
     expect(selectUnverifiedSources(undefined)).toEqual([]);
     expect(selectUnverifiedSources(null)).toEqual([]);
     expect(selectUnverifiedSources([])).toEqual([]);
+  });
+});
+
+describe("summarizeOperatorCoverage — 6 operatörün kapsama özeti", () => {
+  it("iptal, normal, doğrulanamadı ve kaynak-yok sayılarını doğru ayırır", () => {
+    const overview = summarizeOperatorCoverage({
+      operators: ["Şehir Hatları", "Mavi Marmara", "Dentur Avrasya", "Turyol", "İDO", "Prens Tur"],
+      coverage: [
+        { operator: "Şehir Hatları", status: "SCANNED" },
+        { operator: "Mavi Marmara", status: "SCANNED" },
+        { operator: "Dentur Avrasya", status: "FAILED", error: "HTTP 503" },
+        { operator: "Turyol", status: "SCANNED" },
+        { operator: "İDO", status: "SCANNED" },
+        { operator: "Prens Tur", status: "NO_SOURCE", note: "Web duyuru akışı yok" },
+      ],
+      cancelledOperators: new Set(["Şehir Hatları", "Mavi Marmara"]),
+    });
+
+    expect(overview.total).toBe(6);
+    expect(overview.cancelledCount).toBe(2);
+    expect(overview.unverifiedCount).toBe(1);
+    expect(overview.noSourceCount).toBe(1);
+    expect(overview.normalCount).toBe(2);
   });
 });

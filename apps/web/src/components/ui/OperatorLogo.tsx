@@ -16,14 +16,27 @@ interface OperatorLogoProps {
   operator: string;
   size?: "sm" | "md" | "lg";
   showName?: boolean;
+  variant?: "pill" | "emblem";
   className?: string;
 }
 
 const SIZE_H = { sm: 18, md: 26, lg: 34 };
 const TEXT_SIZE = { sm: "text-[11px]", md: "text-xs", lg: "text-sm" };
 
+/** WCAG AA kontrastlı (>= 5.5:1 beyaz metin) sabit 24px amblem renk ve kısaltmaları */
+const OPERATOR_EMBLEMS: Record<string, { code: string; bg: string }> = {
+  "Şehir Hatları": { code: "ŞH", bg: "#B91C1C" },
+  "Mavi Marmara": { code: "MM", bg: "#0369A1" },
+  "İDO": { code: "İDO", bg: "#0B4F9C" },
+  "Dentur Avrasya": { code: "DN", bg: "#1E40AF" },
+  "Dentur": { code: "DN", bg: "#1E40AF" },
+  "Turyol": { code: "TY", bg: "#0F766E" },
+  "Prens Tur": { code: "PT", bg: "#6D28D9" },
+};
+
 /**
- * Resmi (orijinal) firma logoları. Kaynaklar:
+ * Resmi (orijinal) firma logoları ve sabit 24px Swiss amblemleri.
+ * Kaynaklar:
  * - Şehir Hatları : sehirhatlari.istanbul → /logos/operator-sehirhatlari.png
  * - Mavi Marmara   : mavimarmara.net      → /logos/operator-mavimarmara.png
  * - Dentur Avrasya : denturavrasya.com    → /logos/operator-dentur.png
@@ -32,12 +45,50 @@ const TEXT_SIZE = { sm: "text-[11px]", md: "text-xs", lg: "text-sm" };
  *
  * Logo registry'de tanımlı değilse nötr bir yedek rozet gösterilir (uydurma yok).
  */
-export function OperatorLogo({ operator, size = "sm", showName = true, className = "" }: OperatorLogoProps) {
+export function OperatorLogo({
+  operator,
+  size = "sm",
+  showName = true,
+  variant = "pill",
+  className = "",
+}: OperatorLogoProps) {
   const logoPath = resolveOperatorLogoPath(operator);
   const record = getOperatorRecord(operator);
   const h = SIZE_H[size];
   const textSize = TEXT_SIZE[size];
   const displayName = record?.shortName ?? operator;
+  const emblem = OPERATOR_EMBLEMS[record?.name ?? operator] ?? OPERATOR_EMBLEMS[operator];
+
+  if (variant === "emblem") {
+    const fallbackCode = displayName
+      .split(/\s+/)
+      .map((w) => w[0] ?? "")
+      .join("")
+      .slice(0, 2)
+      .toLocaleUpperCase("tr-TR");
+    const boxSize = size === "lg" ? "w-8 h-8 text-[11px]" : size === "md" ? "w-7 h-7 text-[10px]" : "w-6 h-6 text-[9.5px]";
+
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 min-w-0 shrink-0 ${className}`}
+        title={operator}
+      >
+        <span
+          className={`${boxSize} rounded-md font-black tracking-tight text-white inline-flex items-center justify-center shrink-0 shadow-2xs ring-1 ring-black/10 dark:ring-white/15`}
+          style={{ backgroundColor: emblem?.bg ?? "#334155" }}
+          aria-hidden={showName ? true : undefined}
+          aria-label={showName ? undefined : operator}
+        >
+          {emblem?.code ?? fallbackCode}
+        </span>
+        {showName && (
+          <span className={`font-semibold tracking-tight text-slate-700 dark:text-slate-200 truncate ${textSize}`}>
+            {displayName}
+          </span>
+        )}
+      </span>
+    );
+  }
 
   if (logoPath) {
     return (

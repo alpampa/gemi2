@@ -94,3 +94,87 @@ export function selectUnverifiedSources(
   }
   return result;
 }
+
+export type OperatorHealthKind = "CANCELLED" | "NORMAL" | "UNVERIFIED" | "NO_SOURCE";
+
+export interface OperatorCoverageSummaryItem {
+  operator: string;
+  kind: OperatorHealthKind;
+  note?: string;
+  checkedAt?: string;
+}
+
+export interface OperatorCoverageOverview {
+  total: number;
+  cancelledCount: number;
+  normalCount: number;
+  unverifiedCount: number;
+  noSourceCount: number;
+  items: OperatorCoverageSummaryItem[];
+}
+
+export function summarizeOperatorCoverage(input: {
+  operators: readonly string[];
+  coverage?: readonly (SourceCoverageLike & { note?: string })[] | null;
+  cancelledOperators?: ReadonlySet<string>;
+  unverifiedOperators?: ReadonlySet<string>;
+}): OperatorCoverageOverview {
+  const byOp = new Map<string, SourceCoverageLike & { note?: string }>();
+  for (const item of input.coverage ?? []) {
+    if (!byOp.has(item.operator)) {
+      byOp.set(item.operator, item);
+    }
+  }
+
+  const items: OperatorCoverageSummaryItem[] = [];
+  let cancelledCount = 0;
+  let normalCount = 0;
+  let unverifiedCount = 0;
+  let noSourceCount = 0;
+
+  for (const operator of input.operators) {
+    const cov = byOp.get(operator);
+    if (input.cancelledOperators?.has(operator)) {
+      cancelledCount += 1;
+      items.push({
+        operator,
+        kind: "CANCELLED",
+        note: cov?.note,
+        checkedAt: cov?.checkedAt,
+      });
+    } else if (cov?.status === "NO_SOURCE") {
+      noSourceCount += 1;
+      items.push({
+        operator,
+        kind: "NO_SOURCE",
+        note: cov.note,
+        checkedAt: cov.checkedAt,
+      });
+    } else if (cov?.status === "FAILED" || input.unverifiedOperators?.has(operator)) {
+      unverifiedCount += 1;
+      items.push({
+        operator,
+        kind: "UNVERIFIED",
+        note: cov ? describeSourceFetchError(cov.error) : "Resmî kaynak doğrulanamadı.",
+        checkedAt: cov?.checkedAt,
+      });
+    } else {
+      normalCount += 1;
+      items.push({
+        operator,
+        kind: "NORMAL",
+        note: cov?.note,
+        checkedAt: cov?.checkedAt,
+      });
+    }
+  }
+
+  return {
+    total: items.length,
+    cancelledCount,
+    normalCount,
+    unverifiedCount,
+    noSourceCount,
+    items,
+  };
+}

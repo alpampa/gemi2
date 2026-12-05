@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { timingSafeSecretEqual } from "@/lib/utils/rate-limit";
 
 /**
  * Yönetici endpoint'leri için yetkilendirme denetleyicisi.
@@ -7,6 +8,7 @@ import { NextRequest } from "next/server";
  * - Gömülü varsayılan anahtar ("ZKIO-2026") KALDIRILDI; sır tanımlı değilse
  *   erişim REDDEDİLİR. Üretimde ADMIN_SECRET ortam değişkeni tanımlanmalıdır.
  * - `?key=` sorgu parametresi KALDIRILDI (log/referer sızıntısı riski).
+ * - Sabit zamanlı SHA-256 + timingSafeEqual doğrulaması uygulanır.
  */
 export function verifyAdminAuth(request: NextRequest): boolean {
   const adminKey = process.env.ADMIN_SECRET || process.env.ADMIN_PIN;
@@ -19,5 +21,5 @@ export function verifyAdminAuth(request: NextRequest): boolean {
   const providedKey = headerKey || authHeader || cookieKey;
   if (!providedKey) return false;
 
-  return providedKey === adminKey;
+  return timingSafeSecretEqual(providedKey, adminKey);
 }

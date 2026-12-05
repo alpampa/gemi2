@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 import { verifyCronAuth } from "@/lib/utils/cron-auth";
 import { verifyAdminAuth } from "@/lib/utils/admin-auth";
+import { isSafeHttpUrl, timingSafeSecretEqual } from "@/lib/utils/rate-limit";
 
 function makeRequest(
   url: string,
@@ -89,5 +90,21 @@ describe("verifyAdminAuth — gömülü varsayılan anahtar YOK", () => {
     process.env.ADMIN_SECRET = "guvenli-anahtar";
     const req = makeRequest("/api/audit?key=guvenli-anahtar");
     expect(verifyAdminAuth(req)).toBe(false);
+  });
+});
+
+describe("timingSafeSecretEqual & isSafeHttpUrl", () => {
+  it("yalnız birebir eşleşen sırları doğrular", () => {
+    expect(timingSafeSecretEqual("abc-123", "abc-123")).toBe(true);
+    expect(timingSafeSecretEqual("abc-12", "abc-123")).toBe(false);
+    expect(timingSafeSecretEqual("", "abc-123")).toBe(false);
+  });
+
+  it("javascript:/data: protokollerini reddeder, http/https'i kabul eder", () => {
+    expect(isSafeHttpUrl("https://gemi2-one.vercel.app")).toBe(true);
+    expect(isSafeHttpUrl("http://localhost:3000")).toBe(true);
+    expect(isSafeHttpUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeHttpUrl("data:text/html,<script>")).toBe(false);
+    expect(isSafeHttpUrl("not-a-url")).toBe(false);
   });
 });
