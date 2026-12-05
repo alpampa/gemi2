@@ -4,7 +4,7 @@
   "coverage": [
     {
       "operator": "Şehir Hatları",
-      "status": "SCANNED",
+      "status": "FAILED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
       "latencyMs": 1819,
@@ -20,7 +20,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "status": "SCANNED",
+      "status": "FAILED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
       "latencyMs": 560,
@@ -37,7 +37,7 @@
     },
     {
       "operator": "İDO",
-      "status": "SCANNED",
+      "status": "FAILED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcementCount": 66,
       "latencyMs": 566,
