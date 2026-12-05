@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:47:20.751Z",
+  "generatedAt": "2026-12-05T10:46:13.716Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 4223,
+      "latencyMs": 3635,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 3887,
+      "latencyMs": 3570,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
-      "latencyMs": 3864,
+      "latencyMs": 3635,
       "via": "direct",
       "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 29.11.2026, 6 gün önce."
     },
@@ -32,7 +32,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 934,
+      "latencyMs": 456,
       "via": "direct"
     },
     {
@@ -40,7 +40,7 @@
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcementCount": 73,
-      "latencyMs": 3896,
+      "latencyMs": 3698,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-05T09:47:16.520Z",
+      "fetchedAt": "2026-12-05T10:46:09.931Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-05T09:47:16.520Z",
+      "fetchedAt": "2026-12-05T10:46:09.931Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,13 +295,13 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-05T09:47:16.520Z",
+      "fetchedAt": "2026-12-05T10:46:09.931Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-05T09:47:16.520Z",
+      "fetchedAt": "2026-12-05T10:46:09.931Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
@@ -402,7 +402,7 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-05T09:47:16.520Z",
+      "fetchedAt": "2026-12-05T10:46:09.931Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
