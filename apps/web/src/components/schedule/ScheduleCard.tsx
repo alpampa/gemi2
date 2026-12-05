@@ -470,19 +470,18 @@ export function ScheduleCard(props: ScheduleCardProps) {
       onClick={handleCardClick}
       data-trip-id={props.id}
       data-cancelled={isCancelled ? "true" : undefined}
-      className={`relative rounded-2xl px-3 py-2.5 flex flex-col gap-1.5 transition-all duration-150 cursor-pointer group border active:scale-[0.99] touch-manipulation focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500 ${
-        props.isFeaturedHero
-          ? "bg-[#0b1528] text-white border-slate-700/90 ring-1 ring-cyan-500/30 shadow-2xl"
-          : "theme-card text-slate-900 dark:text-white shadow-xs dark:shadow-none " + (
-          isCancelled
-          ? "border-rose-500/90 bg-rose-50/50 dark:bg-rose-950/25 ring-1 ring-rose-500/40 shadow-xs shadow-rose-500/10"
+      className={`relative h-full rounded-2xl px-3.5 py-3 flex flex-col justify-between gap-2 transition-all duration-150 cursor-pointer group border active:scale-[0.99] touch-manipulation focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500 theme-card text-slate-900 dark:text-white ${
+        isCancelled
+          ? "border-rose-400 dark:border-rose-500/80 bg-rose-50/70 dark:bg-rose-950/25 ring-1 ring-rose-500/30 shadow-xs"
           : dynState.isDeparted
-          ? "border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 opacity-65"
+          ? "border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 opacity-65"
+          : props.isFeaturedHero
+          ? "border-cyan-500/45 dark:border-cyan-500/45 ring-1 ring-cyan-500/25 shadow-md bg-white dark:bg-[#111c33]"
           : isNightTrip
-          ? "border-indigo-400/70 dark:border-indigo-500/50 bg-white dark:bg-[#141d2e]"
+          ? "border-indigo-400/60 dark:border-indigo-500/40 bg-white dark:bg-[#141d2e] shadow-xs dark:shadow-none"
           : isLast5Minutes
-          ? "border-amber-400 dark:border-amber-500/60 shadow-sm shadow-amber-400/20 ring-1 ring-amber-400/30 bg-white dark:bg-[#141d2e]"
-          : "border-slate-200 dark:border-slate-700/60 hover:border-blue-400 dark:hover:border-blue-500/40 bg-white dark:bg-[#141d2e]")
+          ? "border-amber-400/80 dark:border-amber-500/50 bg-white dark:bg-[#141d2e] shadow-xs ring-1 ring-amber-400/20"
+          : "border-slate-200 dark:border-slate-700/60 hover:border-blue-400 dark:hover:border-blue-500/40 bg-white dark:bg-[#141d2e] shadow-xs dark:shadow-none"
       }`}
     >
       {/* Klavye/ERİŞİLEBİLİRLİK: kartın tek erişilebilir "detay" düğmesi */}
@@ -530,10 +529,10 @@ export function ScheduleCard(props: ScheduleCardProps) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                <span aria-live="off" className="text-[10px] font-mono font-black tabular-nums text-rose-600 dark:text-rose-400 animate-attention font-extrabold">
+                <span aria-live="off" className="text-[10px] font-mono font-bold tabular-nums text-rose-600 dark:text-rose-400">
                   {remainingSec}s
                 </span>
-                <span className="text-[8px] font-bold text-slate-400">KALDI</span>
+                <span className="text-[7px] font-bold tracking-wider text-slate-500 dark:text-slate-400">KALDI</span>
               </div>
             </div>
           )}
@@ -541,15 +540,15 @@ export function ScheduleCard(props: ScheduleCardProps) {
           <div className="flex flex-col items-start justify-center shrink-0 min-w-16">
             <div className="flex items-center gap-1.5 min-w-0">
               <span
-                className={`font-mono font-black text-xl sm:text-2xl leading-none tabular-nums tracking-tight transition-all ${
+                className={`font-mono font-extrabold text-xl sm:text-2xl leading-none tabular-nums tracking-tight transition-colors ${
                   isCancelled
                     ? "line-through text-rose-700 dark:text-rose-400 font-bold"
                     : dynState.isDeparted
                     ? "text-slate-400 dark:text-slate-500"
                     : isLastMinute
-                    ? "text-rose-600 dark:text-rose-400 font-extrabold scale-105 animate-time-blink"
+                    ? "text-rose-600 dark:text-rose-400"
                     : isLast5Minutes
-                    ? "text-amber-500 dark:text-amber-400 font-extrabold animate-time-blink"
+                    ? "text-amber-600 dark:text-amber-400"
                     : "text-blue-600 dark:text-blue-400"
                 }`}
               >
@@ -557,7 +556,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
               </span>
             </div>
             {props.isContinuous && !isCancelled && (
-              <span className="mt-1 inline-flex items-start gap-0.5 text-[9px] font-black px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-300/60 dark:border-cyan-500/30 shrink-0 max-w-[9rem] leading-tight">
+              <span className="mt-1 inline-flex items-start gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 shrink-0 max-w-[9rem] leading-tight">
                 <Timer size={9} aria-hidden="true" className="mt-px shrink-0" />
                 <span>
                   SÜREKLİ{props.continuousUntil ? ` ${props.continuousUntil}` : ""}
@@ -567,29 +566,29 @@ export function ScheduleCard(props: ScheduleCardProps) {
             )}
             <div className="mt-1">
               {isOtherDayPreview ? (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 inline-flex items-center gap-0.5 border border-blue-200 dark:border-blue-800 whitespace-nowrap">
+                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 inline-flex items-center gap-1 border border-blue-200 dark:border-blue-800 whitespace-nowrap">
                   <Calendar size={9} aria-hidden="true" />
                   <span>{props.dayPreviewLabel}</span>
                 </span>
               ) : isCancelled ? (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-600 text-white animate-chip-flash inline-flex items-center gap-0.5 shadow-xs">
+                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold bg-rose-600 text-white inline-flex items-center gap-1 shadow-2xs">
                   <Ban size={10} aria-hidden="true" /> İPTAL
                 </span>
               ) : dynState.isDeparted ? (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 inline-flex items-center gap-0.5 border border-slate-300 dark:border-slate-700">
+                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 inline-flex items-center gap-1 border border-slate-300 dark:border-slate-700">
                   <Ship size={10} />
                   <span>{t("departed")}</span>
                 </span>
               ) : isLastMinute ? (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider inline-flex items-center gap-0.5 shadow-xs animate-chip-flash bg-rose-600 text-white">
-                  <Siren size={10} aria-hidden="true" /> SON ÇAĞRI
+                <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wide inline-flex items-center gap-1 bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/30 whitespace-nowrap">
+                  <Siren size={10} aria-hidden="true" /> Son çağrı
                 </span>
               ) : dynState.countdown ? (
-                <span aria-live="off" className="px-1.5 py-0.5 rounded text-[10px] font-mono font-black bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-200 border border-amber-300 dark:border-amber-500/40 animate-chip-flash whitespace-nowrap inline-flex items-center gap-0.5">
+                <span aria-live="off" className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 whitespace-nowrap inline-flex items-center gap-1">
                   <Timer size={10} aria-hidden="true" /> {dynState.countdown}
                 </span>
               ) : dynState.minutesUntilDeparture != null && dynState.status === "ON_TIME" ? (
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-black bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap inline-flex items-center gap-0.5">
+                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap inline-flex items-center gap-0.5">
                   {formatRemainingShort(dynState.minutesUntilDeparture)}
                 </span>
               ) : (
@@ -601,40 +600,40 @@ export function ScheduleCard(props: ScheduleCardProps) {
 
         {/* 2. Orta: Dinamik Güzergah & Hafif Temel Bilgiler */}
         <div className="flex flex-col min-w-0 flex-1 pr-1">
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-black text-[13px] sm:text-base leading-tight min-w-0">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-extrabold text-sm sm:text-[15px] leading-snug tracking-tight min-w-0">
             <span
               title={dynState.currentOrigin}
-              className={`min-w-0 max-w-full break-words ${isCancelled ? "line-through text-slate-600 dark:text-slate-300" : "text-slate-900 dark:text-white"}`}
+              className={`min-w-0 max-w-full break-words ${isCancelled ? "line-through text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-white"}`}
             >
               {dynState.currentOrigin}
             </span>
-            <span className="text-blue-600 dark:text-blue-400 font-extrabold text-xs sm:text-sm shrink-0">→</span>
+            <span className="text-slate-400 dark:text-slate-500 font-bold text-xs shrink-0" aria-hidden="true">→</span>
             <span
               title={dynState.destination}
-              className={`min-w-0 max-w-full break-words ${isCancelled ? "line-through text-slate-600 dark:text-slate-300" : "text-blue-700 dark:text-blue-300 font-bold"}`}
+              className={`min-w-0 max-w-full break-words ${isCancelled ? "line-through text-slate-500 dark:text-slate-400" : "text-blue-600 dark:text-cyan-300 font-bold"}`}
             >
               {routeDestinationDisplay}
             </span>
 
             {isCancelled && (
-              <span className="hidden sm:inline-flex items-center gap-0.5 px-1 py-0.5 rounded bg-rose-600 text-white text-[9px] font-black uppercase tracking-wider animate-chip-flash shrink-0">
+              <span className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-rose-600 text-white text-[9px] font-bold uppercase tracking-wider shrink-0">
                 <AlertTriangle size={9} aria-hidden="true" /> İPTAL
               </span>
             )}
           </div>
 
           {isCancelled && props.delayText && (
-            <div className="text-[10px] font-bold text-rose-700 dark:text-rose-300 mt-0.5 truncate">
+            <div className="text-[10px] font-semibold text-rose-700 dark:text-rose-300 mt-0.5 truncate">
               <AlertTriangle size={10} className="inline mr-0.5" aria-hidden="true" /> {props.delayText}
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 dark:text-slate-400 min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 min-w-0">
             <OperatorLogo operator={props.operator} size="sm" showName={false} />
 
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-600 font-bold">•</span>
+            <span className="hidden sm:inline text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
 
-            <span className="text-slate-600 dark:text-slate-300 text-[10px] font-semibold shrink-0">
+            <span className="text-slate-600 dark:text-slate-300 text-[10.5px] font-medium shrink-0">
               {props.stopsUnverified
                 ? "Duraklar doğrulanamadı"
                 : isDirect
@@ -652,12 +651,35 @@ export function ScheduleCard(props: ScheduleCardProps) {
                 <Moon size={11} aria-hidden="true" />
               </span>
             )}
+
+            {canBoard && boarding && (showLastEntryPassed || showLastEntrySoon) && (
+              <span
+                title="Tahmini: turnike + rampa geçiş payı. Resmî kapı kapanış saati değildir."
+                className={`hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold tabular-nums whitespace-nowrap border ${
+                  showLastEntryPassed
+                    ? "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25"
+                    : "bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/25"
+                }`}
+              >
+                {showLastEntryPassed ? (
+                  <>
+                    <Siren size={10} aria-hidden="true" />
+                    <span>{t("lastEntryPassed")} ~{boarding.lastEntryHhmm}</span>
+                  </>
+                ) : (
+                  <>
+                    <Timer size={10} aria-hidden="true" />
+                    <span>{t("lastEntrySoon")} ~{boarding.lastEntryHhmm}</span>
+                  </>
+                )}
+              </span>
+            )}
           </div>
 
           {/* Resmî tarife notu: gün bayraklarının anlatamadığı kısıt (örn. yalnızca Cuma) */}
           {props.serviceNote && !props.isCompact && (
             <div
-              className="mt-1 text-[9.5px] font-semibold text-amber-700 dark:text-amber-300/90 truncate"
+              className="mt-1 text-[10px] font-medium text-amber-700 dark:text-amber-300/90 truncate"
               title={props.serviceNote}
             >
               {props.serviceNote}
@@ -677,27 +699,6 @@ export function ScheduleCard(props: ScheduleCardProps) {
           />
         </div>
       </div>
-
-      {/* YETİŞME MODU: son giriş penceresi — TAM GENİŞLİK şerit */}
-      {canBoard && boarding && (showLastEntryPassed || showLastEntrySoon) && (
-        <div className="hidden sm:block w-full">
-          {showLastEntryPassed ? (
-            <span
-              title="Tahmini: turnike + rampa geçiş payı. Resmî kapı kapanış saati değildir."
-              className="px-1.5 py-0.5 rounded text-[10px] font-black bg-rose-600 text-white border border-rose-500 inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              <Siren size={10} aria-hidden="true" /> {t("lastEntryPassed")} ~{boarding.lastEntryHhmm}
-            </span>
-          ) : (
-            <span
-              title="Tahmini: turnike + rampa geçiş payı. Resmî kapı kapanış saati değildir."
-              className="px-1.5 py-0.5 rounded text-[10px] font-black bg-amber-500 text-slate-950 border border-amber-400 tabular-nums inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              <Timer size={10} aria-hidden="true" /> {t("lastEntrySoon")} ~{boarding.lastEntryHhmm}
-            </span>
-          )}
-        </div>
-      )}
 
       {/* 2. YEDEK GÜZERGAH ŞERİDİ */}
       {!props.isCompact && !props.stopsUnverified && (!props.stops || props.stops.length === 0) && dynState.activeChain && dynState.activeChain.length > 1 && (
@@ -744,7 +745,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
           arrivalTime={props.arrivalTime}
           stops={props.stops}
           operator={props.operator}
-          onDark={Boolean(props.isFeaturedHero)}
+          onDark={false}
           underway={dynState.underway}
           soonDeparturePier={!isOtherDayPreview && dynState.countdown && !dynState.isDeparted ? dynState.currentOrigin : null}
         />

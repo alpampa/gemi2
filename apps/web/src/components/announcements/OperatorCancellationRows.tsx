@@ -50,31 +50,28 @@ export function OperatorCancellationRows({
 
   return (
     <section
-      className={`px-3 pt-1.5 animate-fadeIn ${className}`}
+      className={`px-3 sm:px-4 pt-1.5 animate-fadeIn ${className}`}
       aria-labelledby="cancelled-trips-heading"
     >
-      <div className="rounded-xl border border-rose-300 dark:border-rose-900/70 bg-white dark:bg-slate-900/60 shadow-2xs overflow-hidden">
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-rose-600 dark:bg-rose-800 text-white">
-          <AlertTriangle size={13} className="shrink-0" aria-hidden />
-          <span
-            id="cancelled-trips-heading"
-            className="text-[10.5px] font-black uppercase tracking-wider"
-          >
-            İptal Seferler
+      <div className="rounded-2xl border border-rose-200 dark:border-rose-500/35 bg-rose-50/75 dark:bg-rose-950/25 shadow-xs overflow-hidden">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-rose-100/80 dark:bg-rose-950/50 border-b border-rose-200/80 dark:border-rose-500/20">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-2xs">
+            <AlertTriangle size={11} className="shrink-0" aria-hidden />
+            <span id="cancelled-trips-heading">İptal Seferler</span>
           </span>
           {hasCancellations && (
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/25">
+            <span className="text-[11px] font-semibold text-rose-800 dark:text-rose-200">
               {rows.filter((r) => r.status === "HAS_CANCELLATIONS").length} firma
             </span>
           )}
           {unverifiedCount > 0 && (
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-300 text-amber-950">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950">
               {unverifiedCount} doğrulanamadı
             </span>
           )}
         </div>
 
-        <ul className="divide-y divide-rose-100 dark:divide-rose-900/50">
+        <ul className="divide-y divide-rose-200/60 dark:divide-rose-500/20">
           {rows.map((row) => {
             const record = getOperatorRecord(row.operator);
             const href = record ? operatorDetailHref(row.operator) : null;
@@ -85,22 +82,22 @@ export function OperatorCancellationRows({
               <div className="flex items-stretch min-w-0">
                 {/* SABİT BLOK: logo + firma adı kaymaz */}
                 <span
-                  className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 border-r ${
+                  className={`shrink-0 flex items-center gap-2 px-3 py-2 border-r ${
                     isUnverified
-                      ? "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/60"
-                      : "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60"
+                      ? "bg-amber-50/80 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-900/60"
+                      : "bg-white/75 dark:bg-slate-900/55 border-rose-200/70 dark:border-rose-500/20"
                   }`}
                 >
                   <OperatorLogo operator={row.operator} size="sm" showName={false} />
-                  <span className="text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white whitespace-nowrap">
                     {record?.shortName ?? row.operator}
                   </span>
                 </span>
 
-                <span className="min-w-0 flex-1 flex items-center px-1.5 py-1">
+                <span className="min-w-0 flex-1 flex items-center px-2.5 py-1.5">
                   {isUnverified ? (
-                    <span className="flex items-center gap-1 text-[10.5px] font-semibold text-amber-800 dark:text-amber-200 min-w-0">
-                      <Clock size={10} className="shrink-0" aria-hidden />
+                    <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-200 min-w-0">
+                      <Clock size={11} className="shrink-0" aria-hidden />
                       <span className="truncate">
                         İptal bilgisi doğrulanamadı
                         {checked ? ` · son deneme ${checked}` : ""}
@@ -110,16 +107,16 @@ export function OperatorCancellationRows({
                     <MarqueeTicker
                       speedPxPerSec={48}
                       pauseOnHover
-                      className="text-[11.5px]"
+                      className="text-xs"
                     >
                       {row.items.map((item, idx) => (
                         <span
                           key={`${row.operator}-${idx}`}
-                          className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100"
+                          className="inline-flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-100"
                         >
                           {idx > 0 && (
-                            <span className="text-rose-400" aria-hidden>
-                              •
+                            <span className="text-rose-500/70" aria-hidden>
+                              ·
                             </span>
                           )}
                           <span>{item}</span>
@@ -130,8 +127,8 @@ export function OperatorCancellationRows({
                 </span>
 
                 {href && (
-                  <span className="shrink-0 flex items-center pr-1.5 text-rose-400">
-                    <ChevronRight size={14} aria-hidden />
+                  <span className="shrink-0 flex items-center pr-2.5 text-rose-500 dark:text-rose-400">
+                    <ChevronRight size={15} aria-hidden />
                   </span>
                 )}
               </div>

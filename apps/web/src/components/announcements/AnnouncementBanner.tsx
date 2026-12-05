@@ -112,12 +112,12 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
 
   return (
     <>
-      <div className={`px-3 pt-1.5 animate-fadeIn ${className}`} role="region" aria-labelledby="announcement-banner-heading">
+      <div className={`px-3 sm:px-4 pt-2 animate-fadeIn ${className}`} role="region" aria-labelledby="announcement-banner-heading">
       <div
-        className={`rounded-xl border px-2.5 py-1 sm:py-1.5 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 transition-all ${
+        className={`rounded-2xl border px-3 py-1 sm:py-1.5 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2.5 transition-all ${
           hasCancellation
-            ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60"
-            : "bg-sky-50 dark:bg-slate-900/80 border-sky-200 dark:border-slate-800"
+            ? "bg-rose-50/90 dark:bg-rose-950/35 border-rose-200 dark:border-rose-500/35"
+            : "bg-white/90 dark:bg-slate-900/75 border-slate-200/90 dark:border-slate-800/90"
         }`}
       >
         {/* Üst sıra (mobil) / sol blok (masaüstü): İkon + rozet; mobilde sağda sayaç+oklar */}
@@ -172,7 +172,7 @@ export function AnnouncementBanner({ announcements, className = "" }: Announceme
             <button
               type="button"
               onClick={() => setDetailItem(currentItem)}
-              className={`font-semibold text-xs sm:text-[11px] leading-tight hover:underline inline-flex items-center gap-1 min-h-11 cursor-pointer text-left ${
+              className={`font-semibold text-xs leading-snug hover:underline inline-flex items-center gap-1 min-h-11 cursor-pointer text-left ${
                 tone === "danger"
                   ? "text-rose-700 dark:text-rose-200 font-bold"
                   : "text-slate-800 dark:text-slate-200"

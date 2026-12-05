@@ -45,15 +45,17 @@ export function OperatorLogo({ operator, size = "sm", showName = true, className
         className={`inline-flex items-center gap-1.5 min-w-0 shrink-0 ${className}`}
         title={operator}
       >
-        <img
-          src={logoPath}
-          alt={`${operator} logosu`}
-          width={h * 2}
-          height={h}
-          style={{ height: h, width: "auto", maxWidth: size === "lg" ? 110 : 88 }}
-          className="object-contain shrink-0"
-          loading="lazy"
-        />
+        <span className="inline-flex items-center justify-center rounded-md bg-white/95 px-1.5 py-0.5 border border-slate-200/80 dark:border-white/15 shadow-2xs shrink-0">
+          <img
+            src={logoPath}
+            alt={`${operator} logosu`}
+            width={h * 2}
+            height={h}
+            style={{ height: Math.max(14, h - 2), width: "auto", maxWidth: size === "lg" ? 104 : 84 }}
+            className="object-contain shrink-0"
+            loading="lazy"
+          />
+        </span>
         {showName && (
           <span className={`font-bold tracking-tight text-slate-700 dark:text-slate-200 truncate ${textSize}`}>
             {displayName}

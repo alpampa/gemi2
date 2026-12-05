@@ -52,22 +52,22 @@ export function TopBar() {
         </div>
 
         {/* Logo & Portal Adı */}
-        <div className="flex items-center gap-1.5 truncate">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <div className="shrink-0 flex items-center justify-center" title="Paşabahçe vapuru">
-            <AdaVapuruIcon className="w-16 h-7 sm:w-20 sm:h-9" />
+            <AdaVapuruIcon className="w-11 h-5 sm:w-16 sm:h-7" />
           </div>
-          <div className="truncate">
-            <h1 className="font-black text-xs sm:text-sm tracking-tight text-slate-900 dark:text-white flex items-center gap-1 leading-none truncate">
+          <div className="min-w-0">
+            <h1 className="font-bold text-[11px] sm:text-sm tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 sm:gap-2 leading-none min-w-0">
               <span className="truncate">İstanbul Deniz Ulaşımı</span>
               <button
                 type="button"
                 onClick={purgeAllCachesAndReload}
                 title="Tıkla: Önbelleği temizle ve en son sürümü anında çek"
-                aria-label="GÜNCEL: Önbelleği temizle ve son sürümü yükle"
-                className="relative h-6 bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[9px] font-black px-2 rounded border border-emerald-500/30 shrink-0 cursor-pointer transition-all active:scale-95 flex items-center gap-0.5 after:absolute after:content-[''] after:-inset-y-2.5 after:inset-x-0"
+                aria-label="Canlı: Önbelleği temizle ve son sürümü yükle"
+                className="relative h-5 bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold px-1.5 sm:px-2 rounded-full border border-emerald-500/25 shrink-0 cursor-pointer transition-colors active:scale-95 flex items-center gap-1 after:absolute after:content-[''] after:-inset-y-2.5 after:inset-x-0"
               >
-                <span>GÜNCEL</span>
-                <span className="text-[8px]">⚡</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                <span>Canlı</span>
               </button>
             </h1>
           </div>

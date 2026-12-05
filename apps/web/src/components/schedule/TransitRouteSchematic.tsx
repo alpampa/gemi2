@@ -95,21 +95,22 @@ export function TransitRouteSchematic({
   useEffect(() => {
     const scroller = scrollRef.current;
     if (!scroller || anchorIndex == null) return;
+    if (scroller.scrollWidth <= scroller.clientWidth + 4) return;
     if (Date.now() < pausedUntilRef.current) return;
     if (alignedIndexRef.current === anchorIndex) return;
     const node = nodeRefs.current[anchorIndex];
     if (!node) return;
     alignedIndexRef.current = anchorIndex;
-    scroller.scrollTo({ left: Math.max(0, node.offsetLeft - 8), behavior: "smooth" });
+    scroller.scrollTo({ left: Math.max(0, node.offsetLeft - 14), behavior: "smooth" });
   }, [anchorIndex]);
 
   // Seyir ortasında gemi sağ banda yaklaşırsa şerit sağa kaydırılır (gemi hep
-  // görünür kalır). Otomatik kaydırma ASLA sola yapılmaz → geçmiş duraklar
-  // kendiliğinden geri gelmez, yalnız "şu an + ileri" görünür.
+  // görünür kalır). Yalnızca şerit gerçekten taştığında kaydırılır.
   useEffect(() => {
     const scroller = scrollRef.current;
     const ship = shipRef.current;
     if (!scroller || !ship || live == null) return;
+    if (scroller.scrollWidth <= scroller.clientWidth + 4) return;
     if (Date.now() < pausedUntilRef.current) return;
     const scRect = scroller.getBoundingClientRect();
     const shRect = ship.getBoundingClientRect();
@@ -140,10 +141,10 @@ export function TransitRouteSchematic({
   });
 
   return (
-    <div className="w-full mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/80 animate-fadeIn">
+    <div className="w-full mt-1.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 animate-fadeIn">
       {/* WCAG 2.2: Yatay kaydırılabilir bölge klavyeyle erişilebilir olmalı */}
-      <div ref={scrollRef} tabIndex={0} aria-label="Durak ve saat zinciri" className="overflow-x-auto hide-scrollbar py-1">
-        <div className="relative flex items-center min-w-max px-1">
+      <div ref={scrollRef} tabIndex={0} aria-label="Durak ve saat zinciri" className="overflow-x-auto hide-scrollbar py-1 scroll-px-3">
+        <div className="relative flex items-center min-w-full w-max px-2.5">
           {fullChain.map((stop, index) => {
             const isFirst = index === 0;
             const isLast = index === fullChain.length - 1;
@@ -181,7 +182,7 @@ export function TransitRouteSchematic({
                   {stop.time && (
                     <span
                       title={isSoonPier ? `${stop.name} kalkışı yaklaşıyor` : undefined}
-                      className={`text-[9px] sm:text-[9.5px] font-mono tabular-nums leading-none mb-2 ${
+                      className={`text-[9.5px] font-mono tabular-nums leading-none mb-2.5 ${
                         isSoonPier
                           ? onDark
                             ? "font-black text-amber-300 animate-attention"
@@ -227,7 +228,7 @@ export function TransitRouteSchematic({
 
                 {!isLast &&
                   (isActiveSegment && live ? (
-                    <div className="relative flex-1 min-w-7 sm:min-w-14 h-0.5 mx-1 mb-4 rounded-full bg-slate-200 dark:bg-slate-700">
+                    <div className="relative flex-1 min-w-10 sm:min-w-11 h-0.5 mx-2 mb-4 rounded-full bg-slate-200 dark:bg-slate-700">
                       <div
                         className={`absolute left-0 top-0 h-0.5 rounded-full transition-[width] duration-1000 ease-linear ${
                           live.hasArrived
@@ -243,11 +244,11 @@ export function TransitRouteSchematic({
                         role="img"
                         aria-label="Tahmini seyir ilerlemesi (GPS değil)"
                         title="Tahmini seyir ilerlemesi (GPS değil)"
-                        className="absolute bottom-0 z-10 -translate-x-1/2 translate-y-[2px] transition-[left] duration-1000 ease-linear"
-                        style={{ left: `${live.ratio * 100}%` }}
+                        className="absolute bottom-0.5 z-10 -translate-x-1/2 transition-[left] duration-1000 ease-linear pointer-events-none"
+                        style={{ left: `calc(10px + (100% - 20px) * ${live.ratio})` }}
                       >
                         <AdaVapuruIcon
-                          className={`w-6 h-4 sm:w-7 sm:h-4.5 transition-[filter,opacity] duration-700 ${
+                          className={`w-5 h-3.5 sm:w-6 sm:h-4 transition-[filter,opacity] duration-700 ${
                             live.hasArrived
                               ? "drop-shadow-[0_0_2.5px_rgba(16,185,129,0.9)]"
                               : live.isApproaching
@@ -258,9 +259,9 @@ export function TransitRouteSchematic({
                       </div>
                     </div>
                   ) : isDoneSegment ? (
-                    <div className="flex-1 min-w-7 sm:min-w-14 h-0.5 rounded-full bg-emerald-500 mx-1 mb-4" />
+                    <div className="flex-1 min-w-5 sm:min-w-7 h-0.5 rounded-full bg-emerald-500 mx-1 mb-4" />
                   ) : (
-                    <div className="flex-1 min-w-7 sm:min-w-14 h-0.5 bg-linear-to-r from-blue-400 to-indigo-500 dark:from-blue-500 dark:to-indigo-400 mx-1 mb-4" />
+                    <div className="flex-1 min-w-5 sm:min-w-7 h-0.5 bg-linear-to-r from-blue-400 to-indigo-500 dark:from-blue-500 dark:to-indigo-400 mx-1 mb-4" />
                   ))}
               </React.Fragment>
             );

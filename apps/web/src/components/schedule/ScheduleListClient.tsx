@@ -841,168 +841,170 @@ export function ScheduleListClient({
         selectedDestination={selectedDestination}
       />
 
-      {/* 1. GÜN SEÇİCİ VE KALKIŞ ↔ VARIŞ FİLTRELERİ */}
-      <div className="px-3 pt-3 pb-2 bg-[#070e1e] text-white space-y-2.5 relative z-20">
-        {/* Tek satır: önceki gün, seçili tarih, sonraki gün ve gerekirse Bugün kısayolu. */}
-        <div className="w-full flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Önceki gün"
-            disabled={activeDate <= todayDateKey}
-            onClick={() => {
-              triggerHaptic("light");
-              setSelectedDate(addDateDays(activeDate, -1));
-            }}
-            className="w-11 h-11 shrink-0 rounded-xl border border-slate-800 bg-slate-900 text-slate-200 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed"
-          >
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-
-          <label className="relative flex-1 min-w-0 h-11 rounded-xl px-3 border border-slate-700 bg-slate-900 text-white cursor-pointer flex items-center justify-center gap-2">
-            <Calendar size={15} className="shrink-0 text-cyan-300" aria-hidden="true" />
-            <span className="truncate text-xs font-extrabold">
-              {activeDate === todayDateKey
-                ? `Bugün · ${formatShortDate(activeDate)}`
-                : formatDateWithWeekday(activeDate)}
-            </span>
-            <input
-              type="date"
-              aria-label="Sefer tarihini seç"
-              min={todayDateKey}
-              max={lastSelectableDateKey}
-              value={activeDate}
-              onChange={(event) => {
-                const date = event.target.value;
-                if (!date) return;
-                triggerHaptic("light");
-                setSelectedDate(date);
-              }}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-          </label>
-
-          <button
-            type="button"
-            aria-label="Sonraki gün"
-            disabled={activeDate >= lastSelectableDateKey}
-            onClick={() => {
-              triggerHaptic("light");
-              setSelectedDate(addDateDays(activeDate, 1));
-            }}
-            className="w-11 h-11 shrink-0 rounded-xl border border-slate-800 bg-slate-900 text-slate-200 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed"
-          >
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
-
-          {activeDate !== todayDateKey && (
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic("light");
-                setSelectedDate(todayDateKey);
-              }}
-              className="h-11 shrink-0 px-3 rounded-xl bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-extrabold"
-            >
-              Bugün
-            </button>
-          )}
-        </div>
-
-        {/* Kalkış ↔ Varış Seçici ve Hızlı Filtre Kapsülleri */}
-        <div className="w-full rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm overflow-hidden">
-          <div className="w-full flex items-center gap-1 p-1">
-            <div className="relative flex-1 min-w-0">
-              <select
-                value={selectedOrigin}
-                onChange={(e) => handleSelectOrigin(e.target.value)}
-                aria-label="Kalkış iskelesi seçin"
-                className="w-full min-h-10 pl-3 pr-5 py-1.5 bg-slate-950/60 text-xs font-bold text-slate-100 appearance-none rounded-xl border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer truncate"
+      {/* 1. BİRLEŞİK SEFER KONTROL ÇUBUĞU (Tarih + Güzergâh + Hat Kategorisi + Hızlı Filtreler) */}
+      <div className="px-3 sm:px-4 pt-3 pb-2 text-slate-900 dark:text-white relative z-20">
+        <div className="w-full rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 backdrop-blur-md shadow-xs p-2 sm:p-2.5 space-y-2">
+          {/* Masaüstünde tek satır kontrol barı; mobilde akıcı 3 satır */}
+          <div className="flex flex-col lg:flex-row lg:items-center gap-2">
+            {/* Tarih Seçici */}
+            <div className="flex items-center gap-1 lg:shrink-0">
+              <button
+                type="button"
+                aria-label="Önceki gün"
+                disabled={activeDate <= todayDateKey}
+                onClick={() => {
+                  triggerHaptic("light");
+                  setSelectedDate(addDateDays(activeDate, -1));
+                }}
+                className="w-11 h-11 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
-                <option value="ALL">🟢 Nereden (Tümü)</option>
-                {originOptions.map((pier) => (
-                  <option key={pier} value={pier}>{pier}</option>
-                ))}
-              </select>
-              <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-            </div>
+                <ChevronLeft size={17} aria-hidden="true" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic("light");
-                swapOriginDestination();
-              }}
-              title="Kalkış ve Varış İskelesini Değiştir"
-              aria-label="Kalkış ve varış iskelesini değiştir"
-              className="w-10 h-10 rounded-xl bg-slate-800 text-cyan-300 border border-slate-700 hover:bg-cyan-500 hover:text-slate-950 transition-all cursor-pointer active:scale-95 shrink-0 flex items-center justify-center touch-manipulation"
-            >
-              <ArrowLeftRight size={14} />
-            </button>
+              <label className="relative flex-1 lg:flex-initial lg:min-w-[148px] h-11 rounded-xl px-3 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-900 dark:text-white cursor-pointer flex items-center justify-center gap-2 transition-colors">
+                <Calendar size={14} className="shrink-0 text-cyan-600 dark:text-cyan-300" aria-hidden="true" />
+                <span className="truncate text-xs font-bold tabular-nums">
+                  {activeDate === todayDateKey
+                    ? `Bugün · ${formatShortDate(activeDate)}`
+                    : formatDateWithWeekday(activeDate)}
+                </span>
+                <input
+                  type="date"
+                  aria-label="Sefer tarihini seç"
+                  min={todayDateKey}
+                  max={lastSelectableDateKey}
+                  value={activeDate}
+                  onChange={(event) => {
+                    const date = event.target.value;
+                    if (!date) return;
+                    triggerHaptic("light");
+                    setSelectedDate(date);
+                  }}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                />
+              </label>
 
-            <div className="relative flex-1 min-w-0">
-              <select
-                value={selectedDestination}
-                onChange={(e) => handleSelectDestination(e.target.value)}
-                aria-label="Varış iskelesi seçin"
-                className="w-full min-h-10 pl-3 pr-5 py-1.5 bg-slate-950/60 text-xs font-bold text-slate-100 appearance-none rounded-xl border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer truncate"
+              <button
+                type="button"
+                aria-label="Sonraki gün"
+                disabled={activeDate >= lastSelectableDateKey}
+                onClick={() => {
+                  triggerHaptic("light");
+                  setSelectedDate(addDateDays(activeDate, 1));
+                }}
+                className="w-11 h-11 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
-                <option value="ALL">🔴 Nereye (Tümü)</option>
-                {selectedOrigin === "ALL" ? (
-                  categoryPiers.map((pier) => (
-                    <option key={pier} value={pier}>{pier}</option>
-                  ))
-                ) : (
-                  <>
-                    {directDestinations.length > 0 && (
-                      <optgroup label="Doğrudan Sefer Olan İskeleler">
-                        {directDestinations.map((pier) => (
-                          <option key={pier} value={pier}>{pier}</option>
-                        ))}
-                      </optgroup>
-                    )}
-                    {transferDestinations.length > 0 && (
-                      <optgroup label="Aktarmalı Deniz Ulaşımı (1 Aktarma)">
-                        {transferDestinations.map((pier) => (
-                          <option key={pier} value={pier}>{pier} (Aktarmalı)</option>
-                        ))}
-                      </optgroup>
-                    )}
-                  </>
-                )}
-              </select>
-              <ChevronDown size={11} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-            </div>
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
 
-            {(selectedOrigin !== "ALL" || selectedDestination !== "ALL") && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleShareCurrentRoute}
-                  title="Seçili rotanın bağlantısını paylaş veya kopyala"
-                  aria-label="Rotayı paylaş"
-                  className="w-10 h-10 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 transition-all cursor-pointer flex items-center justify-center shrink-0 active:scale-95"
-                >
-                  <Share2 size={14} />
-                </button>
+              {activeDate !== todayDateKey && (
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic("light");
-                    setSelectedOrigin("ALL");
-                    setSelectedDestination("ALL");
+                    setSelectedDate(todayDateKey);
                   }}
-                  title="İskele seçimini temizle"
-                  aria-label="İskele seçimini temizle"
-                  className="w-10 h-10 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-700/60 transition-all cursor-pointer flex items-center justify-center shrink-0 active:scale-95"
+                  className="h-11 shrink-0 px-3 rounded-xl bg-cyan-500/12 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-500/30 text-xs font-bold transition-colors cursor-pointer"
                 >
-                  <X size={14} />
+                  Bugün
                 </button>
-              </>
-            )}
-          </div>
+              )}
+            </div>
 
-          <div className="border-t border-slate-800/80 px-2 py-1">
-            <div className="grid grid-cols-3 gap-1 mb-1">
+            {/* Kalkış ↔ Varış Seçici */}
+            <div className="flex-1 min-w-0 flex items-center gap-1.5">
+              <div className="relative flex-1 min-w-0">
+                <select
+                  value={selectedOrigin}
+                  onChange={(e) => handleSelectOrigin(e.target.value)}
+                  aria-label="Kalkış iskelesi seçin"
+                  className="w-full h-11 pl-3 pr-7 bg-slate-50 dark:bg-slate-950/70 text-xs font-semibold text-slate-900 dark:text-slate-100 appearance-none rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer truncate transition-colors"
+                >
+                  <option value="ALL">Nereden (Tümü)</option>
+                  {originOptions.map((pier) => (
+                    <option key={pier} value={pier}>{pier}</option>
+                  ))}
+                </select>
+                <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic("light");
+                  swapOriginDestination();
+                }}
+                title="Kalkış ve Varış İskelesini Değiştir"
+                aria-label="Kalkış ve varış iskelesini değiştir"
+                className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-cyan-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700 hover:bg-cyan-500 hover:text-slate-950 hover:border-cyan-400 transition-colors cursor-pointer active:scale-95 shrink-0 flex items-center justify-center touch-manipulation"
+              >
+                <ArrowLeftRight size={14} />
+              </button>
+
+              <div className="relative flex-1 min-w-0">
+                <select
+                  value={selectedDestination}
+                  onChange={(e) => handleSelectDestination(e.target.value)}
+                  aria-label="Varış iskelesi seçin"
+                  className="w-full h-11 pl-3 pr-7 bg-slate-50 dark:bg-slate-950/70 text-xs font-semibold text-slate-900 dark:text-slate-100 appearance-none rounded-xl border border-slate-200 dark:border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer truncate transition-colors"
+                >
+                  <option value="ALL">Nereye (Tümü)</option>
+                  {selectedOrigin === "ALL" ? (
+                    categoryPiers.map((pier) => (
+                      <option key={pier} value={pier}>{pier}</option>
+                    ))
+                  ) : (
+                    <>
+                      {directDestinations.length > 0 && (
+                        <optgroup label="Doğrudan Sefer Olan İskeleler">
+                          {directDestinations.map((pier) => (
+                            <option key={pier} value={pier}>{pier}</option>
+                          ))}
+                        </optgroup>
+                      )}
+                      {transferDestinations.length > 0 && (
+                        <optgroup label="Aktarmalı Deniz Ulaşımı (1 Aktarma)">
+                          {transferDestinations.map((pier) => (
+                            <option key={pier} value={pier}>{pier} (Aktarmalı)</option>
+                          ))}
+                        </optgroup>
+                      )}
+                    </>
+                  )}
+                </select>
+                <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              </div>
+
+              {(selectedOrigin !== "ALL" || selectedDestination !== "ALL") && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleShareCurrentRoute}
+                    title="Seçili rotanın bağlantısını paylaş veya kopyala"
+                    aria-label="Rotayı paylaş"
+                    className="w-11 h-11 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors cursor-pointer flex items-center justify-center shrink-0 active:scale-95"
+                  >
+                    <Share2 size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic("light");
+                      setSelectedOrigin("ALL");
+                      setSelectedDestination("ALL");
+                    }}
+                    title="İskele seçimini temizle"
+                    aria-label="İskele seçimini temizle"
+                    className="w-11 h-11 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-300 border border-rose-500/30 transition-colors cursor-pointer flex items-center justify-center shrink-0 active:scale-95"
+                  >
+                    <X size={14} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Hat Kategorisi Segmented Control */}
+            <div className="lg:w-[290px] shrink-0 grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800/80">
               <button
                 type="button"
                 onClick={() => {
@@ -1011,11 +1013,13 @@ export function ScheduleListClient({
                   setSelectedDestination("ALL");
                 }}
                 aria-pressed={selectedCategory === "ADALAR"}
-                className={`${chipBase} w-full min-h-8 px-2 py-0 rounded-lg text-[10px] gap-1 ${
-                  selectedCategory === "ADALAR" ? chipOn : chipOff
+                className={`inline-flex items-center justify-center min-h-9 px-2 rounded-lg text-[11px] font-bold gap-1 transition-all cursor-pointer select-none ${
+                  selectedCategory === "ADALAR"
+                    ? "bg-[#FFC72C] text-slate-950 shadow-xs font-extrabold"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/80"
                 }`}
               >
-                <span>🏝️</span>
+                <span aria-hidden="true">🏝️</span>
                 <span>Adalar</span>
               </button>
               <button
@@ -1026,11 +1030,13 @@ export function ScheduleListClient({
                   setSelectedDestination("ALL");
                 }}
                 aria-pressed={selectedCategory === "BOGAZ"}
-                className={`${chipBase} w-full min-h-8 px-2 py-0 rounded-lg text-[10px] gap-1 ${
-                  selectedCategory === "BOGAZ" ? chipOn : chipOff
+                className={`inline-flex items-center justify-center min-h-9 px-2 rounded-lg text-[11px] font-bold gap-1 transition-all cursor-pointer select-none ${
+                  selectedCategory === "BOGAZ"
+                    ? "bg-[#FFC72C] text-slate-950 shadow-xs font-extrabold"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/80"
                 }`}
               >
-                <span>🌊</span>
+                <span aria-hidden="true">🌊</span>
                 <span>Boğaz</span>
               </button>
               <button
@@ -1042,116 +1048,121 @@ export function ScheduleListClient({
                 }}
                 aria-pressed={selectedCategory === "DIS_HATLAR"}
                 title="İstanbul dışına yapılan seferler (örn. Çınarcık, Kocadere, Esenköy)"
-                className={`${chipBase} w-full min-h-8 px-2 py-0 rounded-lg text-[10px] gap-1 ${
-                  selectedCategory === "DIS_HATLAR" ? chipOn : chipOff
+                className={`inline-flex items-center justify-center min-h-9 px-2 rounded-lg text-[11px] font-bold gap-1 transition-all cursor-pointer select-none whitespace-nowrap ${
+                  selectedCategory === "DIS_HATLAR"
+                    ? "bg-[#FFC72C] text-slate-950 shadow-xs font-extrabold"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/80"
                 }`}
               >
-                <span>🚢</span>
+                <span aria-hidden="true">🚢</span>
                 <span>Dış Hatlar</span>
               </button>
             </div>
-            {selectedCategory === "DIS_HATLAR" && (
-              <p className="px-1 pb-1 text-[9.5px] leading-snug font-semibold text-amber-700 dark:text-amber-300/90">
-                {DIS_HAT_UNVERIFIED_NOTE}
-              </p>
-            )}
-            <div className="w-full overflow-x-auto hide-scrollbar flex items-center gap-1.5 py-0.5">
-              {favorites.map((routeKey) => {
-                const [origin, destination] = routeKey.split(" → ");
-                if (!origin || !destination) return null;
-                return (
-                  <button
-                    key={routeKey}
-                    type="button"
-                    onClick={() => {
-                      setSelectedOrigin(origin);
-                      setSelectedDestination(destination);
-                      setSelectedOperator("ALL");
-                      updateCategory(
-                        selectedCategory === "ALL"
-                          ? isIslandRoute(origin, destination)
-                            ? "ADALAR"
-                            : "BOGAZ"
-                          : selectedCategory
-                      );
-                      setShowAllDay(true);
-                    }}
-                    title={`${origin} → ${destination} seferlerini göster`}
-                    className={`${chipBase} gap-1 shrink-0 bg-amber-500/10 text-amber-200 border-amber-500/40 hover:bg-amber-500/20`}
-                  >
-                    <Star size={11} fill="currentColor" />
-                    <span>{origin} → {destination}</span>
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => setShowAllDay(!showAllDay)}
-                aria-pressed={showAllDay}
-                title="Sabah ilk vapurdan gece son sefere kadar tüm gün saatlerini göster"
-                className={`${chipBase} gap-1 ${showAllDay ? chipOn : chipOff}`}
-              >
-                <Clock size={11} />
-                <span>Tüm Gün</span>
-              </button>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => setOnlyImminent(!onlyImminent)}
-                aria-pressed={onlyImminent}
-                className={`${chipBase} gap-1 ${
-                  onlyImminent ? chipOn : chipOff
-                }`}
-              >
-                <span>⚡</span>
-                <span>≤15 dk</span>
-              </button>
+          {selectedCategory === "DIS_HATLAR" && (
+            <p className="px-1 text-[10px] leading-snug font-semibold text-amber-700 dark:text-amber-300/90">
+              {DIS_HAT_UNVERIFIED_NOTE}
+            </p>
+          )}
 
-              <button
-                type="button"
-                onClick={requestLocation}
-                disabled={geoStatus === "LOCATING"}
-                className={`${chipBase} gap-1 ${
-                  geoStatus === "ACTIVE" ? chipSuccess : chipOff
-                }`}
-                title="Konumuma en yakın iskeleyi bul"
-              >
-                <Navigation size={11} className={geoStatus === "LOCATING" ? "animate-spin" : geoStatus === "ACTIVE" ? "fill-white" : ""} />
-                <span>{t("nearestShort")}</span>
-              </button>
+          {/* Hızlı Filtre Kapsülleri */}
+          <div className="w-full overflow-x-auto hide-scrollbar flex items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+            {favorites.map((routeKey) => {
+              const [origin, destination] = routeKey.split(" → ");
+              if (!origin || !destination) return null;
+              return (
+                <button
+                  key={routeKey}
+                  type="button"
+                  onClick={() => {
+                    setSelectedOrigin(origin);
+                    setSelectedDestination(destination);
+                    setSelectedOperator("ALL");
+                    updateCategory(
+                      selectedCategory === "ALL"
+                        ? isIslandRoute(origin, destination)
+                          ? "ADALAR"
+                          : "BOGAZ"
+                        : selectedCategory
+                    );
+                    setShowAllDay(true);
+                  }}
+                  title={`${origin} → ${destination} seferlerini göster`}
+                  className={`${chipBase} gap-1 shrink-0 bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-500/35 hover:bg-amber-500/20`}
+                >
+                  <Star size={11} fill="currentColor" />
+                  <span>{origin} → {destination}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setShowAllDay(!showAllDay)}
+              aria-pressed={showAllDay}
+              title="Sabah ilk vapurdan gece son sefere kadar tüm gün saatlerini göster"
+              className={`${chipBase} gap-1.5 ${showAllDay ? chipOn : chipOff}`}
+            >
+              <Clock size={12} />
+              <span>Tüm Gün</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setIsSearchVisible(!isSearchVisible)}
-                aria-pressed={isSearchVisible || searchQuery.trim().length > 0}
-                className={`${chipBase} gap-1 ${
-                  isSearchVisible || searchQuery.trim().length > 0 ? chipOn : chipOff
-                }`}
-              >
-                <Search size={11} />
-                <span>{t("search")}</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => setOnlyImminent(!onlyImminent)}
+              aria-pressed={onlyImminent}
+              className={`${chipBase} gap-1 ${
+                onlyImminent ? chipOn : chipOff
+              }`}
+            >
+              <span aria-hidden="true">⚡</span>
+              <span>≤15 dk</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setShowPlanner(!showPlanner)}
-                aria-pressed={showPlanner}
-                className={`${chipBase} gap-1 ${showPlanner ? chipOn : chipOff}`}
-              >
-                <Compass size={11} />
-                <span>Harita</span>
-              </button>
+            <button
+              type="button"
+              onClick={requestLocation}
+              disabled={geoStatus === "LOCATING"}
+              className={`${chipBase} gap-1.5 ${
+                geoStatus === "ACTIVE" ? chipSuccess : chipOff
+              }`}
+              title="Konumuma en yakın iskeleyi bul"
+            >
+              <Navigation size={12} className={geoStatus === "LOCATING" ? "animate-spin" : geoStatus === "ACTIVE" ? "fill-white" : ""} />
+              <span>{t("nearestShort")}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setIsToolsOpen(true)}
-                aria-pressed={toolFilterCount > 0}
-                className={`${chipBase} gap-1 ${toolFilterCount > 0 ? chipOn : chipOff}`}
-              >
-                <SlidersHorizontal size={11} />
-                <span>{t("filtersTools")}{toolFilterCount > 0 ? ` · ${toolFilterCount}` : ""}</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsSearchVisible(!isSearchVisible)}
+              aria-pressed={isSearchVisible || searchQuery.trim().length > 0}
+              className={`${chipBase} gap-1.5 ${
+                isSearchVisible || searchQuery.trim().length > 0 ? chipOn : chipOff
+              }`}
+            >
+              <Search size={12} />
+              <span>{t("search")}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowPlanner(!showPlanner)}
+              aria-pressed={showPlanner}
+              className={`${chipBase} gap-1.5 ${showPlanner ? chipOn : chipOff}`}
+            >
+              <Compass size={12} />
+              <span>Harita</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsToolsOpen(true)}
+              aria-pressed={toolFilterCount > 0}
+              className={`${chipBase} gap-1.5 ${toolFilterCount > 0 ? chipOn : chipOff}`}
+            >
+              <SlidersHorizontal size={12} />
+              <span>{t("filtersTools")}{toolFilterCount > 0 ? ` · ${toolFilterCount}` : ""}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1289,9 +1300,9 @@ export function ScheduleListClient({
       ) : (
         <>
           {/* SONUÇ & GÜVEN META SATIRI: sefer sayısı + tarife günü/kaynak tazeliği tek satır */}
-          <div className="px-3 pt-1.5 pb-1 flex items-center gap-2 min-w-0 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          <div className="px-3 sm:px-4 pt-2 pb-1.5 flex items-center gap-2 min-w-0 text-[11px] font-bold text-slate-600 dark:text-slate-400">
             <span className="shrink-0">
-              {t(tripListLabelKey(isTimetablePreviewMode))}: <strong className="text-slate-900 dark:text-white text-xs">{upcomingTrips.length}</strong>
+              {t(tripListLabelKey(isTimetablePreviewMode))}: <strong className="text-slate-900 dark:text-white text-xs tabular-nums">{upcomingTrips.length}</strong>
             </span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 shrink-0">·</span>
             <ServiceDataTrustBar
@@ -1306,10 +1317,8 @@ export function ScheduleListClient({
             )}
           </div>
 
-          {/* Schedules List — telefonda/tablette/dizüstünde 1 sütun, geniş ekranda (≥1536px)
-              2 sütun. Durak şeridi okunabilir genişlik ister; dar sütuna sıkıştırılmaz.
-              İlk sefer iki sütunu kaplar. */}
-          <div className={`px-3 grid grid-cols-1 pointer-fine:2xl:grid-cols-2 items-start ${isCompactDensity ? "gap-1.5" : "gap-2"} pb-36 sm:pb-28 pointer-fine:lg:pb-6 mt-1`}>
+          {/* Schedules List — telefonda/tablette 1 sütun, masaüstünde (≥1280px) dengeli 2 sütun grid */}
+          <div className={`px-3 sm:px-4 grid grid-cols-1 pointer-fine:xl:grid-cols-2 items-stretch ${isCompactDensity ? "gap-2" : "gap-3"} pb-36 sm:pb-28 pointer-fine:lg:pb-8 mt-0.5`}>
             {upcomingTrips.length > 0 ? (
               upcomingTrips.map(({ schedule, dyn }, idx) => {
                 const shouldShowSponsoredRowHere =
@@ -1319,8 +1328,8 @@ export function ScheduleListClient({
                 return (
                   <div
                     key={`${schedule.id}-${dyn.currentOrigin}-${dyn.currentDepartureTime}`}
-                    className={`flex flex-col min-w-0 ${isCompactDensity ? "gap-1.5" : "gap-2"} ${
-                      idx === 0 ? "pointer-fine:2xl:col-span-2" : ""
+                    className={`flex flex-col min-w-0 h-full ${isCompactDensity ? "gap-2" : "gap-3"} ${
+                      upcomingTrips.length === 1 ? "pointer-fine:xl:col-span-2" : ""
                     }`}
                   >
                     <ScheduleCard
@@ -1372,7 +1381,7 @@ export function ScheduleListClient({
               })
             ) : transferSuggestions.length > 0 ? (
               /* P1-2: Doğrudan Sefer Olmayan Hatlarda Otomatik 1-Aktarmalı Deniz Rota Önerileri */
-              <div className="rounded-2xl border border-blue-300 dark:border-blue-800/80 bg-white dark:bg-slate-900/80 p-4 space-y-3 shadow-xs">
+              <div className="pointer-fine:xl:col-span-2 rounded-2xl border border-blue-300 dark:border-blue-800/80 bg-white dark:bg-slate-900/80 p-4 space-y-3 shadow-xs">
                 <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 block">
@@ -1447,7 +1456,7 @@ export function ScheduleListClient({
                 </div>
               </div>
             ) : (
-              <div className="p-8 text-center bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs">
+              <div className="pointer-fine:xl:col-span-2 p-8 text-center bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs">
                 <div className="text-3xl">⚓</div>
                 <div className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
                   {!isOnline
