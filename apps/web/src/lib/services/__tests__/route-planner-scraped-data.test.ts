@@ -48,9 +48,10 @@ const byId = (id: string) => {
 describe("ŞH veri bütünlüğü — boş stops/arrivalTime gerçekten eksik mi?", () => {
   it("boş stops kayıtları yalnızca Şehir Hatları direkt/ring hatlarıdır (uydurma durak yok)", () => {
     const empty = SH_TRIPS.filter((t) => !t.stops || t.stops.length === 0);
-    // 449 = kaynakta hiç durağı olmayan kayıtlar + saat sırası tutarsız olduğu
-    // için durak listesi yayımlanmayan kayıtlar (bkz. timetable-integrity).
-    expect(empty.length).toBe(449);
+    // 401 = kaynakta hiç durağı olmayan direkt kayıtlar + saat sırası tutarsız
+    // olduğu için durak listesi yayımlanmayanlar (48 Ring seferinin son varış
+    // duplikasyonu temizlenip gerçek ara durakları geri yüklendi).
+    expect(empty.length).toBe(401);
     expect(empty.every((t) => t.operator === "Şehir Hatları")).toBe(true);
     // Hiçbiri "ring" etiketiyle aynı iskeleli değil: uydurma durak eklenmez.
     const suspicious = empty.filter(

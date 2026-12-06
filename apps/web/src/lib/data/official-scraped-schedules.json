@@ -771,7 +771,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "07:05"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "07:10"
+      }
+    ]
   },
   {
     "id": "sh-2026-473",
@@ -789,7 +798,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "07:20"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "07:25"
+      }
+    ]
   },
   {
     "id": "sh-2026-477",
@@ -807,7 +825,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "07:35"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "07:40"
+      }
+    ]
   },
   {
     "id": "sh-2026-480",
@@ -825,7 +852,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "07:55"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "08:00"
+      }
+    ]
   },
   {
     "id": "sh-2026-484",
@@ -843,7 +879,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "08:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "08:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-487",
@@ -861,7 +906,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "08:25"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "08:30"
+      }
+    ]
   },
   {
     "id": "sh-2026-490",
@@ -879,7 +933,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "08:45"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "08:50"
+      }
+    ]
   },
   {
     "id": "sh-2026-493",
@@ -913,7 +976,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "09:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "09:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-497",
@@ -931,7 +1003,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "09:40"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "09:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-500",
@@ -965,7 +1046,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "10:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "10:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-504",
@@ -983,7 +1073,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "10:45"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "10:50"
+      }
+    ]
   },
   {
     "id": "sh-2026-507",
@@ -1001,7 +1100,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "11:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "11:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-510",
@@ -1019,7 +1127,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "11:40"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "11:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-513",
@@ -1053,7 +1170,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "12:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "12:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-517",
@@ -1071,7 +1197,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "12:40"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "12:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-520",
@@ -1089,7 +1224,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "13:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "13:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-523",
@@ -1107,7 +1251,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "13:45"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "13:50"
+      }
+    ]
   },
   {
     "id": "sh-2026-526",
@@ -1141,7 +1294,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "14:15"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "14:20"
+      }
+    ]
   },
   {
     "id": "sh-2026-530",
@@ -1159,7 +1321,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "14:45"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "14:50"
+      }
+    ]
   },
   {
     "id": "sh-2026-533",
@@ -1193,7 +1364,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "15:15"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "15:20"
+      }
+    ]
   },
   {
     "id": "sh-2026-537",
@@ -1211,7 +1391,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "15:45"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "15:50"
+      }
+    ]
   },
   {
     "id": "sh-2026-540",
@@ -1245,7 +1434,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "16:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "16:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-544",
@@ -1279,7 +1477,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "16:35"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "16:40"
+      }
+    ]
   },
   {
     "id": "sh-2026-549",
@@ -1297,7 +1504,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "17:00"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "17:05"
+      }
+    ]
   },
   {
     "id": "sh-2026-552",
@@ -1315,7 +1531,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "17:20"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "17:25"
+      }
+    ]
   },
   {
     "id": "sh-2026-556",
@@ -1333,7 +1558,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "17:30"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "17:35"
+      }
+    ]
   },
   {
     "id": "sh-2026-559",
@@ -1351,7 +1585,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "17:55"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "18:00"
+      }
+    ]
   },
   {
     "id": "sh-2026-562",
@@ -1385,7 +1628,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "18:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "18:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-566",
@@ -1403,7 +1655,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "18:25"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "18:30"
+      }
+    ]
   },
   {
     "id": "sh-2026-570",
@@ -1421,7 +1682,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "18:40"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "18:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-573",
@@ -1439,7 +1709,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "19:00"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "19:05"
+      }
+    ]
   },
   {
     "id": "sh-2026-577",
@@ -1457,7 +1736,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "19:20"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "19:25"
+      }
+    ]
   },
   {
     "id": "sh-2026-580",
@@ -1491,7 +1779,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "19:50"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "19:55"
+      }
+    ]
   },
   {
     "id": "sh-2026-584",
@@ -1574,7 +1871,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "21:40"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "21:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-592",
@@ -1592,7 +1898,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Aşiyan - Anadolu Hisarı - Küçüksu Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Anadolu Hisarı",
+        "time": "23:10"
+      },
+      {
+        "name": "Küçüksu",
+        "time": "23:15"
+      }
+    ]
   },
   {
     "id": "sh-2026-733",
@@ -3153,7 +3468,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Büyükada",
+        "time": "00:35"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "00:50"
+      },
+      {
+        "name": "Burgazada",
+        "time": "01:05"
+      },
+      {
+        "name": "Kınalıada",
+        "time": "01:20"
+      }
+    ]
   },
   {
     "id": "sh-2026-1195",
@@ -3171,7 +3503,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Kınalıada",
+        "time": "02:25"
+      },
+      {
+        "name": "Burgazada",
+        "time": "02:40"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "02:55"
+      },
+      {
+        "name": "Büyükada",
+        "time": "03:10"
+      }
+    ]
   },
   {
     "id": "sh-2026-1200",
@@ -3189,7 +3538,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Kınalıada",
+        "time": "05:10"
+      },
+      {
+        "name": "Burgazada",
+        "time": "05:25"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "05:40"
+      },
+      {
+        "name": "Büyükada",
+        "time": "05:55"
+      }
+    ]
   },
   {
     "id": "sh-2026-1205",
@@ -3356,7 +3722,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Kınalıada",
+        "time": "08:45"
+      },
+      {
+        "name": "Burgazada",
+        "time": "09:00"
+      }
+    ]
   },
   {
     "id": "sh-2026-1227",
@@ -3396,7 +3771,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Büyükada",
+        "time": "10:00"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "10:15"
+      },
+      {
+        "name": "Burgazada",
+        "time": "10:30"
+      },
+      {
+        "name": "Kınalıada",
+        "time": "10:45"
+      }
+    ]
   },
   {
     "id": "sh-2026-1234",
@@ -3441,7 +3833,24 @@
     "runsSaturday": false,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Büyükada",
+        "time": "10:40"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "10:55"
+      },
+      {
+        "name": "Burgazada",
+        "time": "11:10"
+      },
+      {
+        "name": "Kınalıada",
+        "time": "11:25"
+      }
+    ]
   },
   {
     "id": "sh-2026-1242",
@@ -3564,7 +3973,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Kınalıada",
+        "time": "15:35"
+      },
+      {
+        "name": "Burgazada",
+        "time": "15:50"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "16:05"
+      },
+      {
+        "name": "Büyükada",
+        "time": "16:20"
+      }
+    ]
   },
   {
     "id": "sh-2026-1259",
@@ -3670,7 +4096,32 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Büyükada",
+        "time": "19:10"
+      },
+      {
+        "name": "Kabataş",
+        "time": "19:20"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "19:25"
+      },
+      {
+        "name": "Karaköy",
+        "time": "19:35"
+      },
+      {
+        "name": "Burgazada",
+        "time": "19:40"
+      },
+      {
+        "name": "Kınalıada",
+        "time": "19:55"
+      }
+    ]
   },
   {
     "id": "sh-2026-1277",
@@ -3771,7 +4222,24 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Bostancı - Adalar Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Kınalıada",
+        "time": "22:10"
+      },
+      {
+        "name": "Burgazada",
+        "time": "22:25"
+      },
+      {
+        "name": "Heybeliada",
+        "time": "22:40"
+      },
+      {
+        "name": "Büyükada",
+        "time": "22:55"
+      }
+    ]
   },
   {
     "id": "sh-2026-1459",
@@ -9243,7 +9711,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Kadıköy - Karaköy - Beşiktaş Gece Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Karaköy",
+        "time": "01:50"
+      },
+      {
+        "name": "Beşiktaş",
+        "time": "02:05"
+      }
+    ]
   },
   {
     "id": "sh-2026-3135",
@@ -9261,7 +9738,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Kadıköy - Karaköy - Beşiktaş Gece Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Karaköy",
+        "time": "02:55"
+      },
+      {
+        "name": "Beşiktaş",
+        "time": "03:10"
+      }
+    ]
   },
   {
     "id": "sh-2026-3137",
@@ -9279,7 +9765,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Kadıköy - Karaköy - Beşiktaş Gece Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Karaköy",
+        "time": "04:05"
+      },
+      {
+        "name": "Beşiktaş",
+        "time": "04:20"
+      }
+    ]
   },
   {
     "id": "sh-2026-3139",
@@ -9297,7 +9792,16 @@
     "runsSaturday": true,
     "runsSunday": true,
     "routeTitle": "Kadıköy - Karaköy - Beşiktaş Gece Ring Hattı",
-    "stopsUnverified": true
+    "stops": [
+      {
+        "name": "Karaköy",
+        "time": "05:15"
+      },
+      {
+        "name": "Beşiktaş",
+        "time": "05:30"
+      }
+    ]
   },
   {
     "id": "sh-2026-3141",

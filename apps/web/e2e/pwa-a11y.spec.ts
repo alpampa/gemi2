@@ -152,7 +152,9 @@ test.describe("canlı iptal yüzeyi", () => {
         .map((n) => n.getAttribute("data-trip-id"))
         .filter((id): id is string => Boolean(id))
     );
-    const tripIds = Array.from(new Set(allIds)).slice(-6);
+    // Geniş masaüstü tek-sütun şeridinde (~900px) en az bir operatör satırının
+    // gerçekten taşması için 12 sefer iptal edilir (2 firmaya bölünse bile >1000px).
+    const tripIds = Array.from(new Set(allIds)).slice(-12);
     expect(tripIds.length, "iptal edilecek sefer kimliği okunamadı").toBeGreaterThan(0);
 
     // İstanbul takvimine göre bugün (YYYY-MM-DD) — duyurunun geçerlilik tarihi.

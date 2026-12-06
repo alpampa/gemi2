@@ -89,9 +89,9 @@ export function OperatorCancellationRows({
 
             const body = (
               <div className="flex items-stretch min-w-0">
-                {/* SABİT BLOK: logo + firma adı kaymaz */}
+                {/* SABİT BLOK: logo + firma adı sabit genişlikte hizalanır */}
                 <span
-                  className={`shrink-0 flex items-center gap-2 px-3 py-2 border-r ${
+                  className={`w-[138px] sm:w-[148px] shrink-0 flex items-center gap-2 px-3 py-2 border-r ${
                     isUnverified
                       ? "bg-amber-50/80 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-900/60"
                       : "bg-white/75 dark:bg-slate-900/55 border-rose-200/70 dark:border-rose-500/20"
