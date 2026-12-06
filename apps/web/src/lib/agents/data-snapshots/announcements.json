@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:46:13.782Z",
+  "generatedAt": "2026-12-06T13:01:10.752Z",
   "failures": [],
   "coverage": [
     {
@@ -7,7 +7,7 @@
       "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcementCount": 11,
-      "latencyMs": 2019,
+      "latencyMs": 544,
       "via": "direct"
     },
     {
@@ -15,7 +15,7 @@
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 903,
+      "latencyMs": 371,
       "via": "direct"
     },
     {
@@ -23,7 +23,7 @@
       "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "announcementCount": 1,
-      "latencyMs": 512,
+      "latencyMs": 506,
       "via": "direct",
       "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 29.11.2026, 7 gün önce."
     },
@@ -32,7 +32,7 @@
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 243,
+      "latencyMs": 267,
       "via": "direct"
     },
     {
@@ -40,7 +40,7 @@
       "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcementCount": 71,
-      "latencyMs": 387,
+      "latencyMs": 378,
       "via": "direct"
     },
     {
@@ -52,7 +52,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-06T12:46:11.762Z",
+      "fetchedAt": "2026-12-06T13:01:10.151Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-06T12:46:11.762Z",
+      "fetchedAt": "2026-12-06T13:01:10.151Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
@@ -295,21 +295,21 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-06T12:46:11.762Z",
+      "fetchedAt": "2026-12-06T13:01:10.151Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-06T12:46:11.762Z",
+      "fetchedAt": "2026-12-06T13:01:10.151Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
           "id": "sh-status-06.12.2026",
           "operator": "Şehir Hatları",
-          "title": "Sefer Durumu — 06.12.2026",
-          "body": "İptal seferimiz bulunmamaktadır.",
-          "type": "INFO",
+          "title": "İptal Seferler — 06.12.2026",
+          "body": "06.12.2026\nDeğerli yolcularımız,\nElverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir.\nÇengelköy-Kabataş Hattı seferinin Kuzguncuk uğraması\nBostancı-Moda-Kabataş Hattı seferlerimizin Moda uğraması\nEminönü-Rumeli Kavağı Hattı seferlerinin Emirgan iskelesi uğraması\nBilgilerinize sunarız.",
+          "type": "CANCELLED_TRIPS",
           "affectedLines": [],
           "publishedAt": "06.12.2026",
           "publishedAtSource": "SOURCE",
@@ -402,7 +402,7 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-06T12:46:11.762Z",
+      "fetchedAt": "2026-12-06T13:01:10.151Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
