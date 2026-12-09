@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:41:17.789Z",
+  "generatedAt": "2026-12-09T04:35:20.802Z",
   "failures": [
     {
       "operator": "Şehir Hatları",
@@ -20,14 +20,14 @@
       "status": "FAILED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "error": "HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler",
-      "latencyMs": 274
+      "latencyMs": 205
     },
     {
       "operator": "Dentur Avrasya",
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 678,
+      "latencyMs": 302,
       "via": "direct"
     },
     {
@@ -35,14 +35,14 @@
       "status": "FAILED",
       "url": "https://durum.mavimarmara.net/feed.json",
       "error": "HTTP 403: https://durum.mavimarmara.net/feed.json",
-      "latencyMs": 100
+      "latencyMs": 53
     },
     {
       "operator": "Turyol",
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 1208,
+      "latencyMs": 587,
       "via": "direct"
     },
     {
@@ -50,7 +50,7 @@
       "status": "FAILED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
       "error": "HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=CANCEL_VOYAGE | HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=ADDITIONAL_VOYAGE",
-      "latencyMs": 718
+      "latencyMs": 547
     },
     {
       "operator": "Prens Tur",
@@ -61,7 +61,7 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-08T06:41:16.543Z",
+      "fetchedAt": "2026-12-09T04:35:20.175Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
         {
@@ -304,7 +304,7 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-08T06:41:16.543Z",
+      "fetchedAt": "2026-12-09T04:35:20.175Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
