@@ -140,7 +140,7 @@ test.describe("Service Worker — zayıf ağ dayanıklılığı", () => {
    * çalışmayan boş bir belge (tema niteliği bile yok). Bu test o yolu kilitler:
    * kabuk önbellekte YOKKEN yavaş ağ yanıtı yine de gerçek sayfa olmalı.
    */
-  test("kabuk önbellekte yokken yavaş ağ çevrimdışı sayfası göstermez", async ({ page }) => {
+  test("yavaş ağda güncel yanıt veya doğrulanamadı ekranı gösterilir", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded", timeout: 90_000 });
     await waitForServiceWorkerControl(page);
 
@@ -155,10 +155,12 @@ test.describe("Service Worker — zayıf ağ dayanıklılığı", () => {
     await setSwNetworkDelay(page, 6000);
 
     const res = await page.reload({ waitUntil: "domcontentloaded", timeout: 40_000 });
-    expect(res?.status(), "gerçek sunucu yanıtı dönmeli").toBe(200);
-    expect(res?.headers()["x-vapur-shell"]).not.toBe("offline");
-    await expect(page.getByRole("navigation", { name: "Ana gezinme" })).toBeVisible({
-      timeout: 30_000,
-    });
+    expect([200, 503]).toContain(res?.status());
+    if (res?.status() === 503) {
+      await expect(page.getByRole("heading", { name: "Sefer bilgisi doğrulanamadı" })).toBeVisible();
+      await expect(page.getByRole("button", { name: /seferi, detay için açın/ })).toHaveCount(0);
+    } else {
+      await expect(page.getByRole("navigation", { name: "Ana gezinme" })).toBeVisible({ timeout: 30_000 });
+    }
   });
 });

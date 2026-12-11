@@ -36,16 +36,7 @@ const DAY_TYPE_RUNS: Record<
   WEEKEND: { runsWeekday: false, runsSaturday: true, runsSunday: true },
 };
 
-// Resmi doğrulama 2026-10-18: denturavrasya.com/api/Tour/7/routes (Heybeli Ada
-// Büyük Ada turu) → 200 ₺. Şehir içi hatların bir kısmı ücret YAYIMLAMIYOR →
-// o hatlarda "—" (uydurma yasak). Ücret sayfada yazılıysa JSON'daki `price`
-// alanı kullanılır (2026-11-27 doğrulaması: Üsküdar-Kabataş TAM 51,81 ₺,
-// Üsküdar-Beşiktaş İstanbulkart Tam 50,15 ₺).
-const ADA_FARE = "200 ₺";
-const CITY_FARE_UNVERIFIED = "—";
-
-/** Hat sayfalarının kökü; JSON'daki sourceBase joker (`*`) içerdiği için kullanılmaz. */
-const DENTUR_SOURCE_URL = "https://www.denturavrasya.com/tr-TR/hatlarimiz/";
+// Ücret ve hat kaynağı yalnız güncel tarife kaydından taşınır.
 
 function slug(s: string): string {
   return s

@@ -31,7 +31,7 @@ kaldırıldı; tek kaynak bu tablodur.
 | Veri | Taze | Eskimekte | Bayat (uyarı) | Yayından gizlenir |
 | --- | --- | --- | --- | --- |
 | Duyuru/iptal (dakika) | ≤ 90 dk (`ANNOUNCEMENT_FRESH_MAX_MIN`) | ≤ 360 dk (`ANNOUNCEMENT_STALE_MIN`) | > 360 dk → kırmızı bant | — |
-| Tarife (gün) | ≤ 2 gün | ≤ 7 gün | > 7 gün | > 45 gün (`SCHEDULE_EXPIRY_DAYS`) |
+| Tarife (saat) | ≤ 36 saat | — | — | > 36 saat |
 
 Not: `ANNOUNCEMENT_*` eşikleri `data-freshness.ts` içinde tek kaynak
 tanımlıdır (ayrıca `constants.ts`'e kopyalanmamıştır; çift kaynak istenmez).
@@ -43,20 +43,18 @@ damgasını `resolveTripFreshness` ile değerlendirir:
 
 - `verifiedAt` **varsa** ve yaş `SCHEDULE_EXPIRY_DAYS` (45 gün) sınırını aşıyorsa
   kayıt **yayımlanmaz**; sayı `dataQuality.expiredCount` olarak raporlanır.
-- `verifiedAt` **yoksa** kayıt gizlenmez; `freshnessLevel: "UNKNOWN"` olarak
+- `verifiedAt` **yoksa** veya kaynak adresi eksikse kayıt yayımlanmaz; incelemeye alınır.
   işaretlenir ve arayüzde "doğrulama tarihi yok" denir. Tarih uydurulmaz.
 - Yayımlanan kayıtların en eski damgası arayüzdeki güven panelinde gösterilir.
 
-45 gün gerekçesi: resmî tarifeler sezonluk (yaz/kış) dönemlerde sabit kalır;
-45 gün, bir sezonluk dönemin büyük bölümünde hiç doğrulama yapılmadığı anlamına
-gelir. Eşik tek kaynaktır; değiştirilirse bu tablo da güncellenmelidir.
+36 saatlik süre, günlük kontrolün bir sonraki turuna sınırlı çalışma payı bırakır. Hata ve çelişki durumunda yayım daha erken engellenir.
 
-### Bilinen provens eksiği (05.11.2026)
+## Bilinen provens eksiği (05.11.2026)
 
 Kayıt-seviyesi `verifiedAt` şu kaynaklarda **bilinçli olarak yoktur**, çünkü
-kaynak belgesinde doğrulama tarihi yayımlanmıyor: Şehir Hatları
+yerel kayıtta son başarılı kontrol zamanı tutulmamış: Şehir Hatları
 (`official-scraped-schedules.json`), Turyol (`turyol-scraped.json`), Prens Tur
-(JPEG afiş). Bu kayıtlar `UNKNOWN` olarak yayımlanır; tazelik iddia edilmez.
+(JPEG afiş). Bu kayıtlar karantinada tutulur ve yayımlanmaz.
 Tarihli kaynaklar: Bostancı (05.11.2026), Mavi Marmara (04.10.2026 — kaynak
 sayfaların erişim tarihi), Dentur (JSON `generatedAt`), Dış Hatlar
 (`turyol-dis-hat-scraped.json`, 03.12.2026 — Turyol resmî tarife servisi).

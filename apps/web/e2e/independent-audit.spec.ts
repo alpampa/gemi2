@@ -397,7 +397,9 @@ for (const w of [320, 390]) {
     await testInfo.attach(`offline-${w}.png`, { body: await page.screenshot(), contentType: "image/png" });
     expect(controlled, "SW sayfayı kontrol etmeli").toBe(true);
     expect(shellCached, "çevrimdışı kabuk önbelleğe alınmış olmalı").toBe(true);
-    expect(offlineNav, "çevrimdışı yenilemede uygulama kabuğu görünmeli").toBe(true);
+    expect(offlineNav, "çevrimdışında geçmiş yolcu ekranı gösterilmemeli").toBe(false);
+    await expect(page.getByRole("heading", { name: "Sefer bilgisi doğrulanamadı" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /seferi, detay için açın/ })).toHaveCount(0);
     await ctx.close();
   });
 }
