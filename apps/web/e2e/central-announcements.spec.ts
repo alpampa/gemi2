@@ -34,7 +34,7 @@ test("API kesilince önceki iptal kesin bilgi olarak ekranda kalmaz",async({page
   await page.route("**/api/announcements",route=>fail ? route.fulfill({status:503,json:{error:"Fixture source unavailable"}}) : route.fulfill({json:payload()}));
   await gotoReady(page,"/?cat=ADALAR");
   const board=page.locator('section[aria-labelledby="cancelled-trips-heading"]');
-  await expect(board.getByText(/Adalar seferlerimiz iptal/)).toBeVisible();
+  await expect(board.getByText(/Adalar seferlerimiz iptal/).first()).toBeVisible();
   fail=true;
   await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
   await expect(board.getByText("İptal bilgisi doğrulanamadı",{exact:false}).first()).toBeVisible();

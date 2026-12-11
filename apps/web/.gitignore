@@ -45,3 +45,9 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Yerel doğrulama raporları
+/.all-unit-results.json
+/.announcement-test-result.json
+/.eslint-results.json
+/.qa-playwright.config.ts
