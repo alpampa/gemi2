@@ -6,7 +6,8 @@ import type { DiscoveryState, getSourceInventory } from "@/lib/agents/source-dis
 import { VerifiedTariffPanel } from "./VerifiedTariffPanel";
 import type { ComponentProps } from "react";
 
-type MonitorView = Omit<MonitorState,"archives"> & {
+type MonitorView = Omit<MonitorState,"archives"|"storage"> & {
+  storage:"memory"|"upstash"|"versioned-git";
   tariffs?:ComponentProps<typeof VerifiedTariffPanel>["tariffs"];
   catalog?:ComponentProps<typeof VerifiedTariffPanel>["catalog"];
   weekly?:ComponentProps<typeof VerifiedTariffPanel>["weekly"];
@@ -49,7 +50,7 @@ export function SourceMonitorPanel({adminKey}:{adminKey:string}) {
   }
   return <section className="space-y-5 text-sm" aria-labelledby="source-monitor-heading">
     <header className="flex flex-wrap items-center gap-3"><h2 id="source-monitor-heading" className="font-bold text-lg">Merkezî kaynak ve iptal izleme</h2>
-      <button type="button" disabled={busy} onClick={scan} className="min-h-11 px-4 rounded-lg border border-slate-600 disabled:opacity-50">{busy ? "Kaynaklar okunuyor…" : "Resmî kaynakları yeniden kontrol et"}</button></header>
+      {data?.storage==="versioned-git"?<a href="https://github.com/alpampa/gemi2/actions/workflows/reliable-source-monitor.yml" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 px-4 rounded-lg border border-slate-600 underline">Kalıcı kaynak kontrol işini aç</a>:<button type="button" disabled={busy} onClick={scan} className="min-h-11 px-4 rounded-lg border border-slate-600 disabled:opacity-50">{busy ? "Kaynaklar okunuyor…" : "Resmî kaynakları yeniden kontrol et"}</button>}</header>
     {error && <p role="alert" className="text-amber-300">{error}</p>}
     {!data && !error && <p role="status">İzleme durumu yükleniyor…</p>}
     {data && <>

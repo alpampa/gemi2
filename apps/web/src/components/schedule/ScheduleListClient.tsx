@@ -320,6 +320,7 @@ export function ScheduleListClient({
   const disruptionByTrip = useMemo(() => {
     return confirmedDisruptionsForDate(disruptions, activeDate, now);
   }, [disruptions, activeDate, now]);
+  const uncertainTripIds = useMemo(()=>new Set(disruptions.filter(d=>d.confidence==="UNCERTAIN"&&disruptionServiceDate(d.validDate)===activeDate&&isVerificationFresh(d.checkedAt,now)).map(d=>d.operator+"|"+d.tripId)),[disruptions,activeDate,now]);
 
   // Yalnız sunucunun doğrulama kapısından geçen seferler gösterilir.
   const effectiveSchedules = useMemo(() => isOnline ? schedules.filter(s => !resolveTripFreshness(s.verifiedAt, now).isExpired) : [], [isOnline, schedules, now]);
@@ -434,6 +435,7 @@ export function ScheduleListClient({
           disruption === "CANCELLED"
             ? { ...s, status: "CANCELLED" as const, delayText: s.delayText || "İptal" }
             : previous || staleDirectCancellation ? {...s,status:"UNVERIFIED" as const,delayText:undefined,previousCancellationAt:previous?.checkedAt??s.operationalCheckedAt,previousCancellationSource:previous?.sourceUrl??s.sourceUrl}
+            : uncertainTripIds.has(s.operator+"|"+s.id) ? {...s,status:"UNVERIFIED" as const}
             : s;
         const dyn = resolveDynamicTrip(
           overlaySchedule.origin,
@@ -527,6 +529,7 @@ export function ScheduleListClient({
     serverTimeIso,
     disruptionByTrip,
     previousDisruptions,
+    uncertainTripIds,
     activeDate,
   ]);
 
@@ -1369,7 +1372,7 @@ export function ScheduleListClient({
                       serverTimeIso={serverTimeIso}
                       nowMs={nowMs}
                       delayText={schedule.delayText}
-                      cancellationVerified={!schedule.previousCancellationAt && (schedule.operationalStatus ? schedule.operationalStatus !== "UNKNOWN" && isVerificationFresh(schedule.operationalCheckedAt, now) : coverage.some(c => c.operator === schedule.operator && c.status === "SCANNED" && !c.partial && isVerificationFresh(c.checkedAt, now)))}
+                      cancellationVerified={!schedule.previousCancellationAt && schedule.status !== "UNVERIFIED" && (schedule.operationalStatus ? schedule.operationalStatus !== "UNKNOWN" && isVerificationFresh(schedule.operationalCheckedAt, now) : coverage.some(c => c.operator === schedule.operator && c.status === "SCANNED" && !c.partial && isVerificationFresh(c.checkedAt, now)))}
                       previousCancellationAt={schedule.previousCancellationAt}
                       previousCancellationSource={schedule.previousCancellationSource}
                       serviceDate={activeDate}

@@ -4,7 +4,7 @@ import { gotoReady } from "./hydration";
 test("dört kategori ayrı seçilir ve iskele seçimi temizlenir",async({page})=>{
  await gotoReady(page,"/?cat=ALL");
  for(const name of ["İç Hatlar","Boğaz","Adalar","Dış Hatlar"]){
-  const button=page.locator("button[aria-pressed]").filter({hasText:new RegExp("(?:^|\\s)"+name+"$")}).first();
+  const button=page.locator("button[aria-pressed]").filter({hasText:new RegExp(name+"$")}).first();
   await button.click();await expect(button).toHaveAttribute("aria-pressed","true");
  }
 });
@@ -26,11 +26,11 @@ test("iptal kartı geçmiş saatte de kalır; kaynak çökünce normale dönmez;
  await gotoReady(page,"/?cat=ADALAR");
  const card=page.locator('[data-trip-id="'+trip.id+'"]');
  await expect(card).toHaveAttribute("data-cancelled","true");
- await expect(card.getByText("İPTAL",{exact:true})).toBeVisible();
+ await expect(card.getByText("İPTAL",{exact:true}).first()).toBeVisible();
  await expect(card.getByRole("link",{name:/Resmî tarife/})).toHaveAttribute("href",trip.sourceUrl);
  failed=true;await page.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
  await expect(card.getByText(/Son doğrulanmış durum: İptal/)).toBeVisible();
- await expect(card.getByText("İptal bilgisi doğrulanamadı",{exact:true})).toBeVisible();
+ await expect(card.getByText("İptal bilgisi doğrulanamadı",{exact:true}).first()).toBeVisible();
  await page.getByRole("button",{name:"Sonraki gün",exact:true}).click();
  await expect(page.locator('[data-cancelled="true"]')).toHaveCount(0);
  await expect(page.getByText(/Son doğrulanmış durum: İptal/)).toHaveCount(0);

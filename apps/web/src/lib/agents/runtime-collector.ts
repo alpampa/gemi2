@@ -57,6 +57,8 @@ export async function collectRuntimeFiles(directory:string,mode:"monitor"|"daily
     const old=oldMonitor?.health?.find(h=>h.operator===c.operator);
     const source=result.snapshots.find(s=>s.operator===c.operator);
     if(c.status==="SCANNED"&&source){changes.push(...diffAnnouncementSets(c.operator,oldMonitor?.prev?.[c.operator],source.announcements,at,!c.partial));prev[c.operator]=buildPrevEntry(source.announcements,c.checkedAt??source.fetchedAt);}
+    if(c.status==="FAILED"&&old?.status!=="UNREACHABLE")changes.push({id:"source-failed-"+c.operator+"-"+at,at,operator:c.operator,type:"UNREACHABLE",sourceUrl:c.url,detail:"Resmî kaynak kontrolü başarısız; inceleme gerekiyor."});
+    if(c.status==="SCANNED"&&old?.status==="UNREACHABLE")changes.push({id:"source-recovered-"+c.operator+"-"+at,at,operator:c.operator,type:"RECOVERED",sourceUrl:c.url,detail:"Resmî kaynak yeniden okunabildi."});
     return {operator:c.operator,status:c.status==="NO_SOURCE"?"NO_SOURCE":c.status==="SCANNED"?(c.partial?"DEGRADED":"OK"):"UNREACHABLE",lastCheckedAt:c.checkedAt??at,
       lastOkAt:c.status==="SCANNED"?c.checkedAt:old?.lastOkAt,consecutiveFailures:c.status==="FAILED"?(old?.consecutiveFailures??0)+1:0,
       lastError:c.error,note:c.note,announcementCount:source?.announcements.length??0,sourceUrl:c.url};
@@ -87,7 +89,7 @@ export function diffTariffRecords(previous:TariffFeed|null,current:TariffFeed) {
 async function collectWeeklyDiscovery(directory:string) {
   const old=await readJson<{checks:{url:string;hash?:string}[]}>(join(directory,"discovery.json"));
   const sources=[...catalog.registrySources,...catalog.operators.map(o=>o.source)];
-  const checks=[];const candidates:{id:string;label:string;url:string;foundOn:string;checkedAt:string;status:string;reason:string}[]=[];
+  const checks=[];const candidates:{id:string;label:string;url:string;foundOn:string;checkedAt:string;status:string;reason:string}[]=catalog.pendingOperators.map(o=>({id:hash("dto|"+o.registryId).slice(0,24),label:o.registryId+" · "+o.legalName,url:catalog.registrySources[1],foundOn:catalog.registrySources[1],checkedAt:catalog.registryCheckedAt,status:"PENDING_ADMIN_APPROVAL",reason:"Araştırmada resmî oda kaydı görüldü; aktif hat ve güncel resmî işletmeci kaynağı doğrulanmalı."}));
   for(const url of sources){try{
     const source=await readOfficialSource(url,{},6_000_000);const $=load(source.text);$("script,style").remove();
     const text=$.root().text().replace(/\s+/g," ").trim();const contentHash=hash(text);
@@ -96,6 +98,7 @@ async function collectWeeklyDiscovery(directory:string) {
       const cells=$(row).find("td").map((__,cell)=>$(cell).text().replace(/\s+/g," ").trim()).get();
       if(cells.length<3||!/^\d+$/.test(cells[0])||!/istanbul|İstanbul|İSTANBUL|ISTANBUL/.test(cells.slice(2).join(" ")))return;
       const known=catalog.pendingOperators.some(o=>o.registryId===cells[0])||catalog.operators.some(o=>o.legal.includes(cells[0]));
+      const existing=candidates.find(c=>c.id===hash("dto|"+cells[0]).slice(0,24));if(existing)existing.checkedAt=source.checkedAt;
       if(!known)candidates.push({id:hash("dto|"+cells[0]).slice(0,24),label:cells[0]+" · "+cells[1],url,foundOn:url,checkedAt:source.checkedAt,status:"PENDING_ADMIN_APPROVAL",reason:"Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."});
     });
     $("a[href]").each((_,el)=>{const label=$(el).text().replace(/\s+/g," ").trim(),href=$(el).attr("href");if(!href||!/tarife|hatlar|sefer|sezon|yaz|kış|kooperatif|işletme|deniz/i.test(label+href))return;

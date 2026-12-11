@@ -61,11 +61,11 @@
       "brand": "BUDO",
       "legal": "BURULAŞ • DTO 114906",
       "source": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
-      "state": "İşletmeci ve Kabataş–Mudanya doğrulandı",
-      "scope": "Günlük saat kaynağı dinamik; Armutlu/diğer dönemli uğraklar doğrulanmadan kapsam iddiası yok.",
+      "state": "Resmî tarihli JSON sefer kaynağı doğrulandı",
+      "scope": "Kabataş–Mudanya iki yönünde kaynakta belirtilen tarihler; İhlas/Armutlu yeni yönleri onay ve doğrulama bekler.",
       "cancel": "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
-      "method": "Sefer/bilet sayfasının resmî dinamik isteği; iptal sayfası ve AllAnnouncements birlikte, 5 dk.",
-      "checkedAt": "2026-12-11T16:02:11.339Z"
+      "method": "Resmî VoyageTime sayfasının POST GetTerminalList / GetSeferSaatleri istekleri; hizmet günü ve saat doğrudan yanıttan.",
+      "checkedAt": "2026-12-11T17:05:04.789Z"
     },
     {
       "brand": "Beyden",
@@ -1280,11 +1280,11 @@
       "operator": "BUDO",
       "line": "Kabataş ↔ Mudanya",
       "category": "Dış Hatlar",
-      "url": "https://budo.burulas.com.tr/tr/Budo/FrequentlyAskedQuestions",
-      "checkedAt": "2026-12-11T16:02:11.339Z",
-      "status": "İskele/hizmet doğrulandı; günlük saat sorgusu açık",
-      "note": "Resmî SSS: Eminönü/Sirkeci 01.01.2026 itibarıyla kapalı, Kabataş’a taşındı. Günlük sefer listesi JS kaynağından ayrıca doğrulanmalı; Armutlu kapsamı henüz doğrulanmadı.",
-      "approvalStatus": "PENDING_VERIFICATION"
+      "url": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "checkedAt": "2026-12-11T17:05:04.789Z",
+      "status": "Resmî tarihli sefer JSON sorgusu doğrulandı",
+      "note": "Kabataş–Mudanya iki yönü tarihli resmî yanıttan okunur. Seçicideki İhlas/Armutlu yeni yönleri yönetici incelemesinde.",
+      "approvalStatus": "APPROVED_SOURCE"
     }
   ],
   "turyol": [
@@ -1634,5 +1634,6 @@
   "prensDocument": {
     "url": "https://prenstur.net/2026-2027-kis-tarifesi.jpeg",
     "sha256": "0cc7036f468f468ac16e3123447ebb9b13afb40d215f220abb76e34016a4320b"
-  }
+  },
+  "registryCheckedAt": "2026-12-11T16:02:11.323Z"
 }

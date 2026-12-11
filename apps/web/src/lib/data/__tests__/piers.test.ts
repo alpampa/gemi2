@@ -13,9 +13,9 @@ describe("normalizePierName — iskele adı tek kanonik ada çevrilir", () => {
     expect(normalizePierName("kabatas")).toBe("Kabataş");
   });
 
-  it("Sirkeci resmî kaynak yazımını Eminönü kanonik adına çevirir", () => {
-    expect(normalizePierName("SİRKECİ")).toBe("Eminönü");
-    expect(normalizePierName("sirkeci")).toBe("Eminönü");
+  it("Sirkeci kaynak adını korur; başka iskeleye dönüştürmez", () => {
+    expect(normalizePierName("SİRKECİ")).toBe("Sirkeci");
+    expect(normalizePierName("sirkeci")).toBe("Sirkeci");
   });
 
   it("bilinmeyen adı DEĞİŞTİRMEZ (tahmin yok)", () => {

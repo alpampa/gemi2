@@ -110,7 +110,7 @@ export const OFFICIAL_PIERS: PierCatalogEntry[] = [
     ["Çubuklu Arabalı"],
     { note: "Arabalı vapur iskelesi; ayrı tesis, koordinat kaydı bekliyor." },
   ),
-  entry("eminonu-39", "Eminönü", ["Sirkeci", "SİRKECİ"]),
+  entry("eminonu-39", "Eminönü"),
   entry("emirgan-144", "Emirgan"),
   entry("eyupsultan-36", "Eyüpsultan", ["Eyüp"]),
   entry("fener-145", "Fener"),
@@ -169,7 +169,18 @@ export const UNLISTED_PIERS: PierCatalogEntry[] = [
   }),
 ];
 
-export const PIER_CATALOG: PierCatalogEntry[] = [...OFFICIAL_PIERS, ...UNLISTED_PIERS];
+/** Diğer işletmecilerin kendi tarife kaynaklarında görülen adlar; koordinat üretilmez. */
+export const OPERATOR_PIERS: PierCatalogEntry[] = [
+  {id:"dentur-sirkeci",name:"Sirkeci",kind:"PIER",isOfficialPier:false,coordinates:"PENDING",aliases:["SİRKECİ"],
+    sourceUrl:"https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar",verifiedAt:"2026-12-11T17:25:06.365Z",note:"Dentur resmî Adalar kalkış adı; Eminönü ile birleştirilmez. Koordinat doğrulaması bekliyor."},
+  {id:"beyden-yenikoy",name:"Yeniköy",kind:"PIER",isOfficialPier:false,coordinates:"PENDING",aliases:["YENİKÖY"],
+    sourceUrl:"https://www.beyden.net/TAR%C4%B0FELER/",verifiedAt:"2026-12-11T17:25:05.974Z",note:"Beyden resmî Beykoz–Yeniköy tarife sütunu. Koordinat doğrulaması bekliyor."},
+  {id:"turyol-kadikoy-metro",name:"Kadıköy Metro",kind:"PIER",isOfficialPier:false,coordinates:"PENDING",aliases:[],
+    sourceUrl:"https://www.turyol.com/Home/Tarifeler",verifiedAt:"2026-12-11T16:08:25.809Z",note:"Turyol resmî seçicisinde ayrı iskele kimliği (104). Yeni İskele ile birleştirilmez."},
+  {id:"turyol-kadikoy-yeni",name:"Kadıköy Yeni",kind:"PIER",isOfficialPier:false,coordinates:"PENDING",aliases:[],
+    sourceUrl:"https://www.turyol.com/Home/Tarifeler",verifiedAt:"2026-12-11T16:08:25.809Z",note:"Turyol resmî seçicisinde ayrı iskele kimliği (105). Metro İskele ile birleştirilmez."},
+];
+export const PIER_CATALOG: PierCatalogEntry[] = [...OFFICIAL_PIERS, ...UNLISTED_PIERS, ...OPERATOR_PIERS];
 
 /**
  * İSKELE OLMAYAN adlar.

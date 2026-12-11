@@ -13,6 +13,8 @@ export interface TariffCheck {
   operator: string; sourceUrl: string; checkedAt: string; lastSuccessfulUpdate?: string;
   status: "VERIFIED" | "FAILED" | "REVIEW_REQUIRED"; recordCount: number;
   contentHash?: string; previousHash?: string; note?: string;
+  route?: string;
+  request?: { method:"POST"; parameters:Record<string,string> };
 }
 export interface TariffFeed {
   schemaVersion: 1; generatedAt: string; managedOperators: string[];
@@ -26,7 +28,8 @@ const tariffSchema = z.object({
   schemaVersion: z.literal(1), generatedAt: timestamp, managedOperators: z.array(z.string()).max(40),
   checks: z.array(z.object({ operator: z.string(), sourceUrl: z.string().url(), checkedAt: timestamp,
     lastSuccessfulUpdate: timestamp.optional(), status: z.enum(["VERIFIED", "FAILED", "REVIEW_REQUIRED"]),
-    recordCount: z.number().int().nonnegative(), contentHash: z.string().optional(), previousHash: z.string().optional(), note: z.string().optional() })).max(300),
+    recordCount: z.number().int().nonnegative(), contentHash: z.string().optional(), previousHash: z.string().optional(), note: z.string().optional(),
+    route:z.string().optional(),request:z.object({method:z.literal("POST"),parameters:z.record(z.string(),z.string())}).optional() })).max(300),
   trips: z.array(rawOfficialTripSchema.safeExtend({ serviceDate: date.optional(), effectiveFrom: date.optional(), effectiveUntil: date.optional(),
     validityKind:z.enum(["SOURCE_DATE","SOURCE_PERIOD","CHECKED_DAY"]).optional(),
     sourceVoyageId: z.string().optional(), operationalStatus: z.enum(["CANCELLED", "NORMAL", "UNKNOWN"]).optional(),
@@ -41,14 +44,14 @@ export function validateTariffFeed(value: unknown, nowMs: number): TariffFeed | 
   const age = nowMs - Date.parse(feed.generatedAt);
   if (age < 0 || age > 36 * 3600000) return null;
   const checks = new Set(feed.checks.filter(c => c.status === "VERIFIED" && isOfficialAnnouncementUrl(c.operator, c.sourceUrl))
-    .map(c => c.operator + "|" + c.sourceUrl + "|" + c.checkedAt));
+    .map(c => c.operator + "|" + c.sourceUrl + "|" + c.checkedAt + "|" + (c.contentHash??"")));
   feed.trips = feed.trips.filter(r => isOfficialAnnouncementUrl(r.operator, r.sourceUrl ?? "") &&
-    checks.has(r.operator + "|" + r.sourceUrl + "|" + r.verifiedAt) && Date.parse(r.verifiedAt ?? "") <= nowMs);
+    checks.has(r.operator + "|" + r.sourceUrl + "|" + r.verifiedAt + "|" + (r.sourceContentHash??"")) && Date.parse(r.verifiedAt ?? "") <= nowMs);
   return feed as TariffFeed;
 }
 const cache = new Map<string, { at: number; value: unknown }>();
 const pending = new Map<string, Promise<unknown>>();
-export async function readRuntimeFile(name: "tariffs.json" | "monitor.json" | "discovery.json"): Promise<unknown> {
+export async function readRuntimeFile(name: "tariffs.json" | "monitor.json" | "discovery.json" | "review-decisions.json"): Promise<unknown> {
   if (process.env.NODE_ENV === "test") return null;
   const old = cache.get(name);
   if (old && Date.now() - old.at < 30_000) return old.value;
@@ -92,4 +95,13 @@ export async function readRuntimeMonitor(nowMs=Date.now(),maxAgeMs=15*60_000):Pr
   if(age<0||age>maxAgeMs)return null;
   for(const source of result.data.sources)source.announcements=source.announcements.filter(a=>isOfficialAnnouncementUrl(a.operator,a.sourceUrl));
   return result.data as unknown as MonitorFeed;
+}
+
+export async function readReviewedDiscovery(){
+ const [raw,decisions]=await Promise.all([readRuntimeFile("discovery.json"),readRuntimeFile("review-decisions.json")]);
+ const parsed=z.object({generatedAt:timestamp,candidates:z.array(z.object({id:z.string(),label:z.string(),url:z.string().url(),foundOn:z.string().url(),reason:z.string(),status:z.string()}).passthrough()).max(2000)}).passthrough().safeParse(raw);
+ if(!parsed.success)return null;
+ const reviewed=z.array(z.object({candidateId:z.string(),url:z.string(),foundOn:z.string(),status:z.string(),actor:z.string(),at:timestamp})).safeParse(decisions);
+ const last=new Map((reviewed.success?reviewed.data:[]).map(d=>[d.candidateId,d]));
+ return {...parsed.data,candidates:parsed.data.candidates.map(c=>{const d=last.get(c.id);return d&&d.url===c.url&&d.foundOn===c.foundOn?{...c,status:d.status,reviewedAt:d.at,reviewer:d.actor}:c;})};
 }

@@ -81,7 +81,8 @@ export function MainAppShell({
               schedules={schedules}
               serverTimeIso={serverTimeIso}
               marineWeather={marineWeather}
-              sourceFreshness={sourceFreshness}
+              sourceFreshness={{...sourceFreshness,tariffOldestVerifiedAt:timetable.dataQuality?.oldestVerifiedAt??sourceFreshness.tariffOldestVerifiedAt,
+                tariffExpiredCount:timetable.dataQuality?.expiredCount??sourceFreshness.tariffExpiredCount,tariffUndatedCount:timetable.dataQuality?.undatedCount??sourceFreshness.tariffUndatedCount}}
               initialOrigin={forcedPierFilter || undefined}
             />
           )}

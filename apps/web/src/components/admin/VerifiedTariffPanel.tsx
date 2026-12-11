@@ -9,7 +9,8 @@ export function VerifiedTariffPanel({tariffs,catalog,weekly}:{tariffs?:TariffFee
     <p className="text-slate-600 dark:text-slate-300">Günlük tarife kontrolü ve 5 dakikalık iptal takibi ayrı işlerdir. Başarısız kaynak güncel veya iptalsiz sayılmaz.</p>
     <p>Son tarife turu: {when(tariffs?.generatedAt)} · {tariffs?.trips.length??0} kaynaklı kayıt · {tariffs?.review.length??0} inceleme</p>
     {tariffs?.checks.map((c,i)=><details key={c.sourceUrl+i} className="border border-slate-300 dark:border-slate-700 rounded-lg p-3"><summary className="cursor-pointer">{c.operator} · {c.status} · {c.recordCount} kayıt</summary>
-      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline break-all">Resmî kaynak</a>
+      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline break-all">Resmî kaynak</a><p>{c.route}</p>
+      {c.request&&<details><summary className="cursor-pointer">Resmî tarife sorgusunun parametreleri</summary><p className="break-all font-mono text-xs">{JSON.stringify(c.request)}</p></details>}
       <p>Son deneme {when(c.checkedAt)} · son başarılı güncelleme {when(c.lastSuccessfulUpdate)}</p><p>{c.note}</p>
       {c.contentHash&&<p className="break-all text-xs">İçerik SHA-256: {c.contentHash}</p>}
     </details>)}

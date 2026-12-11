@@ -3,7 +3,7 @@ import { verifyAdminAuth } from "@/lib/utils/admin-auth";
 import { getMonitorState, runMonitorTick } from "@/lib/agents/announcement-monitor";
 import { getSourceDiscovery, getSourceInventory, runSourceDiscovery } from "@/lib/agents/source-discovery";
 import { kvDel, kvSetNx } from "@/lib/agents/kv-store";
-import { readRuntimeMonitor, readRuntimeTariffs, readRuntimeFile } from "@/lib/agents/runtime-feed";
+import { readRuntimeMonitor, readRuntimeTariffs, readReviewedDiscovery } from "@/lib/agents/runtime-feed";
 import catalog from "@/lib/data/verified-source-catalog.json";
 import { eventStatusAt } from "@/lib/agents/operational-events";
 
@@ -12,7 +12,7 @@ export const maxDuration = 60;
 
 export async function GET(request:NextRequest) {
   if (!verifyAdminAuth(request)) return NextResponse.json({ error:"Unauthorized" },{ status:401 });
-  const [monitor,discovery,runtime,tariffs,weekly] = await Promise.all([getMonitorState(),getSourceDiscovery(),readRuntimeMonitor(Date.now(),7*86400000),readRuntimeTariffs(),readRuntimeFile("discovery.json")]);
+  const [monitor,discovery,runtime,tariffs,weekly] = await Promise.all([getMonitorState(),getSourceDiscovery(),readRuntimeMonitor(Date.now(),7*86400000),readRuntimeTariffs(),readReviewedDiscovery()]);
   if (runtime) {
     return NextResponse.json({storage:"versioned-git",health:runtime.health??[],recentChanges:runtime.history??[],
       events:(runtime.events??[]).map(e=>({...e,status:eventStatusAt(e,Date.now())})),lastTick:null,
@@ -30,6 +30,7 @@ export async function GET(request:NextRequest) {
 
 export async function POST(request:NextRequest) {
   if (!verifyAdminAuth(request)) return NextResponse.json({ error:"Unauthorized" },{ status:401 });
+  if(await readRuntimeMonitor(Date.now(),7*86400000))return NextResponse.json({error:"Kalıcı tarama GitHub iş akışından başlatılır.",workflowUrl:"https://github.com/alpampa/gemi2/actions/workflows/reliable-source-monitor.yml"},{status:409});
   // Serbest URL veya yolcu verisi kabul edilmez. Mevcut onaylı kaynaklar yeniden okunur.
   const key="vapur:monitor:lock";
   if (!await kvSetNx(key,String(Date.now()),70)) return NextResponse.json({ skipped:"locked" },{ status:409 });

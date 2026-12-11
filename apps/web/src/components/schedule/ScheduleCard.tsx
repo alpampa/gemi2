@@ -464,6 +464,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
             )}
           </div>
 
+          {props.sourceUrl&&<a href={props.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={event=>event.stopPropagation()} className="relative z-10 text-[9px] underline text-slate-600 dark:text-slate-300" title={props.verifiedAt?new Date(props.verifiedAt).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"Doğrulama zamanı bilinmiyor"}>Resmî tarife · {props.verifiedAt?new Date(props.verifiedAt).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"}):"doğrulanamadı"}</a>}
           {/* Sağ: Eylemler */}
           <div className="relative z-10 self-end sm:self-auto">
             <ScheduleCardActions
@@ -618,7 +619,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
 
           {!isCancelled && props.cancellationVerified !== true && <p className="text-[11px] text-amber-700 dark:text-amber-300">İptal bilgisi doğrulanamadı</p>}
           {props.previousCancellationAt && <p className="text-[11px] text-rose-700 dark:text-rose-300">Son doğrulanmış durum: İptal · {new Date(props.previousCancellationAt).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})} · güncel durum doğrulanamadı. {props.previousCancellationSource&&<a href={props.previousCancellationSource} target="_blank" rel="noopener noreferrer" className="underline">İptal kaynağı</a>}</p>}
-          {props.sourceUrl && <a href={props.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] underline text-slate-600 dark:text-slate-300">Resmî tarife · son kontrol {props.verifiedAt ? new Date(props.verifiedAt).toLocaleString("tr-TR", {timeZone:"Europe/Istanbul"}) : "doğrulanamadı"}</a>}
+          {props.sourceUrl && <a href={props.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={event=>event.stopPropagation()} className="relative z-10 text-[10px] underline text-slate-600 dark:text-slate-300">Resmî tarife · son kontrol {props.verifiedAt ? new Date(props.verifiedAt).toLocaleString("tr-TR", {timeZone:"Europe/Istanbul"}) : "doğrulanamadı"}</a>}
           {props.validityKind === "CHECKED_DAY" && <p className="text-[10px] text-slate-600 dark:text-slate-300">Kaynakta dönem sınırı belirtilmedi; yalnız seçili hizmet günü için kontrol edildi.</p>}
           {isCancelled && props.delayText && (
             <div className="text-[10px] font-semibold text-rose-700 dark:text-rose-300 mt-0.5 truncate">

@@ -92,6 +92,7 @@ describe("yayın beslemesi ve değişiklik geçmişi",()=>{
   expect(validateTariffFeed(feed(),now)?.trips).toHaveLength(1);
   const failed=feed();failed.checks[0].status="FAILED";expect(validateTariffFeed(failed,now)?.trips).toHaveLength(0);
   const forged=feed();forged.trips[0].sourceUrl="https://www.beyden.net.evil.test/tarife";expect(validateTariffFeed(forged,now)?.trips).toHaveLength(0);
+  const mismatch=feed();mismatch.checks[0].contentHash="official-content";mismatch.trips[0].sourceContentHash="other-content";expect(validateTariffFeed(mismatch,now)?.trips).toHaveLength(0);
   expect(validateTariffFeed(feed(),now-1)).toBeNull();expect(validateTariffFeed(feed(),now+37*3600000)).toBeNull();
  });
  it("yalnız kontrol zamanı değişirse sefer değişikliği uydurmaz; gerçek saat farkını eski/yeni ile saklar",()=>{

@@ -75,4 +75,6 @@ jobs:
           fi
       - name: Kaynak sağlık raporu
         if: always()
-        run: node apps/web/scripts/report-runtime-health.mjs .runtime-data >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          node apps/web/scripts/report-runtime-health.mjs .runtime-data | tee -a "$GITHUB_STEP_SUMMARY"

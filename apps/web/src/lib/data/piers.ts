@@ -80,7 +80,12 @@ const PIER_ALIAS_INDEX: Map<string, string> = (() => {
   }
   // Bilinen kaynak yazımları (resmî/alternatif): yalnızca doğrulanmış eşlemeler.
   const extraAliases: Record<string, string> = {
-    sirkeci: "Eminönü",
+    // Dentur resmî Adalar sayfasında Sirkeci ayrı kalkış adıdır.
+    // Kaynak: https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar (11.12.2026)
+    sirkeci: "Sirkeci",
+    yenikoy: "Yeniköy",
+    kadikoymetro: "Kadıköy Metro",
+    kadikoyyeni: "Kadıköy Yeni",
     "eminonu": "Eminönü",
     "besiktas": "Beşiktaş",
     "uskudar": "Üsküdar",

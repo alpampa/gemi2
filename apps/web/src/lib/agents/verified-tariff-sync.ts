@@ -30,7 +30,7 @@ export async function collectIdo(date = getIstanbulParts().dateStr) {
   return { source, sourceUrl, ...parseIdoVoyages(JSON.parse(source.text), sourceUrl, source.checkedAt, date) };
 }
 
-type Task = { operator: RawOfficialTrip["operator"]; url: string; run: () => Promise<{ source: Awaited<ReturnType<typeof readOfficialSource>>; trips: RawOfficialTrip[]; review?: string[] }> };
+type Task = { operator: RawOfficialTrip["operator"]; url: string; route?:string;request?:TariffCheck["request"];run: () => Promise<{ source: Awaited<ReturnType<typeof readOfficialSource>>; trips: RawOfficialTrip[]; review?: string[] }> };
 export async function collectDailyTariffs(previous?: TariffFeed | null): Promise<TariffFeed> {
   const date = getIstanbulParts().dateStr;
   const trips: RawOfficialTrip[] = [], checks: TariffCheck[] = [], review: TariffFeed["review"] = [];
@@ -68,7 +68,8 @@ export async function collectDailyTariffs(previous?: TariffFeed | null): Promise
       return {source,trips:records,review:parsed.rows.some(r=>r.starred)&&!starDays?["Yıldızlı sefer günleri doğrulanamadı; bu satırlar yayımlanmadı."]:[]};
     }});
   }
-  for (const def of catalog.turyol) tasks.push({operator:"Turyol",url:"https://www.turyol.com/Home/Tarifeler",run:async()=>{
+  for (const def of catalog.turyol) tasks.push({operator:"Turyol",url:"https://www.turyol.com/Home/Tarifeler",route:def.origin+" → "+def.destination,
+    request:{method:"POST",parameters:{MainHatTuruId:def.mainHatTuruId,TarifeKalkisId:def.kalkisVal,TarifeVarisId:def.varisId}},run:async()=>{
     const url="https://www.turyol.com/Home/Tarifeler";
     const source=await readOfficialSource(url,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({MainHatTuruId:def.mainHatTuruId,TarifeKalkisId:def.kalkisVal,TarifeVarisId:def.varisId})});
     const parsed=parseTuryolTarifeHtml(source.text);
@@ -103,7 +104,7 @@ export async function collectDailyTariffs(previous?: TariffFeed | null): Promise
     ["Kabataş","Mudanya","78c36df0-b308-e211-9b8d-a526e1ea2306","77c36df0-b308-e211-9b8d-a526e1ea2306"],
   ]) {
     const url="https://budo.burulas.com.tr/tr/Budo/GetSeferSaatleri";
-    tasks.push({operator:"BUDO",url,run:async()=>{
+    tasks.push({operator:"BUDO",url,route:origin+" → "+destination,request:{method:"POST",parameters:{Nereden:from,Nereye:to}},run:async()=>{
       const source=await readOfficialSource(url,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({Nereden:from,Nereye:to})});
       return {source,trips:parseBudoVoyages(JSON.parse(source.text),origin,destination,url,source.checkedAt)};
     }});
@@ -133,10 +134,10 @@ export async function collectDailyTariffs(previous?: TariffFeed | null): Promise
   await Promise.all([0,1,2].map(async()=>{while(index<tasks.length){const task=tasks[index++];const attemptedAt=new Date().toISOString();try{
     const result=await task.run(); if(!result.trips.length)throw new Error("Saat/gün/yön tablosu doğrulanamadı; HTTP erişimi yeterli değildir");
     trips.push(...result.trips.map(r=>({...r,sourceContentHash:result.source.hash})));
-    checks.push({operator:task.operator,sourceUrl:task.url,checkedAt:result.source.checkedAt,lastSuccessfulUpdate:result.source.checkedAt,status:"VERIFIED",recordCount:result.trips.length,contentHash:result.source.hash,
-      previousHash:previous?.checks.find(c=>c.operator===task.operator&&c.sourceUrl===task.url)?.contentHash});
+    checks.push({operator:task.operator,sourceUrl:task.url,route:task.route,request:task.request,checkedAt:result.source.checkedAt,lastSuccessfulUpdate:result.source.checkedAt,status:"VERIFIED",recordCount:result.trips.length,contentHash:result.source.hash,
+      previousHash:previous?.checks.find(c=>c.operator===task.operator&&c.sourceUrl===task.url&&c.route===task.route)?.contentHash});
     for(const reason of result.review??[])addReview(task.operator,task.url,reason,result.source.checkedAt);
-  }catch(e){const old=previous?.checks.find(c=>c.operator===task.operator&&c.sourceUrl===task.url);checks.push({operator:task.operator,sourceUrl:task.url,checkedAt:attemptedAt,lastSuccessfulUpdate:old?.lastSuccessfulUpdate,status:"FAILED",recordCount:0,note:e instanceof Error?e.message:String(e)});addReview(task.operator,task.url,String(e),attemptedAt);}}}));
+  }catch(e){const old=previous?.checks.find(c=>c.operator===task.operator&&c.sourceUrl===task.url&&c.route===task.route);checks.push({operator:task.operator,sourceUrl:task.url,route:task.route,request:task.request,checkedAt:attemptedAt,lastSuccessfulUpdate:old?.lastSuccessfulUpdate,status:"FAILED",recordCount:0,note:e instanceof Error?e.message:String(e)});addReview(task.operator,task.url,(task.route?task.route+": ":"")+String(e),attemptedAt);}}}));
   addReview("BUDO","https://budo.burulas.com.tr/tr/Budo/VoyageTime","Resmî terminal seçicisinde İhlas/Armutlu bulundu; yeni yönler yönetici onayı ve tarihli sorgu doğrulaması bekliyor.",new Date().toISOString());
   return {schemaVersion:1,generatedAt:new Date().toISOString(),managedOperators:catalog.operators.map(o=>o.brand),trips,checks,review};
 }
