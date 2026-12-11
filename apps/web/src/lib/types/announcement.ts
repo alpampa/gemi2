@@ -3,7 +3,7 @@
  */
 
 /** Duyuru tipi */
-export type AnnouncementType = "CANCELLATION" | "CANCELLED_TRIPS" | "SCHEDULE_CHANGE" | "INFO" | "EXTRA_SERVICE" | "WEATHER";
+export type AnnouncementType = "CANCELLATION" | "CANCELLED_TRIPS" | "SCHEDULE_CHANGE" | "INFO" | "EXTRA_SERVICE" | "WEATHER" | "RESUMED_SERVICE";
 
 export interface OperatorAnnouncement {
   id: string;
@@ -43,6 +43,12 @@ export interface OperatorAnnouncement {
   sourceUrl: string;
   /** Canlı çekimde görülen flag (uydurma değil, kaynaktan geliyor) */
   sourceVerified: boolean;
+  /** Gerçek okuma anı. Yayın tarihi yerine kullanılamaz. */
+  checkedAt?: string;
+  /** Tek olay altında birleştirilen resmî kanıt bağlantıları. */
+  evidenceUrls?: string[];
+  /** Doğrulanmış güzergâh eşleştirmesinin kategorileri. Boşsa inceleme gerekir. */
+  categories?: ("ADALAR" | "BOGAZ" | "DIS_HATLAR")[];
 }
 
 /** Duyuru → sefer eşleştirme sonucu (uygulamaya işlenir) */

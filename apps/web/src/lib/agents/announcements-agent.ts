@@ -14,6 +14,32 @@ import { isAnnouncementCurrent, extractTrDate } from "@/lib/utils/announcement-f
 import { dateKeyToDayIndex, parseTrDateKey, toTrDate } from "@/lib/utils/istanbul-date";
 import { OPERATOR_REGISTRY } from "@/lib/data/operator-registry";
 import type { OperatorAnnouncement, AnnouncementsSnapshot } from "@/lib/types/announcement";
+import { load } from "cheerio";
+import { classifyOperationalEffect } from "@/lib/utils/operational-effect";
+import { contentKey } from "@/lib/agents/operational-events";
+
+/** 11.12.2026'da görülen resmî BUDO .lostItem blokları. Tarih tahmin edilmez. */
+export function parseBudoAnnouncements(html: string, sourceUrl = "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages"): OperatorAnnouncement[] {
+  const $ = load(html);
+  const entries: OperatorAnnouncement[] = [];
+  $(".specialOffer .lostItem").each((_, el) => {
+    const blocks = ($(el).html() ?? "").split(/<hr\b[^>]*>/i);
+    for (const block of blocks) {
+      const fragment = load(block);
+      const title = fragment("h3").text().trim() || "BUDO sefer duyurusu";
+      fragment("h3,script,style").remove();
+      const body = fragment.root().text().replace(/\s+/g, " ").trim();
+      const publishedAt = extractTrDate(body) ?? parseTrLongDate(body);
+      if (!publishedAt || !body || /İptal Sefer Bulunamadı/i.test(body)) continue;
+      // İçerik özeti kimliktir; aynı kaynak metni her turda yeni kayıt olmaz.
+      const id = `budo-${publishedAt}-${contentKey(body)}`;
+      entries.push({ id, operator: "BUDO", title, body,
+        type: classifyAnnouncement(`${title} ${body}`), publishedAt,
+        publishedAtSource: "SOURCE", sourceUrl, sourceVerified: true });
+    }
+  });
+  return entries;
+}
 
 /** Türkçe slug → okunur başlık (yalnızca resmi URL'den, uydurma değil) */
 function slugToTitle(slug: string): string {
@@ -547,6 +573,11 @@ export function parseIdoAnnouncements(
 /* ------------------------------------------------------------------ */
 
 export function classifyAnnouncement(title: string): OperatorAnnouncement["type"] {
+  const effect = classifyOperationalEffect(title);
+  if (effect === "RESUMED_SERVICE") return "RESUMED_SERVICE";
+  if (effect === "INFORMATION_ONLY") return "INFO";
+  if (effect === "STOP_SKIP" || effect === "SERVICE_SUSPENSION" || effect === "FULL_TRIP" || effect === "TIME_RANGE" || effect === "ROUTE") return "CANCELLED_TRIPS";
+  if (effect === "ROUTE_CHANGE") return "SCHEDULE_CHANGE";
   const t = title.toLocaleLowerCase("tr-TR");
   if (t.includes("iptal")) return "CANCELLED_TRIPS";
   if (t.includes("ek sefer") || t.includes("ilave sefer")) return "EXTRA_SERVICE";
@@ -748,6 +779,23 @@ function maviMarmaraStaleReason(
 }
 
 export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
+  {
+    operator: "BUDO", url: "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
+    channels: [
+      {
+        label: "resmî iptal seferler sayfası", url: "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
+        parser: (html) => parseBudoAnnouncements(html),
+        validate: (html) => { const $ = load(html); return $(".headerTitle").text().includes("İptal Seferler") && $(".specialOffer .lostItem").length > 0; },
+        emptyIsUnverified: true,
+        emptyReason: (html) => /İptal Sefer Bulunamadı/i.test(load(html)(".specialOffer .lostItem").text()) ? undefined : "İptal sayfasında tarihli metin çıkarılamadı; görsel veya yeni biçim insan incelemesi gerektiriyor.",
+      },
+      {
+        label: "resmî duyuru arşivi", url: "https://budo.burulas.com.tr/tr/Budo/AllAnnouncements",
+        parser: (html) => parseBudoAnnouncements(html, "https://budo.burulas.com.tr/tr/Budo/AllAnnouncements"),
+        validate: (html) => { const $ = load(html); return $(".headerTitle").text().includes("Tüm Duyurular") && $(".specialOffer .lostItem").length > 0; },
+      },
+    ],
+  },
   {
     operator: "Şehir Hatları",
     url: "https://sehirhatlari.istanbul/tr/iptal-seferler",
@@ -963,6 +1011,8 @@ async function enrichCancellationBodies(
 }
 
 export interface OperatorScanReport {
+  /** Bir kanal okunabildi fakat diğer kanallarda açık var. Boş sonuç güvenli değildir. */
+  partial?: boolean;
   operator: string;
   status: "SCANNED" | "NO_SOURCE" | "FAILED";
   url?: string;
@@ -1038,8 +1088,11 @@ export async function scrapeAllAnnouncements(options?: {
           const note = channel.statusNote?.(text, nowMs);
           if (note) channelNotes.push(note);
           for (const a of parsed) {
-            if (seen.has(a.id)) continue;
-            seen.add(a.id);
+            a.checkedAt = new Date(nowMs).toISOString();
+            a.evidenceUrls = [a.sourceUrl, channel.url].filter((url, i, urls) => urls.indexOf(url) === i);
+            const evidenceKey = [a.id,a.sourceUrl,a.title,a.body ?? ""].join("|");
+            if (seen.has(evidenceKey)) continue;
+            seen.add(evidenceKey);
             announcements.push(a);
           }
           /**
@@ -1120,6 +1173,8 @@ export async function scrapeAllAnnouncements(options?: {
       coverage.push({
         operator: source.operator,
         status: "SCANNED",
+        checkedAt: new Date(nowMs).toISOString(),
+        partial: channelErrors.length > 0,
         url: source.url,
         announcementCount: announcements.length,
         latencyMs: latencies.get(source.operator),

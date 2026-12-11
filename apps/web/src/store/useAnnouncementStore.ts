@@ -3,6 +3,7 @@ import type { OperatorAnnouncement, TripDisruption } from "@/lib/types/announcem
 import type { ChangeEvent, OperatorHealth } from "@/lib/agents/monitor-types";
 
 export interface OperatorCoverageItem {
+  partial?: boolean;
   operator: string;
   status: "SCANNED" | "FAILED" | "NO_SOURCE";
   url?: string;

@@ -74,7 +74,7 @@ export function OperatorCancellationRows({
           )}
           {coverageOverview && (
             <span className="ml-auto text-[10px] font-medium text-rose-800/80 dark:text-rose-200/80 whitespace-nowrap">
-              {coverageOverview.normalCount} normal
+              {coverageOverview.normalCount} kaynak okundu
               {coverageOverview.noSourceCount > 0 ? ` · ${coverageOverview.noSourceCount} kaynak yok` : ""}
             </span>
           )}
@@ -85,7 +85,7 @@ export function OperatorCancellationRows({
             const record = getOperatorRecord(row.operator);
             const href = record ? operatorDetailHref(row.operator) : null;
             const isUnverified = row.status === "UNVERIFIED_ONLY";
-            const checked = checkedAtLabel(row.source?.checkedAt);
+            const checked = checkedAtLabel(row.checkedAt ?? row.source?.checkedAt);
 
             const body = (
               <div className="flex items-stretch min-w-0">
@@ -103,7 +103,7 @@ export function OperatorCancellationRows({
                   </span>
                 </span>
 
-                <span className="min-w-0 flex-1 flex items-center px-2.5 py-1.5">
+                <span className="min-w-0 flex-1 flex flex-col justify-center px-2.5 py-1.5">
                   {isUnverified ? (
                     <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-200 min-w-0">
                       <Clock size={11} className="shrink-0" aria-hidden />
@@ -133,6 +133,8 @@ export function OperatorCancellationRows({
                       ))}
                     </MarqueeTicker>
                   )}
+                  {!isUnverified && checked && <span className="text-[10px] text-slate-500 dark:text-slate-400">Son doğrulama {checked}</span>}
+                  {!isUnverified && row.source && <span className="text-[10px] text-amber-700 dark:text-amber-300">Bazı kaynaklar doğrulanamadı</span>}
                 </span>
 
                 {href && (

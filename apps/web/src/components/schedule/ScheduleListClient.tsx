@@ -50,7 +50,7 @@ import { useOfflineSync } from "@/hooks/useOfflineSync";
 import { useTransitClock } from "@/hooks/useTransitClock";
 import { useUrlSearchParams } from "@/hooks/useUrlSearchParams";
 import { useHydrated } from "@/hooks/useHydrated";
-import { useLocalStorageValue } from "@/hooks/useLocalStorageValue";
+import { writeLocalStorageValue, removeLocalStorageValue, useLocalStorageValue } from "@/hooks/useLocalStorageValue";
 import { LiveTripTrackerBar } from "@/components/schedule/LiveTripTrackerBar";
 import { IslandHopPickerModal } from "@/components/schedule/IslandHopPickerModal";
 import { PIER_GEO_COORDINATES, calculateDistanceKm, isIslandRoute } from "@/lib/data/piers";
@@ -769,10 +769,26 @@ export function ScheduleListClient({
    *  - doğrulanmış iptal duyuruları (uğrak / hat maddeleri),
    *  - doğrulanamayan kaynaklar ("iptal yok" denmesin).
    */
+  const savedNoticeScope = useLocalStorageValue("gemi2:notice-scope");
+  const noticeScope = savedNoticeScope === "ALL" || savedNoticeScope === "FAVORITES" ? savedNoticeScope : "CURRENT";
+  const favoriteNoticeCategories = useMemo(() => {
+    const matched = effectiveSchedules.filter(s => favorites.some(f => f.replace(/➔/g,"→") === s.origin+" → "+s.destination));
+    return (["ADALAR","BOGAZ","DIS_HATLAR"] as const).filter(c => matched.some(s => tripMatchesCategory(s,c)));
+  }, [favorites,effectiveSchedules]);
+  const hasCurrentSearch = selectedOrigin !== "ALL" || selectedDestination !== "ALL";
+  const { relevantAnnouncements, relevantCoverage } = useMemo(() => {
+    const noticeCategories: TripCategoryFilter[] = noticeScope === "ALL" ? ["ALL"] :
+    noticeScope === "FAVORITES" && !hasCurrentSearch && favoriteNoticeCategories.length ? favoriteNoticeCategories : [selectedCategory];
+    const relevantAnnouncements = announcements.filter(a => noticeCategories.some(c => announcementMatchesCategory(a,c)));
+    const relevantCoverage = coverage.filter(c => {
+    const op = getOperatorRecord(c.operator);
+    return noticeCategories.includes("ALL") || !op || op.category === "HEPSI" ||
+      noticeCategories.some(category => category !== "ALL" && (op.category === category || op.alsoCategories?.includes(category)));
+  });
+    return { relevantAnnouncements, relevantCoverage };
+  }, [noticeScope,hasCurrentSearch,favoriteNoticeCategories,selectedCategory,announcements,coverage]);
   const cancellationRows = useMemo(() => {
-    const categoryAnnouncements = announcements.filter((a) =>
-      announcementMatchesCategory(a, selectedCategory)
-    );
+    const categoryAnnouncements = relevantAnnouncements;
     return buildOperatorCancellationRows({
       announcements: categoryAnnouncements,
       cancelledTrips: cancelledTrips.map(({ schedule, dyn }) => ({
@@ -782,9 +798,9 @@ export function ScheduleListClient({
         destination: schedule.destination,
         operator: schedule.operator,
       })),
-      unverified: selectUnverifiedSources(coverage),
+      unverified: selectUnverifiedSources(relevantCoverage),
     });
-  }, [announcements, cancelledTrips, coverage, selectedCategory]);
+  }, [relevantAnnouncements, cancelledTrips, relevantCoverage]);
 
   const coverageOverview = useMemo(() => {
     const cancelledOps = new Set(
@@ -810,7 +826,7 @@ export function ScheduleListClient({
       <AlarmManager schedules={dayFilteredSchedules} />
 
       {/* CANLI FIRMA DUYURU BANDI — seçili kategoriye göre filtrelenir (Dış Hatlar Adalar'a sızmaz) */}
-      <AnnouncementBanner announcements={announcements} category={selectedCategory} />
+      <AnnouncementBanner announcements={relevantAnnouncements} category="ALL" />
 
       {/* ÇEVRİMDIŞI PWA GÖSTERGESİ — Yalnızca gerçek çevrimdışı durumda tek satır olarak görünür */}
       {!isOnline && (
@@ -1248,6 +1264,14 @@ export function ScheduleListClient({
       )}
 
       {/* İPTAL SEFERLER ŞERİDİ — tam genişlik, tek bakışta okunur */}
+      <div className="px-3 sm:px-4 pt-2 flex flex-wrap items-center gap-2 text-xs">
+        <label className="font-semibold" htmlFor="notice-scope">Duyuru kapsamı</label>
+        <select id="notice-scope" value={noticeScope} onChange={e => writeLocalStorageValue("gemi2:notice-scope",e.target.value)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-2 text-slate-900 dark:bg-slate-900 dark:text-white dark:border-slate-700">
+          <option value="CURRENT">Seçili hat</option><option value="ALL">Tüm hatlar</option><option value="FAVORITES">Favori hatlarım</option>
+        </select>
+        {noticeScope === "FAVORITES" && <span className="text-slate-500">{hasCurrentSearch ? "Geçerli aramanız öncelikli." : !favoriteNoticeCategories.length ? "Doğrulanmış favori güzergâh yok; seçili hat gösteriliyor." : "Yalnızca açıkça kaydettiğiniz favoriler kullanılır."}</span>}
+        {savedNoticeScope && <button type="button" className="min-h-11 px-2 underline" onClick={() => removeLocalStorageValue("gemi2:notice-scope")}>Tercihi sıfırla</button>}
+      </div>
       <OperatorCancellationRows
         rows={cancellationRows}
         coverageOverview={coverageOverview}

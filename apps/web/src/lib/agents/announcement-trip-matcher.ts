@@ -9,6 +9,12 @@
  * resmi duyuruya bağlar. Eşleşme yoksa boş dizi döner (uydurma yok).
  */
 
+import { hasAnnouncementEvidence } from "@/lib/utils/announcement-evidence";
+import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
+import { classifyOperationalEffect, isWholeTripCancellation, operationalText } from "@/lib/utils/operational-effect";
+import { hasTariffEvidence } from "@/lib/agents/timetable-engine";
+import { resolveTripFreshness } from "@/lib/utils/data-freshness";
+import type { RawOfficialTrip } from "@/lib/data/official-schedules";
 import { OFFICIAL_SCHEDULES_DATA } from "@/lib/data/official-schedules";
 import { normalizePierName } from "@/lib/agents/scraper-agent";
 import type {
@@ -33,7 +39,7 @@ const ISLAND_PIERS = ["heybeliada", "buyukada", "burgazada", "kinaliada", "adala
 /** Sefer Adalar hattında mı? (uğrak/origin/destination veya kategori) */
 function isIslandTrip(trip: (typeof OFFICIAL_SCHEDULES_DATA)[number]): boolean {
   if (trip.category === "ADALAR") return true;
-  return [trip.origin, ...(trip.stops?.map((s) => s.name) ?? []), trip.destination]
+  return [trip.origin, ...(!trip.stopsUnverified ? trip.stops?.map((s) => s.name) ?? [] : []), trip.destination]
     .map(normalizePierName)
     .some((t) => ISLAND_PIERS.includes(t));
 }
@@ -68,7 +74,7 @@ export function extractCancelledRouteChains(body?: string): string[][] {
 
 /** Seferin iskele imzası: kalkış + uğraklar + varış (normalize) */
 function tripSignatureTokens(trip: (typeof OFFICIAL_SCHEDULES_DATA)[number]): string[] {
-  return [trip.origin, ...(trip.stops?.map((s) => s.name) ?? []), trip.destination]
+  return [trip.origin, ...(!trip.stopsUnverified ? trip.stops?.map((s) => s.name) ?? [] : []), trip.destination]
     .map((n) => normalizePierName(n))
     .filter((n) => n.length >= 3);
 }
@@ -87,11 +93,15 @@ function tripMatchesCancelledChain(
 ): boolean {
   const sig = tripSignatureTokens(trip);
   if (sig.length < 2 || chain.length < 2) return false;
-  if (sig.every((t) => chain.includes(t))) return true;
+  const ordered = (part:string[],whole:string[]) => {
+    let position=-1;
+    return part.every(token => { position=whole.indexOf(token,position+1); return position>=0; });
+  };
+  if (ordered(sig,chain) || ordered(sig,[...chain].reverse())) return true;
   if (chain.every((t) => sig.includes(t))) {
     const forward = chain[0] === sig[0] && chain[chain.length - 1] === sig[sig.length - 1];
     const reverse = chain[0] === sig[sig.length - 1] && chain[chain.length - 1] === sig[0];
-    if (forward || reverse) return true;
+    if ((forward && ordered(chain,sig)) || (reverse && ordered([...chain].reverse(),sig))) return true;
   }
   return false;
 }
@@ -145,148 +155,72 @@ function inferKind(type: OperatorAnnouncement["type"]): DisruptionKind {
  *  - saat geçiyorsa yakın saatli kayıtlar önceliklidir (mahalle eşleştirme)
  */
 export function matchAnnouncementToTrips(
-  announcement: OperatorAnnouncement
+  announcement: OperatorAnnouncement,
+  options: { nowMs?: number; trips?: readonly RawOfficialTrip[] } = {},
 ): TripDisruption[] {
+  const nowMs = options.nowMs ?? Date.now();
+  if (!hasAnnouncementEvidence(announcement) || !isAnnouncementCurrent(announcement, nowMs)) return [];
   const kind = inferKind(announcement.type);
-  const piers = pierMentions(announcement);
+  const rawText = [announcement.title, announcement.body].filter(Boolean).join(" ");
+  const text = operationalText(rawText);
+  const effect = classifyOperationalEffect(rawText);
+  // Uğrak, rota değişikliği, yeniden başlama ve karışık açıklamalar bütün
+  // seferi iptal etmez. Kaynak duyurusu detay ekranında aynen korunur.
+  if (kind === "CANCELLED" && !isWholeTripCancellation(effect)) return [];
+  if (effect === "RESUMED_SERVICE" || effect === "INFORMATION_ONLY") return [];
+  const candidates = (options.trips ?? OFFICIAL_SCHEDULES_DATA).filter(trip =>
+    trip.operator === announcement.operator && hasTariffEvidence(trip, nowMs) &&
+    !resolveTripFreshness(trip.verifiedAt, nowMs).isExpired);
+  const piers = pierMentions(announcement).filter(p => !isRegionToken(p));
   const times = timeMentions(announcement);
-  const opName = announcement.operator;
-  // KULLANICI KURALI: resmî metin "adalar seferlerimiz ... iptal edilmiştir"
-  // diyorsa TÜM Adalar seferleri kesin iptaldir (başlık yalnızca rotayı verir).
-  const fullText = normalizePierName(
-    `${announcement.title ?? ""} ${announcement.body ?? ""}`
-  );
-  const explicitAdalarCancel =
-    fullText.includes("adalar") && fullText.includes("iptal");
-
-  const candidates = OFFICIAL_SCHEDULES_DATA.filter((trip) => trip.operator === opName);
-
-  if (candidates.length === 0) return [];
-
-  // ÖNCELİK: "İptal Seferler:" hat listesi varsa yalnızca hat bazlı eşleştir.
-  // (Sefer saatleri/iskeleleri tek tek sayılmadan TÜM hat iptal edilir; iskele
-  // sezgisi bu duyurularda fazla geniş eşleşir.)
-  if (announcement.type === "CANCELLATION" || announcement.type === "CANCELLED_TRIPS") {
-    const chains = extractCancelledRouteChains(announcement.body);
-    if (chains.length > 0) {
-      return candidates
-        .filter((trip) => chains.some((chain) => tripMatchesCancelledChain(trip, chain)))
-        .map((trip) => ({
-          operator: opName,
-          tripId: trip.id,
-          kind,
-          announcementTitle: announcement.title,
-          announcementId: announcement.id,
-          reason: announcement.body,
-          confidence: "CONFIRMED" as const,
-        }));
+  const chains = extractCancelledRouteChains(announcement.body);
+  const partial = /bazi|bir kisim|belirli sefer/.test(text);
+  const wholeAdalar = /ada(?:lar)? sefer(?:lerimiz|leri|ler).*?(?:iptal|durdur|yapilmayacak)/.test(text) && !partial;
+  const bothDirections = /karsilikli|her iki yon|gidis.*donus/.test(text);
+  const minute = (s: string) => Number(s.slice(0,2))*60 + Number(s.slice(3,5));
+  const timeMatches = (departure: string): boolean => {
+    if (!times.length) return true;
+    const dep = minute(departure);
+    if (effect === "TIME_RANGE" && times.length === 2) {
+      const [from,to] = times.map(minute);
+      return from <= to ? dep >= from && dep <= to : dep >= from || dep <= to;
     }
-  }
-
-  // Hiç iskele bilgisi yoksa genel duyuru: seferleri işaretlemek spekülatiftir → boş
-  if (piers.length === 0) return [];
-
-  /**
-   * Bölge adı ("Boğaz", "Haliç", "Adalar") tek başına sefer iptali kanıtı
-   * değildir. Somut iskele yoksa yalnızca "Adalar seferleri iptal" gibi açık
-   * bir metin varsa Adalar hattı kesin iptal sayılır; aksi hâlde eşleşme yok.
-   *
-   * İPTAL DIŞI duyurularda (ek sefer, tarife değişikliği) bölge adı hâlâ
-   * hattı belirtir: "Adalar Ek Seferi" gibi bir başlıkta somut iskele
-   * beklemek eşleşmeyi tamamen kaybettirir. Bu durumda eşleşme üretilir ama
-   * KESİN sayılmaz (confidence = UNCERTAIN); yalnızca açık "adalar ... iptal"
-   * metni varken kesinleşir.
-   */
-  const isCancellation = kind === "CANCELLED";
-  const concretePiers = piers.filter((p) => !isRegionToken(p));
-  if (concretePiers.length === 0) {
-    if (isCancellation && !explicitAdalarCancel) return [];
-    const broadAda = piers.some((p) => normalizePierName(p) === "adalar");
-    const broadHalic = piers.some((p) => normalizePierName(p) === "halic");
-    return candidates
-      .filter((trip) => {
-        if (broadAda && isIslandTrip(trip)) return true;
-        if (broadHalic && normalizePierName(trip.lineName ?? "").includes("halic")) {
-          return true;
-        }
-        return false;
-      })
-      .map((trip) => ({
-        operator: opName,
-        tripId: trip.id,
-        kind,
-        announcementTitle: announcement.title,
-        announcementId: announcement.id,
-        reason: announcement.body,
-        confidence:
-          explicitAdalarCancel && isIslandTrip(trip)
-            ? ("CONFIRMED" as const)
-            : ("UNCERTAIN" as const),
-      }));
-  }
-
-  const tripsOnPier: { trip: (typeof candidates)[0]; score: number }[] = [];
-
-  for (const trip of candidates) {
-    const routeText = normalizePierName(`${trip.origin}|${trip.destination}|${trip.lineName ?? ""}`);
-    let score = 0;
-    for (const p of concretePiers) {
-      const pn = normalizePierName(p);
-      if (routeText.includes(pn)) score += 2;
-    }
-    if (trip.lineName && normalizePierName(trip.lineName).includes("halic") && piers.some((p) => normalizePierName(p) === "halic")) {
-      score += 2;
-    }
-    if (score > 0) {
-      tripsOnPier.push({ trip, score });
-    }
-  }
-
-  if (tripsOnPier.length === 0) return [];
-
-  // Saat varsa: en yakın saatli kayıtları önceliklendir (spekülatif geniş eşleşmeyi daralt)
-  if (times.length > 0) {
-    for (const item of tripsOnPier) {
-      const dep = item.trip.departureTime;
-      const depMin = parseInt(dep.slice(0, 2), 10) * 60 + parseInt(dep.slice(3, 5), 10);
-      let minGap = Infinity;
-      for (const t of times) {
-        const tMin = parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3, 5), 10);
-        minGap = Math.min(minGap, Math.abs(depMin - tMin));
-      }
-      // Saat farkı ≤ 60 dk altındaysa skor artır
-      if (minGap <= 60) item.score += 3;
-    }
-  }
-
-  tripsOnPier.sort((a, b) => b.score - a.score);
-  const matched = tripsOnPier.slice(0, tripsOnPier.length); // tüm skorlu kayıtları işaretle
-
-  return matched.map(({ trip }) => ({
-    operator: opName,
-    tripId: trip.id,
-    kind,
-    announcementTitle: announcement.title,
-    announcementId: announcement.id,
-    reason: announcement.body,
-    // İskele/saat sezgisiyle kurulan bağ KESİN değildir: yolcuya "iptal"
-    // diye sunulmadan önce belirsiz olarak işaretlenir (yanlış iptal önleme).
-    // İSTİSNA: resmî metin Adalar seferlerinin tamamını açıkça iptal ediyorsa
-    // Adalar hattındaki eşleşmeler kesindir.
-    confidence:
-      explicitAdalarCancel && isIslandTrip(trip)
-        ? ("CONFIRMED" as const)
-        : ("UNCERTAIN" as const),
-  }));
+    if (times.length === 1 && /itibaren/.test(text)) return dep >= minute(times[0]);
+    return times.includes(departure);
+  };
+  return candidates.flatMap(trip => {
+    if (!timeMatches(trip.departureTime)) return [];
+    const chainMatch = chains.some(chain => tripMatchesCancelledChain(trip, chain));
+    if (chains.length && !chainMatch) return [];
+    const route = tripSignatureTokens(trip);
+    const mentioned = piers.map(normalizePierName);
+    const endpoints = mentioned.includes(normalizePierName(trip.origin)) && mentioned.includes(normalizePierName(trip.destination));
+    const directionText = normalizePierName(announcement.body || announcement.title);
+    const fromPos = directionText.indexOf(normalizePierName(trip.origin));
+    const toPos = directionText.indexOf(normalizePierName(trip.destination));
+    const forward = fromPos >= 0 && toPos > fromPos;
+    const ada = wholeAdalar && isIslandTrip(trip);
+    const exactRoute = endpoints && (forward || bothDirections);
+    if (!chainMatch && !exactRoute && !ada && !mentioned.some(p => route.includes(p))) return [];
+    // Saatli bir tablo başka satırın saatini/iskelesini taşıyabilir. Birden
+    // fazla güzergâhlı serbest metin güvenle satırlara ayrılmadan kesinleşmez.
+    const mixedRoutes = mentioned.length > 2 && times.length > 0 && !chainMatch;
+    const confirmed = !partial && !mixedRoutes && (chainMatch || exactRoute || ada);
+    return [{ operator: announcement.operator, tripId: trip.id, kind,
+      announcementTitle: announcement.title, announcementId: announcement.id,
+      reason: announcement.body, validDate: announcement.publishedAt,
+      confidence: confirmed ? "CONFIRMED" as const : "UNCERTAIN" as const }];
+  });
 }
 
 /** Duyuru kümesini tek geçişte eşleştirir */
 export function matchAnnouncementsToTrips(
-  announcements: OperatorAnnouncement[]
+  announcements: OperatorAnnouncement[],
+  options: { nowMs?: number; trips?: readonly RawOfficialTrip[] } = {},
 ): TripDisruption[] {
   const result: TripDisruption[] = [];
   for (const a of announcements) {
-    result.push(...matchAnnouncementToTrips(a));
+    result.push(...matchAnnouncementToTrips(a, options));
   }
   return result;
 }

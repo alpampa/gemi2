@@ -27,6 +27,7 @@ const TYPE_META: Record<
   SCHEDULE_CHANGE: { label: "TARİFE", tone: "notice" },
   INFO: { label: "DUYURU", tone: "info" },
   WEATHER: { label: "HAVA", tone: "info" },
+  RESUMED_SERVICE: { label: "YENİDEN BAŞLADI", tone: "info" },
 };
 
 /**

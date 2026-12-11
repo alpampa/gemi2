@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+const SourceMonitorPanel = dynamic(() => import("@/components/admin/SourceMonitorPanel").then(m => m.SourceMonitorPanel));
 import {
   ShieldCheck,
   Activity,
@@ -74,7 +76,7 @@ interface AuditSummary {
 }
 
 export default function AdminDashboard() {
-  const [adminTab, setAdminTab] = useState<"TELEMETRY" | "ADS" | "AUDIT">("TELEMETRY");
+  const [adminTab, setAdminTab] = useState<"TELEMETRY" | "ADS" | "AUDIT" | "SOURCES">("TELEMETRY");
   const [auditData, setAuditData] = useState<AuditSummary | null>(null);
   const [telemetryData, setTelemetryData] = useState<DailyAnalyticsSummary | null>(null);
   const [adsAdminData, setAdsAdminData] = useState<AdsAdminResponse | null>(null);
@@ -459,7 +461,10 @@ export default function AdminDashboard() {
           <ShieldCheck size={15} />
           <span>🛡️ Otonom Kendini Onarma & Denetim</span>
         </button>
+        <button type="button" onClick={() => setAdminTab("SOURCES")} className="min-h-11 px-4 py-2 rounded-xl text-xs font-bold border border-slate-600">Kaynak ve iptal izleme</button>
       </div>
+
+      {adminTab === "SOURCES" && <SourceMonitorPanel adminKey={adminKey} />}
 
       {/* ============================================================== */}
       {/* SEKME 1: CANLI YOLCU & TELEMETRİ İSTATİSTİKLERİ                 */}

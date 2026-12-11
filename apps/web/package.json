@@ -18,7 +18,9 @@
     "report:announcements": "node scripts/report-announcement-coverage.mjs",
     "collect:announcements": "node scripts/collect-announcements.mjs",
     "audit:mobile": "node scripts/mobile-audit.mjs",
-    "audit:daemon": "node scripts/audit-daemon.mjs"
+    "audit:daemon": "node scripts/audit-daemon.mjs",
+    "inspect:sources": "node --use-system-ca scripts/inspect-announcement-sources.mjs",
+    "monitor:announcements": "node --use-system-ca scripts/monitor-announcements.mjs"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.22",

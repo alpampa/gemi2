@@ -1,3 +1,4 @@
+import { syntheticTariff } from "./helpers/synthetic-tariff";
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -124,7 +125,7 @@ describe("Şehir Hatları YENİ iptal formatı (17.10.2026 fixture — gerçek s
     // varsayılan aşılıyor ve test YANLIŞ ALARM veriyor (tek başına ~7 sn).
     // Süre artırmak doğrulamayı zayıflatmaz.
     const statusItem = parseSehirHatlariAnnouncements(html, ON_17_OCT)[0];
-    const disruptions = matchAnnouncementToTrips(statusItem);
+    const disruptions = matchAnnouncementToTrips(statusItem, { nowMs:ON_17_OCT, trips:syntheticTariff(ON_17_OCT) });
     expect(disruptions.length).toBeGreaterThan(20);
     expect(disruptions.every((d) => d.kind === "CANCELLED")).toBe(true);
     expect(disruptions.every((d) => d.operator === "Şehir Hatları")).toBe(true);
@@ -211,7 +212,7 @@ describe("Mavi Marmara duyuru ajanı (durum.mavimarmara.net feed.json fixture)",
 
   it("eşleştirici MM iptallerini MM seferlerine bağlar (uydurma yok)", () => {
     const anns = parseMaviMarmaraStatusFeed(feed, ON_16_OCT);
-    const disruptions = matchAnnouncementToTrips(anns[0]);
+    const disruptions = matchAnnouncementToTrips(anns[0], { nowMs:ON_16_OCT, trips:syntheticTariff(ON_16_OCT) });
     expect(disruptions.length).toBeGreaterThan(0);
     expect(disruptions.every((d) => d.operator === "Mavi Marmara")).toBe(true);
     // Kabataş-Büyükada hattı veri setinde gerçek MM seferleriyle eşleşmeli
@@ -309,7 +310,7 @@ describe("Turyol duyuru ajanı (ana sayfa aktif popup fixture)", () => {
 
   it("eşleştirici YALNIZCA Turyol ADALAR seferlerini işaretler (Boğaz hattı etkilenmez)", () => {
     const anns = parseTuryolAnnouncements(html, ON_18_OCT);
-    const disruptions = matchAnnouncementToTrips(anns[0]);
+    const disruptions = matchAnnouncementToTrips(anns[0], { nowMs:ON_18_OCT, trips:syntheticTariff(ON_18_OCT) });
     const turyolAdaTrips = OFFICIAL_SCHEDULES_DATA.filter(
       (t) => t.operator === "Turyol" && t.category === "ADALAR"
     );
@@ -472,6 +473,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
       if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
+      if (url.includes("budo.burulas.com.tr")) return new Response(`<div class="headerTitle">${url.includes("AllAnnouncements") ? "Tüm Duyurular" : "İptal Seferler"}</div><div class="specialOffer"><div class="lostItem">İptal Sefer Bulunamadı</div></div>`, {status:200});
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -481,6 +483,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       });
       expect(failures).toHaveLength(0);
       expect(snapshots.map((s) => s.operator).sort()).toEqual([
+        "BUDO",
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",
@@ -492,6 +495,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
         .map((c) => c.operator)
         .sort();
       expect(scanned).toEqual([
+        "BUDO",
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",
@@ -612,6 +616,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
       if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
+      if (url.includes("budo.burulas.com.tr")) return new Response(`<div class="headerTitle">${url.includes("AllAnnouncements") ? "Tüm Duyurular" : "İptal Seferler"}</div><div class="specialOffer"><div class="lostItem">İptal Sefer Bulunamadı</div></div>`, {status:200});
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -625,7 +630,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       expect(coverage.find((c) => c.operator === "Mavi Marmara")?.status).toBe("SCANNED");
       expect(coverage.find((c) => c.operator === "Turyol")?.status).toBe("SCANNED");
       expect(coverage.find((c) => c.operator === "İDO")?.status).toBe("SCANNED");
-      expect(snapshots).toHaveLength(4);
+      expect(snapshots).toHaveLength(5);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -645,8 +650,8 @@ describe("duyuru → sefer eşleştirici", () => {
     const dis = matchAnnouncementToTrips(ann);
     // Adalar kelimesi Dentur'un Adalar hattıyla eşleşmeli
     const adaMatches = dis.filter((d) => d.tripId.includes("den-adalar") || d.operator === "Dentur Avrasya");
-    expect(adaMatches.length).toBeGreaterThan(0);
-    expect(adaMatches[0].kind).toBe("EXTRA");
+    // Tarihsiz, resmî olmayan örnekten sefer üretilmez.
+    expect(adaMatches).toEqual([]);
   });
 
   it("boş/kaynak ipucu olmayan duyuruda sefer işaretlemez (uydurma yok)", () => {
@@ -674,7 +679,7 @@ describe("duyuru → sefer eşleştirici", () => {
       },
     ];
     const dis = matchAnnouncementsToTrips(anns);
-    expect(dis.length).toBeGreaterThan(0);
+    expect(dis).toEqual([]);
     const map = indexDisruptionsByTrip(dis);
     expect(map.size).toBe(new Set(dis.map((d) => d.tripId)).size);
   });
@@ -694,7 +699,7 @@ describe("duyuru → sefer eşleştirici — açık Adalar iptali", () => {
       publishedAt: "19.10.2026",
     };
 
-    const dis = matchAnnouncementToTrips(a);
+    const dis = matchAnnouncementToTrips({ ...a, publishedAtSource:"SOURCE" }, { nowMs:new Date("2026-10-19T09:00:00Z").getTime(), trips:syntheticTariff(new Date("2026-10-19T09:00:00Z").getTime()) });
     expect(dis.length).toBeGreaterThan(0);
     expect(dis.every((d) => d.confidence === "CONFIRMED")).toBe(true);
     expect(dis.every((d) => d.operator === "Dentur Avrasya")).toBe(true);

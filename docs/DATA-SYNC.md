@@ -104,7 +104,7 @@ Kurallar:
    arayüzde kırmızı bantla gösterilir; yayın durdurulur.
 3. Cron/Actions zamanları bu belgeyle uyuşmalı.
 4. Değişiklik kapsamındaki her tarife kaydının `verifiedAt` damgası bugünkü
-   doğrulamayla güncellenmeli; 45 günü aşan kayıt varsa yayıma çıkarılmaz.
+   doğrulamayla güncellenmeli; 36 saati aşan kayıt varsa yayıma çıkarılmaz.
 
 ## Bilinen boşluklar
 
@@ -132,3 +132,11 @@ Kurallar:
 Tarife yayın süresi son başarılı doğrulamadan itibaren 36 saattir. Kaynağı veya kontrol zamanı eksik, gelecekte tarihli ve aynı kimlikte çelişen kayıt yayımlanmaz. Eski Şehir Hatları ham kayıtları QUARANTINED ve gerekçesiyle korunur. Yeniden yayın için resmî belge eşlemesi ve güncel kontrol zamanı gerekir. Tarama zamanı toplama sırasında kaydedilir. Dentur kayıtları doğrudan hat sayfası URL’sini taşır. Hatalı kaynakta son kontrol ileri alınmaz. Günlük toplayıcı sonucu, yayın kapısı ve üretim sürümü ayrı izlenmelidir.
 
 İstemci boş sunucu yanıtını cihaz tarifesiyle doldurmaz. Service worker, ağdan doğrulanamayan gezinmede geçmiş yolcu HTML’i yerine doğrulanamadı ekranı gösterir.
+
+## Merkezî iptal izleme güncellemesi · 11 Aralık 2026
+
+Duyuru API’si yalnız başarılı ve son 15 dakika içinde gerçekten kontrol edilmiş resmî kaynak kayıtlarını yayımlar. Erişim hatasında eski snapshot yolcuya yeniden yayımlanmaz. Kritik kaynakların sorgu aralığı 5 dakika, istemci yenilemesi 1 dakikadır. İstemci tazelik kontrolü 30 saniyede bir yapılır. Firma başına tek satır ve uygulama içi detay korunur.
+
+Arka plan monitor ucu dağıtık kilidi, üstel hata beklemesi, tekil olayları ve önceki/yeni içerik geçmişini kullanır. Ana sayfa/popup/PDF/görsel/sosyal bağlantı keşfi 30 dakikada bir yapılabilir. Tarayıcı tabanlı keşif ayrı yerel araçtır. Keşfedilmiş bağlantı doğrulanmış iptal anlamına gelmez.
+
+Vercel yapılandırması hâlâ günlük taramayı tanımlar. Beş dakikalık tetikleyici kurulmuş gibi raporlanmaz. `npm run monitor:announcements -w apps/web` haricî sürekli süreç olarak çalıştırılabilir; `CRON_SECRET`, erişilebilir yeni sürüm ve kalıcı KV gerekir. Ayrıntılar `docs/CENTRAL-CANCELLATION-MONITOR.md` dosyasındadır.

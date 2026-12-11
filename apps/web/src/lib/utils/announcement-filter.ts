@@ -96,7 +96,7 @@ export function isAnnouncementCurrent(
       if (isCancelType) {
         if (pubKey !== curKey) return false;
       } else {
-        if (diffDays > 14) return false;
+        if (diffDays < 0 || diffDays > 14) return false;
       }
     }
   }
@@ -194,6 +194,7 @@ const DIS_HAT_ANNOUNCEMENT_KEYWORDS = [
 ];
 
 const ADALAR_ANNOUNCEMENT_KEYWORDS = [
+  "ada seferler",
   "adalar",
   "büyükada",
   "buyukada",
@@ -261,23 +262,19 @@ export function announcementMatchesCategory(
   if (announcement.type === "WEATHER") return true;
 
   const text = `${announcement.title || ""} ${announcement.body || ""}`.toLocaleLowerCase("tr-TR");
-  const hasDisHat = DIS_HAT_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
-  if (hasDisHat) {
-    return category === "DIS_HATLAR";
+  const declared = "categories" in announcement ? (announcement as { categories?: AnnouncementCategoryFilter[] }).categories : undefined;
+  if (declared) return declared.includes(category);
+  const categories = new Set<AnnouncementCategoryFilter>();
+  for (const line of text.split(/[\n;]+/).filter(Boolean)) {
+    const hasDisHat = DIS_HAT_ANNOUNCEMENT_KEYWORDS.some((kw) => line.includes(kw));
+    const hasAdalar = ADALAR_ANNOUNCEMENT_KEYWORDS.some((kw) => line.includes(kw));
+    const hasBogaz = BOGAZ_ANNOUNCEMENT_KEYWORDS.some((kw) => line.includes(kw));
+    if (hasDisHat) categories.add("DIS_HATLAR");
+    else if (hasAdalar) categories.add("ADALAR");
+    else if (hasBogaz) categories.add("BOGAZ");
+    if (/boğaz|bogaz/.test(line)) categories.add("BOGAZ");
   }
-
-  const hasAdalar = ADALAR_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
-  const hasBogaz = BOGAZ_ANNOUNCEMENT_KEYWORDS.some((kw) => text.includes(kw));
-
-  if (hasAdalar && !hasBogaz) return category === "ADALAR";
-  if (hasAdalar && hasBogaz) return category === "ADALAR" || category === "BOGAZ";
-  if (hasBogaz) return category === "BOGAZ";
-
-  if (announcement.operator === "Mavi Marmara" || announcement.operator === "Prens Tur") {
-    return category === "ADALAR";
-  }
-  if (announcement.operator === "İDO") {
-    return category === "DIS_HATLAR";
-  }
-  return true;
+  // Bir işletmeci birden çok kategoride çalışabilir. İşletmeci adına göre
+  // tahmin yapılmaz; belirsiz kapsam yalnız Tüm hatlar incelemesinde görünür.
+  return categories.has(category);
 }

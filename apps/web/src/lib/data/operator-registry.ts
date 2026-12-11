@@ -54,6 +54,17 @@ export interface OperatorRecord {
 
 export const OPERATOR_REGISTRY: OperatorRecord[] = [
   {
+    name: "BUDO", shortName: "BUDO",
+    officialWebsite: "https://budo.burulas.com.tr",
+    timetableEndpoints: ["https://budo.burulas.com.tr/tr/Budo/VoyageTime"],
+    announcementEndpoints: ["https://budo.burulas.com.tr/tr/Budo/CancelledVoyages", "https://budo.burulas.com.tr/tr/Budo/AllAnnouncements"],
+    officialAnnouncementsUrl: "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
+    officialUrl: "https://budo.burulas.com.tr",
+    logoPath: "/logos/operator-budo.png", brandColor: "#005b96",
+    category: "DIS_HATLAR", dataStatus: "UNAVAILABLE",
+    statusNote: "Resmî iptal ve duyuru kaynakları izlenir. Güncel tarife aktarımı doğrulanmadığı için sefer saati gösterilmez.",
+  },
+  {
     name: "Şehir Hatları",
     shortName: "Şehir Hatları",
     officialWebsite: "https://sehirhatlari.istanbul",

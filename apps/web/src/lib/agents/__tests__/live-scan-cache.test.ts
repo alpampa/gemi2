@@ -68,14 +68,13 @@ describe("getLiveScan — başarısız kaynak backoff'u", () => {
     expect(failed?.checkedAt).toBe(new Date(nowMs).toISOString());
   });
 
-  it("TTL sonrası başarısız kaynak ATLANIR ama FAILED olarak raporlanır (gizlenmez)", async () => {
+  it("5 dakikalık aralık dolmadan yeni istek yapılmaz; hata ve gerçek kontrol damgası korunur", async () => {
     await getLiveScan();
-    nowMs += 61_000; // TTL geçti, backoff (5 dk) sürüyor
+    nowMs += 61_000; // Kullanıcı yeniledi, 5 dakikalık tarama aralığı henüz dolmadı
     const second = await getLiveScan();
 
-    expect(mockedScan).toHaveBeenCalledTimes(2);
-    expect(mockedScan.mock.calls[1][0]?.operators).not.toContain(FAILING);
-    expect(mockedScan.mock.calls[1][0]?.operators).toContain(OPERATORS[1]);
+    expect(mockedScan).toHaveBeenCalledTimes(1);
+    expect(second?.coverage.some(c => c.operator === OPERATORS[1] && c.status === "SCANNED")).toBe(true);
 
     const failed = second?.coverage.find((c) => c.operator === FAILING);
     expect(failed?.status).toBe("FAILED");

@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
+import { isVerificationFresh } from "@/lib/utils/announcement-evidence";
+import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 
 /**
  * Duyuru + bozulma verisini /api/announcements üzerinden yükler.
@@ -14,11 +16,14 @@ export function useAnnouncements(refreshMs = 60 * 1000) {
 
   useEffect(() => {
     let cancelled = false;
+    let inFlight = false;
 
     async function load() {
+      if (inFlight) return;
+      inFlight = true;
       setLoading(true);
       try {
-        const res = await fetch("/api/announcements", { cache: "no-store" });
+        const res = await fetch("/api/announcements", { cache: "no-store", signal: AbortSignal.timeout(25_000) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (cancelled) return;
@@ -39,17 +44,36 @@ export function useAnnouncements(refreshMs = 60 * 1000) {
         setError(null);
       } catch (e: unknown) {
         if (cancelled) return;
+        const previous = useAnnouncementStore.getState();
+        setData({ announcements: [], disruptions: [],
+          coverage: previous.coverage.map(c => ({ ...c, status: "FAILED", error: "Duyuru servisine erişilemedi; bilgi doğrulanamadı." })),
+        });
         setError(e instanceof Error ? e.message : "Duyuru alınamadı");
       } finally {
+        inFlight = false;
         if (!cancelled) setLoading(false);
       }
     }
 
     load();
     const interval = setInterval(load, refreshMs);
+    const expire = setInterval(() => {
+      const state = useAnnouncementStore.getState();
+      const stale = new Set(state.coverage.filter(c => c.status === "SCANNED" && !isVerificationFresh(c.checkedAt)).map(c => c.operator));
+      const announcements = state.announcements.filter(a => !stale.has(a.operator) && isAnnouncementCurrent(a));
+      if (!stale.size && announcements.length === state.announcements.length) return;
+      const ids = new Set(announcements.map(a => a.operator+"|"+a.id));
+      setData({ announcements, disruptions:state.disruptions.filter(d => ids.has(d.operator+"|"+d.announcementId)),
+        coverage:state.coverage.map(c => stale.has(c.operator) ? { ...c,status:"FAILED",error:"Resmî kaynak kontrolünün süresi doldu." } : c),
+        sourceHealth:state.sourceHealth,recentChanges:state.recentChanges,liveScanAt:state.liveScanAt,snapshotGeneratedAt:state.snapshotGeneratedAt });
+    },30_000);
+    const onVisible = () => { if (document.visibilityState === "visible") void load(); };
+    document.addEventListener("visibilitychange",onVisible);
     return () => {
       cancelled = true;
       clearInterval(interval);
+      clearInterval(expire);
+      document.removeEventListener("visibilitychange",onVisible);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refreshMs]);

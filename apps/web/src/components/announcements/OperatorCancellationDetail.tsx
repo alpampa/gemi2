@@ -17,6 +17,7 @@ import { OperatorLogo } from "@/components/ui/OperatorLogo";
 import { useAnnouncementStore } from "@/store/useAnnouncementStore";
 import { buildCancellationBulletin } from "@/lib/utils/announcement-bulletin";
 import { selectUnverifiedSources } from "@/lib/utils/announcement-source-status";
+import { isVerificationFresh } from "@/lib/utils/announcement-evidence";
 import {
   buildOperatorCancellationRows,
   cancellationReasonOf,
@@ -117,9 +118,12 @@ export function OperatorCancellationDetail({
       : null;
   const sourceUrl = operatorAnnouncements[0]?.sourceUrl;
   const publishedAt = operatorAnnouncements[0]?.publishedAt;
-  const unverifiedInfo = unverified[0];
-  const checkedLabel = unverifiedInfo?.checkedAt
-    ? CHECK_TIME_FORMATTER.format(new Date(unverifiedInfo.checkedAt))
+  const sourceCoverage = coverage.find(c => c.operator === operator);
+  const sourceFresh = sourceCoverage?.status === "SCANNED" && !sourceCoverage.partial && isVerificationFresh(sourceCoverage.checkedAt);
+  const unverifiedInfo = unverified[0] ?? (!sourceFresh ? { operator,reason:"Güncel resmî kontrol sonucu yok; iptal bilgisi doğrulanamadı.",checkedAt:sourceCoverage?.checkedAt } : undefined);
+  const checkedAt = operatorAnnouncements[0]?.checkedAt ?? unverifiedInfo?.checkedAt ?? sourceCoverage?.checkedAt;
+  const checkedLabel = checkedAt && Number.isFinite(Date.parse(checkedAt))
+    ? CHECK_TIME_FORMATTER.format(new Date(checkedAt))
     : null;
 
   const hasAny = cancelledTrips.length > 0 || confirmed.length > 0;
@@ -180,8 +184,8 @@ export function OperatorCancellationDetail({
                 Bugün için doğrulanmış iptal duyurusu yok.
               </p>
               <p className="mt-1 text-[10.5px] leading-snug text-slate-400 font-semibold">
-                Bu, firmanın duyuru sayfasının bugün kontrol edildiği anlamına gelir; iptal
-                olduğu bilgisi bulunmuyor.
+                İzlenen resmî kanallar kontrol edildi{checkedLabel ? ` (${checkedLabel})` : ""}.
+                Bu sonuç seferin kesin yapılacağını garanti etmez.
               </p>
             </div>
           )}

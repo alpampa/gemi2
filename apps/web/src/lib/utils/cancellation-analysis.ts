@@ -237,6 +237,7 @@ export interface CancelledTripItem {
 }
 
 export interface OperatorCancellationRow {
+  checkedAt?: string;
   operator: string;
   slug: string;
   /** Satırda kayan maddeler (kısa, tekrarsız, kaynak sırası korunur). */
@@ -317,6 +318,7 @@ export function buildOperatorCancellationRows(input: {
   // 2) Duyuru maddeleri
   for (const announcement of active) {
     const row = ensure(announcement.operator);
+    if (announcement.checkedAt && (!row.checkedAt || announcement.checkedAt > row.checkedAt)) row.checkedAt = announcement.checkedAt;
     if (!row.announcements.some((a) => a.id === announcement.id)) {
       row.announcements.push(announcement);
     }
@@ -358,7 +360,7 @@ export function buildOperatorCancellationRows(input: {
 
   // 4) Yalnızca kaynağı doğrulanamayan firmalar (iptal bilgisi eksik olabilir)
   for (const source of input.unverified ?? []) {
-    if (rows.has(source.operator)) continue;
+    if (rows.has(source.operator)) { rows.get(source.operator)!.source = source; continue; }
     rows.set(source.operator, {
       operator: source.operator,
       slug: operatorSlug(source.operator),

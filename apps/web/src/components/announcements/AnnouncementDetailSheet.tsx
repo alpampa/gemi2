@@ -16,6 +16,7 @@ interface AnnouncementDetailSheetProps {
 
 const TYPE_LABEL: Record<OperatorAnnouncement["type"], string> = {
   CANCELLATION: "İPTAL",
+  RESUMED_SERVICE: "SEFERLER YENİDEN BAŞLADI",
   CANCELLED_TRIPS: "İPTAL SEFERLER",
   EXTRA_SERVICE: "EK SEFER",
   SCHEDULE_CHANGE: "TARİFE",
@@ -153,6 +154,8 @@ export function AnnouncementDetailSheet({
                 <span>
                   Metin, {announcement.operator} duyuru sayfasından birebir alınmıştır
                   {announcement.publishedAt ? ` · ${announcement.publishedAt}` : ""}.
+                  {announcement.checkedAt && Number.isFinite(Date.parse(announcement.checkedAt)) ? ` Son doğrulama ${new Date(announcement.checkedAt).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})}.` : ""}
+                  {" "}<a href={announcement.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Resmî kaynak</a>
                 </span>
               </div>
             </div>

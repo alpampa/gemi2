@@ -29,6 +29,7 @@ import {
 } from "@/lib/agents/announcements-agent";
 import { isKvConfigured, kvBackendName, kvGetJson, kvSetJson } from "@/lib/agents/kv-store";
 import { toTrDate } from "@/lib/utils/istanbul-date";
+import { reconcileOperationalEvents, eventStatusAt, type OperationalEvent } from "@/lib/agents/operational-events";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
 import type {
   ChangeEvent,
@@ -96,6 +97,8 @@ export function diffAnnouncementSets(
         type: "ANNOUNCED",
         announcementId: a.id,
         title: a.title,
+        sourceUrl: a.sourceUrl,
+        after: { title: a.title, body: a.body },
         detail: isCancellationType(a.type)
           ? "Yeni iptal duyurusu yayınlandı."
           : "Yeni duyuru yayınlandı.",
@@ -109,6 +112,9 @@ export function diffAnnouncementSets(
         announcementId: a.id,
         title: a.title,
         detail: "Duyuru metni güncellendi.",
+        sourceUrl: a.sourceUrl,
+        before: prev?.contents?.[a.id],
+        after: { title: a.title, body: a.body },
       });
     }
   }
@@ -122,8 +128,10 @@ export function diffAnnouncementSets(
       operator,
       type: wasCancellation ? "CANCELLATION_REMOVED" : "REMOVED",
       announcementId: id,
+      sourceUrl: prev?.contents?.[id]?.sourceUrl,
+      before: prev?.contents?.[id],
       detail: wasCancellation
-        ? "İptal duyurusu kaynaktan kaldırıldı (sefer yeniden işliyor olabilir)."
+        ? "İptal duyurusu kaynaktan kaldırıldı; yeniden başlama doğrulanmadı."
         : "Duyuru kaynaktan kaldırıldı.",
     });
   }
@@ -141,7 +149,8 @@ export function buildPrevEntry(
     hashes[a.id] = announcementHash(a);
     if (isCancellationType(a.type)) cancelIds.push(a.id);
   }
-  return { ids: current.map((a) => a.id), cancelIds, hashes, checkedAt: at };
+  const contents = Object.fromEntries(current.map(a => [a.id, { title:a.title, body:a.body, sourceUrl:a.sourceUrl }]));
+  return { ids: current.map((a) => a.id), cancelIds, hashes, contents, checkedAt: at };
 }
 
 interface HealthOutcomeInput {
@@ -265,7 +274,9 @@ export async function runMonitorTick(opts: {
   const skipped: OperatorTickReport[] = [];
   for (const op of sourceOperators) {
     if (!requestedSet.has(op)) continue;
-    if (isBackoffActive(healthMap[op], now)) {
+    const lastCheck = Date.parse(healthMap[op]?.lastCheckedAt ?? "");
+    const notDue = trigger === "cron" && Number.isFinite(lastCheck) && now.getTime() - lastCheck < 5 * 60_000;
+    if (isBackoffActive(healthMap[op], now) || notDue) {
       skipped.push({
         operator: op,
         status: healthMap[op].status,
@@ -343,9 +354,11 @@ export async function runMonitorTick(opts: {
     changes.push(...diff);
     nextPrev[op] = buildPrevEntry(announcements, at);
 
-    // Arşiv yalnızca ilk turda veya içerik değiştiğinde güncellenir.
-    if (diff.length > 0 || !state.archives?.[op]) {
+    // Gerçek yeniden okuma damgası her başarılı turda ilerler. Yayın tarihi
+    // ve içerik sürümü değişmez; kontrol zamanı onlardan farklıdır.
+    {
       nextArchives[op] = {
+        partial:report.partial,
         operator: op,
         sourceUrl: report.url ?? "",
         fetchedAt: at,
@@ -414,6 +427,9 @@ export async function runMonitorTick(opts: {
     history: mergedHistory,
     last: result,
     archives: nextArchives,
+    events: reconcileOperationalEvents({ previous: state.events ?? [],
+      announcements: snapshots.flatMap(s => s.announcements),
+      coverage: coverage.map(c => ({ ...c, checkedAt: at })), nowMs: now.getTime() }),
   };
 
   try {
@@ -426,6 +442,7 @@ export async function runMonitorTick(opts: {
 }
 
 export interface MonitorState {
+  events: OperationalEvent[];
   storage: "upstash" | "memory";
   health: OperatorHealth[];
   recentChanges: ChangeEvent[];
@@ -452,6 +469,7 @@ export async function getMonitorState(): Promise<MonitorState> {
     archives.set(op, { ...archive, announcements });
   }
   return {
+    events: (state.events ?? []).map(e => ({ ...e, status: eventStatusAt(e, Date.now()) })),
     storage: kvBackendName(),
     health: Object.values(state.health ?? {}),
     recentChanges: state.history ?? [],

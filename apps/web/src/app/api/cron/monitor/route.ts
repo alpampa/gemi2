@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { runMonitorTick } from "@/lib/agents/announcement-monitor";
 import { kvDel, kvSetNx } from "@/lib/agents/kv-store";
 import { verifyCronAuth } from "@/lib/utils/cron-auth";
+import { runSourceDiscovery } from "@/lib/agents/source-discovery";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -14,7 +15,8 @@ const LOCK_TTL_SECONDS = 70;
 /**
  * DAKİKALIK İPTAL İZLEME CRON'U
  *
- * vercel.json → `* * * * *` (her dakika) bu uç noktayı çağırır.
+ * Haricî tetikleyici bu ucu çağırabilir. Aktif Vercel yapılandırması günlük
+ * taramayı içerir; bu yorum zamanlama kurulduğu anlamına gelmez.
  * - Türlü firma kaynakları canlı taranır, önceki turla diff alınır.
  * - Değişiklik geçmişi + firma sağlığı + arşiv kalıcı KV'ye yazılır.
  * - Tetiklenme sayısı ile başarılı kontrol sayısı AYRI raporlanır.
@@ -35,6 +37,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const result = await runMonitorTick({ trigger: "cron" });
+    await runSourceDiscovery();
     const status = result.checksAttempted > 0 && result.checksSucceeded === 0 ? 502 : 200;
     return NextResponse.json(result, { status });
   } finally {

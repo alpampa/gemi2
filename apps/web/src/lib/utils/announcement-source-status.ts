@@ -15,12 +15,14 @@
 export type SourceScanStatus = "SCANNED" | "FAILED" | "NO_SOURCE";
 
 export interface SourceCoverageLike {
+  partial?: boolean;
   operator: string;
   status: SourceScanStatus;
   url?: string;
   error?: string;
   checkedAt?: string;
   usedFallback?: boolean;
+  note?: string;
 }
 
 export interface UnverifiedSource {
@@ -82,13 +84,13 @@ export function selectUnverifiedSources(
   const seen = new Set<string>();
   const result: UnverifiedSource[] = [];
   for (const item of coverage) {
-    if (item.status !== "FAILED") continue;
+    if (item.status !== "FAILED" && item.status !== "NO_SOURCE" && !item.partial) continue;
     if (seen.has(item.operator)) continue;
     seen.add(item.operator);
     result.push({
       operator: item.operator,
       url: item.url,
-      reason: describeSourceFetchError(item.error),
+      reason: item.partial ? "Bazı resmî kanallar okunamadı; duyuru kapsamı eksik olabilir." : item.status === "NO_SOURCE" ? (item.note ?? "Resmî kaynak izlenemiyor; iptal bilgisi doğrulanamadı.") : describeSourceFetchError(item.error),
       checkedAt: item.checkedAt,
     });
   }
@@ -150,7 +152,7 @@ export function summarizeOperatorCoverage(input: {
         note: cov.note,
         checkedAt: cov.checkedAt,
       });
-    } else if (cov?.status === "FAILED" || input.unverifiedOperators?.has(operator)) {
+    } else if (!cov || cov.status === "FAILED" || cov.partial || input.unverifiedOperators?.has(operator)) {
       unverifiedCount += 1;
       items.push({
         operator,

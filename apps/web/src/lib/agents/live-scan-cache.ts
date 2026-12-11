@@ -30,11 +30,12 @@ export interface LiveScanCache {
  * Canlı tarama önbelleği — dakikalık iptal takibiyle aynı ritim.
  * (Paylaşımlı önbellek: aynı örnekte dakikada en fazla 1 tarama.)
  */
-const LIVE_SCAN_TTL_MS = 60 * 1000;
+const LIVE_SCAN_TTL_MS = 5 * 60 * 1000;
 /** Başarısız kaynağın yeniden denenmeden önce bekleyeceği süre. */
 const FAILURE_RETRY_MS = 5 * 60 * 1000;
 
 let liveScanCache: LiveScanCache | null = null;
+let inFlight: Promise<LiveScanCache | null> | null = null;
 /** operator → yeniden deneme zamanı (ms). */
 const retryAtByOperator = new Map<string, number>();
 /** operator → en son DENENME zamanı (ms). Atlanan kaynakta eski an korunur. */
@@ -43,6 +44,7 @@ const attemptedAtByOperator = new Map<string, number>();
 /** Testler için: önbelleği ve backoff durumunu sıfırlar. */
 export function __resetLiveScanCache(): void {
   liveScanCache = null;
+  inFlight = null;
   retryAtByOperator.clear();
   attemptedAtByOperator.clear();
 }
@@ -52,7 +54,12 @@ function remainingAttempts(cached: LiveScanCache | null): OperatorScanReport[] {
   return cached.coverage.filter((c) => c.status === "FAILED");
 }
 
-export async function getLiveScan(opts?: { force?: boolean }): Promise<LiveScanCache | null> {
+export function getLiveScan(opts?: { force?: boolean }): Promise<LiveScanCache | null> {
+  if (!inFlight) inFlight = runLiveScan(opts).finally(() => { inFlight = null; });
+  return inFlight;
+}
+
+async function runLiveScan(opts?: { force?: boolean }): Promise<LiveScanCache | null> {
   const now = Date.now();
   if (!opts?.force && liveScanCache && now - liveScanCache.at < LIVE_SCAN_TTL_MS) {
     return liveScanCache;

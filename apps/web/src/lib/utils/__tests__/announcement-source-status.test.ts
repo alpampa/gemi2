@@ -52,13 +52,14 @@ describe("describeSourceFetchError — ham tarayıcı hatası kullanıcı diline
 });
 
 describe("selectUnverifiedSources — erişilemeyen kaynaklar gizlenmez", () => {
-  it("yalnız FAILED kaynaklar döner; NO_SOURCE bir arıza değildir", () => {
+  it("FAILED ve NO_SOURCE kaynaklar doğrulanamadı olarak görünür", () => {
     const result = selectUnverifiedSources([
       cov({ operator: "Şehir Hatları", status: "FAILED", url: "https://a" }),
       cov({ operator: "İDO", status: "NO_SOURCE" }),
       cov({ operator: "Turyol", status: "SCANNED" }),
     ]);
-    expect(result).toHaveLength(1);
+    expect(result).toHaveLength(2);
+    expect(result[1].operator).toBe("İDO");
     expect(result[0].operator).toBe("Şehir Hatları");
     expect(result[0].url).toBe("https://a");
     expect(result[0].reason).toContain("doğrulanamadı");

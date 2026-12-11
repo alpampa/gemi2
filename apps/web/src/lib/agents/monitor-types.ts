@@ -8,6 +8,7 @@
  */
 
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
+import type { OperationalEvent } from "@/lib/agents/operational-events";
 
 /** Bir firmanın kaynak erişim sağlığı */
 export type OperatorHealthStatus =
@@ -53,6 +54,9 @@ export interface ChangeEvent {
   announcementId?: string;
   title?: string;
   detail: string;
+  sourceUrl?: string;
+  before?: { title: string; body?: string };
+  after?: { title: string; body?: string };
 }
 
 /** Tek firmanın bir turdaki tarama sonucu */
@@ -98,12 +102,14 @@ export interface MonitorPrevState {
     cancelIds: string[];
     /** id → içerik özeti (UPDATED tespiti için) */
     hashes: Record<string, string>;
+    contents?: Record<string, { title: string; body?: string; sourceUrl: string }>;
     checkedAt: string;
   };
 }
 
 /** Bir firmanın arşivlenmiş (son doğrulanmış) duyuru kümesi */
 export interface OperatorArchive {
+  partial?: boolean;
   operator: string;
   sourceUrl: string;
   fetchedAt: string;
@@ -119,4 +125,6 @@ export interface MonitorPersistedState {
   last: MonitorTickResult | null;
   /** firma → son doğrulanmış duyuru arşivi (değiştiğinde güncellenir) */
   archives: Record<string, OperatorArchive>;
+  /** Eski KV kayıtlarıyla geriye uyumludur; şema göçü gerekmez. */
+  events?: OperationalEvent[];
 }

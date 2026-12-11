@@ -1,3 +1,4 @@
+import { syntheticTariff } from "./helpers/synthetic-tariff";
 import { describe, expect, it } from "vitest";
 import { matchAnnouncementToTrips } from "@/lib/agents/announcement-trip-matcher";
 import type { OperatorAnnouncement } from "@/lib/types/announcement";
@@ -28,7 +29,7 @@ function announcement(overrides: Partial<OperatorAnnouncement>): OperatorAnnounc
     type: "CANCELLED_TRIPS",
     publishedAt: today(),
     publishedAtSource: "SOURCE",
-    sourceUrl: "https://sehirhatlari.istanbul/tr/iptal-seferler",
+    sourceUrl: overrides.operator === "Dentur Avrasya" ? "https://www.denturavrasya.com/tr-TR/duyurular" : "https://sehirhatlari.istanbul/tr/iptal-seferler",
     sourceVerified: true,
     ...overrides,
   };
@@ -40,7 +41,7 @@ describe("matchAnnouncementToTrips — bölge adı geniş eşleşmesi", () => {
       announcement({
         title: "Boğaz Turu İptali",
         body: "Boğaz Turu ve Kısa Boğaz Turu seferlerimiz iptal edilmiştir.",
-      })
+      }), { nowMs:Date.now(), trips:syntheticTariff(Date.now()-1000) }
     );
     expect(matched).toEqual([]);
   });
@@ -50,7 +51,7 @@ describe("matchAnnouncementToTrips — bölge adı geniş eşleşmesi", () => {
       announcement({
         title: "Haliç hattı bilgilendirme",
         body: "Haliç seferlerimiz iptal edilmiştir.",
-      })
+      }), { nowMs:Date.now(), trips:syntheticTariff(Date.now()-1000) }
     );
     // Somut iskele yok ve Adalar da değil → eşleşme yok.
     expect(matched.every((d) => d.confidence === "UNCERTAIN")).toBe(true);
@@ -62,7 +63,7 @@ describe("matchAnnouncementToTrips — bölge adı geniş eşleşmesi", () => {
         operator: "Dentur Avrasya",
         title: "Adalar Sefer İptali",
         body: "Olumsuz hava koşulları nedeniyle adalar seferlerimiz gün boyu iptal edilmiştir.",
-      })
+      }), { nowMs:Date.now(), trips:syntheticTariff(Date.now()-1000) }
     );
     expect(matched.length).toBeGreaterThan(0);
     expect(matched.every((d) => d.confidence === "CONFIRMED")).toBe(true);
@@ -73,7 +74,7 @@ describe("matchAnnouncementToTrips — bölge adı geniş eşleşmesi", () => {
       announcement({
         title: "Kadıköy sefer iptali",
         body: "Kadıköy hattında bazı seferler iptal edilmiştir.",
-      })
+      }), { nowMs:Date.now(), trips:syntheticTariff(Date.now()-1000) }
     );
     expect(matched.length).toBeGreaterThan(0);
   });

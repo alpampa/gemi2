@@ -7,7 +7,7 @@ const TODAY_TR = "04.12.2026";
 const NOW_MS = new Date(2026, 11, 4, 12, 0).getTime();
 
 describe("buildAnnouncementsPayload — canlı ve snapshot duyuru birleştirme", () => {
-  it("yerel toplayıcıdan gelen bugünkü Şehir Hatları iptalini sefer kartlarına (disruptions) işler", () => {
+  it("canlı kaynak hatasında arşivdeki iptali güncel saymaz", () => {
     const sampleShTrip = OFFICIAL_SCHEDULES_DATA.find(
       (t) => t.operator === "Şehir Hatları" && t.origin === "Bostancı" && t.destination === "Kabataş",
     );
@@ -41,9 +41,8 @@ describe("buildAnnouncementsPayload — canlı ve snapshot duyuru birleştirme",
       nowMs: NOW_MS,
     });
 
-    expect(result.announcements).toHaveLength(1);
-    expect(result.disruptions.some((d) => d.tripId === sampleShTrip!.id && d.kind === "CANCELLED")).toBe(true);
-    expect(result.disruptions[0].freshness).toBe("STALE");
+    expect(result.announcements).toEqual([]);
+    expect(result.disruptions).toEqual([]);
   });
 
   it("FAILED durumdaki operatör için asla sahte disruption üretmez", () => {
@@ -92,7 +91,7 @@ describe("buildAnnouncementsPayload — canlı ve snapshot duyuru birleştirme",
 
     const result = buildAnnouncementsPayload({
       rawAnnouncements: [extra],
-      coverage: [{ operator: "Şehir Hatları", status: "SCANNED" }],
+      coverage: [{ operator: "Şehir Hatları", status: "SCANNED", checkedAt:new Date(NOW_MS).toISOString() }],
       health: [],
       todayTr: TODAY_TR,
       nowMs: NOW_MS,
