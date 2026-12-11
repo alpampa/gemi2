@@ -79,7 +79,8 @@ export function diffAnnouncementSets(
   operator: string,
   prev: MonitorPrevState[string] | undefined,
   current: OperatorAnnouncement[],
-  at: string
+  at: string,
+  complete = true,
 ): ChangeEvent[] {
   const events: ChangeEvent[] = [];
   const prevHashes = prev?.hashes ?? {};
@@ -120,6 +121,7 @@ export function diffAnnouncementSets(
   }
 
   for (const id of prevIds) {
+    if (!complete) break;
     if (currentIds.has(id)) continue;
     const wasCancellation = prevCancelIds.has(id);
     events.push({
@@ -350,9 +352,17 @@ export async function runMonitorTick(opts: {
     nextHealth[op] = next;
     changes.push(...statusTransitionEvents(op, healthMap[op], next, at));
 
-    const diff = diffAnnouncementSets(op, state.prev?.[op], announcements, at);
+    const diff = diffAnnouncementSets(op, state.prev?.[op], announcements, at, !report.partial);
     changes.push(...diff);
-    nextPrev[op] = buildPrevEntry(announcements, at);
+    const observed = buildPrevEntry(announcements, at);
+    const previous = state.prev?.[op];
+    nextPrev[op] = report.partial && previous ? {
+      ...observed,
+      ids:[...new Set([...previous.ids,...observed.ids])],
+      cancelIds:[...new Set([...previous.cancelIds,...observed.cancelIds])],
+      hashes:{...previous.hashes,...observed.hashes},
+      contents:{...previous.contents,...observed.contents},
+    } : observed;
 
     // Gerçek yeniden okuma damgası her başarılı turda ilerler. Yayın tarihi
     // ve içerik sürümü değişmez; kontrol zamanı onlardan farklıdır.

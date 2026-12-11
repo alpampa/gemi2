@@ -41,7 +41,6 @@ export function buildAnnouncementsPayload(input: {
   disruptions: TripDisruption[];
 } {
   const nowMs = input.nowMs ?? Date.now();
-  const healthByOperator = new Map(input.health.map((h) => [h.operator, h]));
   const coverageByOperator = new Map(input.coverage.map((c) => [c.operator, c]));
 
   const eligible = input.rawAnnouncements.filter((a) => {
@@ -93,8 +92,7 @@ export function buildAnnouncementsPayload(input: {
 
   const freshnessFor = (operator: string): DisruptionFreshness => {
     const cov = coverageByOperator.get(operator);
-    const health = healthByOperator.get(operator);
-    if (cov?.usedFallback || health?.status === "UNREACHABLE") return "STALE";
+    if (cov?.usedFallback) return "STALE";
     return "FRESH";
   };
 

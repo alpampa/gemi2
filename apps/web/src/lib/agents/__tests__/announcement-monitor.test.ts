@@ -50,6 +50,10 @@ afterEach(() => {
 });
 
 describe("diffAnnouncementSets (saf fonksiyon)", () => {
+  it("kısmi taramada görünmeyen duyuru kaldırılmış sayılmaz", () => {
+    const prev=buildPrevEntry([ann("missing")],"2026-10-19T09:00:00Z");
+    expect(diffAnnouncementSets("Şehir Hatları",prev,[],"2026-10-19T10:00:00Z",false)).toEqual([]);
+  });
   it("önceki durum yoksa tüm duyurular ANNOUNCED olur", () => {
     const events = diffAnnouncementSets(
       "Şehir Hatları",

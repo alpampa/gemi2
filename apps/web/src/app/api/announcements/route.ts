@@ -14,7 +14,7 @@ export const maxDuration = 60;
 
 export async function GET() {
   try {
-    const nowMs = Date.now();
+    let nowMs = Date.now();
     const monitor = await getMonitorState();
     const healthByOperator = new Map(monitor.health.map(h => [h.operator,h]));
     const archiveFresh = (operator: string) => {
@@ -23,6 +23,9 @@ export async function GET() {
     };
     const allFresh = OPERATOR_SCAN_COVERAGE.filter(e => e.hasSource).every(e => archiveFresh(e.operator));
     const live = allFresh ? null : await getLiveScan();
+    // Tarama yeni bir gerçek kontrol damgası üretir. Değerlendirme saati
+    // taramadan önceki anda kalırsa bu geçerli damga yanlışlıkla gelecek sayılır.
+    nowMs = Date.now();
     const coverage: CoverageWithFallback[] = [];
     const rawAnnouncements: OperatorAnnouncement[] = [];
     for (const entry of OPERATOR_SCAN_COVERAGE) {

@@ -1144,7 +1144,7 @@ export async function scrapeAllAnnouncements(options?: {
         return;
       }
 
-      if (unverifiedReasons.length > 0) {
+      if (unverifiedReasons.length > 0 && !announcements.some(a => a.sourceVerified && a.publishedAtSource === "SOURCE" && isAnnouncementCurrent(a,nowMs))) {
         /**
          * Kanal okundu ama "bugün" için doğrulanmış bilgi üretmedi. Yolcuya
          * sessizce "iptal yok" demek yerine "doğrulanamadı" diyoruz.
@@ -1174,14 +1174,14 @@ export async function scrapeAllAnnouncements(options?: {
         operator: source.operator,
         status: "SCANNED",
         checkedAt: new Date(nowMs).toISOString(),
-        partial: channelErrors.length > 0,
+        partial: channelErrors.length > 0 || unverifiedReasons.length > 0,
         url: source.url,
         announcementCount: announcements.length,
         latencyMs: latencies.get(source.operator),
         via,
         // Kısmi kanal hatası veya kanal bilgi notu sessizce yutulmaz.
         ...(() => {
-          const notes = [...channelNotes, ...channelErrors];
+          const notes = [...channelNotes, ...channelErrors, ...unverifiedReasons];
           return notes.length > 0 ? { note: notes.join(" | ") } : {};
         })(),
       });

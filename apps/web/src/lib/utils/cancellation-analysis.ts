@@ -212,8 +212,9 @@ export function selectActiveCancellationAnnouncements(
   const out: OperatorAnnouncement[] = [];
   for (const a of announcements) {
     if (!isCancellationAnnouncement(a)) continue;
-    if (seen.has(a.id)) continue;
-    seen.add(a.id);
+    const key = a.operator+"|"+a.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
     out.push(a);
   }
   return out;
