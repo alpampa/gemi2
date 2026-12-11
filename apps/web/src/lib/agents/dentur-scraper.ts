@@ -53,6 +53,7 @@ export interface DenturServiceWindow {
 }
 
 export interface DenturLineRecord {
+  sourceUrl?: string;
   line: string;
   origin: string;
   destination: string;
@@ -542,7 +543,7 @@ export async function scrapeAllDenturSchedules(options?: {
         });
         continue;
       }
-      records.push(...recs);
+      records.push(...recs.map((record) => ({ ...record, sourceUrl: url })));
     } catch (err: unknown) {
       failures.push({ line, error: getErrorMessage(err, String(err)) });
     }

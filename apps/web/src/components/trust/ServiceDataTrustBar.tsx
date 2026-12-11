@@ -264,8 +264,7 @@ export function ServiceDataTrustBar({
                   </div>
                   {(freshness.tariffUndatedCount ?? 0) > 0 && (
                     <p className="text-[10px] leading-snug text-slate-500 dark:text-slate-400 font-semibold pt-0.5">
-                      {freshness.tariffUndatedCount} sefer kaydında doğrulama tarihi yok; bu
-                      kayıtlar için tazelik iddia edilmiyor.
+                      {freshness.tariffUndatedCount} sefer kaydı doğrulanamadı ve listeden gizlendi.
                     </p>
                   )}
                   {(freshness.tariffExpiredCount ?? 0) > 0 && (

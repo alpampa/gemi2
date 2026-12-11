@@ -72,7 +72,6 @@ import { chipBase, chipOff, chipOn, chipSuccess } from "@/lib/ui/button-styles";
 import type { MarineWeatherStatus } from "@/lib/services/marine-weather";
 import { parseNaturalTransitQuery } from "@/lib/services/ai-transit-assistant";
 import { predictFerryDisruption } from "@/lib/services/predictive-disruption-model";
-import { saveSchedulesOffline, loadSchedulesOffline } from "@/lib/services/offline-db";
 import { trackAppOpenOnce } from "@/lib/utils/analytics-tracker";
 import { SponsoredTripRow } from "@/components/schedule/SponsoredTripRow";
 import { AdSlot } from "@/components/commercial/AdSlot";
@@ -325,11 +324,8 @@ export function ScheduleListClient({
     return map;
   }, [disruptions]);
 
-  // Native IndexedDB Non-blocking Caching
-  const [offlineSchedules, setOfflineSchedules] = useState<ScheduleCardDto[]>([]);
-  // Sunucudan gelen seferler önceliklidir; yoksa çevrimdışı önbellek kullanılır.
-  // (Prop → state kopyası yerine render sırasında türetme.)
-  const effectiveSchedules = schedules.length > 0 ? schedules : offlineSchedules;
+  // Yalnız sunucunun doğrulama kapısından geçen seferler gösterilir.
+  const effectiveSchedules = isOnline ? schedules : [];
   const [sponsoredAds, setSponsoredAds] = useState<SponsoredAdOffer[]>(() => getSponsoredAdsStore());
 
   useEffect(() => {
@@ -354,23 +350,6 @@ export function ScheduleListClient({
     });
   }, [sponsoredAds, selectedCategory, selectedOrigin, selectedDestination, searchQuery, proUnlocked]);
 
-  useEffect(() => {
-    let isCancelled = false;
-
-    if (schedules && schedules.length > 0) {
-      saveSchedulesOffline(schedules).catch(() => {});
-    } else {
-      loadSchedulesOffline().then((cached) => {
-        if (!isCancelled && cached && cached.length > 0) {
-          setOfflineSchedules(cached);
-        }
-      }).catch(() => {});
-    }
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [schedules]);
 
   // Geolocation states
   const [nearestPier, setNearestPier] = useState<{ name: string; distanceKm: number } | null>(null);
@@ -834,12 +813,12 @@ export function ScheduleListClient({
       <AnnouncementBanner announcements={announcements} category={selectedCategory} />
 
       {/* ÇEVRİMDIŞI PWA GÖSTERGESİ — Yalnızca gerçek çevrimdışı durumda tek satır olarak görünür */}
-      {false && !isOnline && (
+      {!isOnline && (
         <div className="px-3 pt-1.5 animate-fadeIn">
           <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 text-slate-200 border border-slate-700/80 text-[11px] font-bold flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-              <span>Çevrimdışı Mod — Kayıtlı Resmi Tarife Gösteriliyor</span>
+              <span>Çevrimdışı — Sefer bilgisi doğrulanamadı</span>
             </div>
             <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-bold shrink-0">
               PWA Çevrimdışı

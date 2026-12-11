@@ -54,7 +54,7 @@ export function getTuryolSchedules(): RawOfficialTrip[] {
 
     const estDurationMins = estimateLegMinutes(route.category, route.destination);
     const fallbackPrice = route.category === "ADALAR" ? "230 ₺" : "65 ₺";
-    const resolvedPrice = route.price ?? fallbackPrice;
+    const resolvedPrice = route.price ?? "—";
     const platform = `${route.origin} Turyol İskelesi`;
 
     allTimes.forEach((depTime, tIdx) => {
@@ -72,7 +72,7 @@ export function getTuryolSchedules(): RawOfficialTrip[] {
         platform,
         platformSource: "unknown",
         price: resolvedPrice,
-        priceSource: "official-operator",
+        priceSource: route.price ? "official-operator" : "unknown",
         fareSourceUrl: snapshot.sourceUrl,
         runsWeekday: weekdaySet.has(depTime),
         runsSaturday: saturdaySet.has(depTime),

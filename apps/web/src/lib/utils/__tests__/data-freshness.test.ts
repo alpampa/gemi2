@@ -177,15 +177,14 @@ describe("resolveTripFreshness — tarife gizleme kapısı", () => {
     }
   });
 
-  it("uyarı eşiğini geçen kayıt bayattır ama gizlenmez", () => {
+  it("uyarı eşiğini geçen kayıt yayından gizlenir", () => {
     const f = resolveTripFreshness(iso(AGING_MAX_AGE_DAYS + 1), NOW);
     expect(f.level).toBe("STALE");
-    expect(f.isExpired).toBe(false);
+    expect(f.isExpired).toBe(true);
   });
 
   it("gizleme eşiğini aşan kayıt expire sayılır", () => {
     const f = resolveTripFreshness(iso(SCHEDULE_EXPIRY_DAYS + 1), NOW);
-    expect(f.level).toBe("STALE");
     expect(f.isExpired).toBe(true);
   });
 

@@ -94,9 +94,17 @@ function checkTripLike(rec, where, fallbackProv) {
       prev = toMin(st.time);
     }
   }
-  const prov = rec.sourceUrl || rec.verifiedAt || rec.sourceVerifiedAt || fallbackProv;
-  if (!prov) {
-    warnings.push(`${where}: kayıt-seviyesi sourceUrl/verifiedAt yok`);
+  if (rec.publicationStatus === "QUARANTINED") {
+    if (!rec.quarantineReason) errors.push(`${where}: karantina gerekçesi eksik`);
+    return;
+  }
+  const sourceUrl = rec.sourceUrl || fallbackProv?.sourceUrl;
+  const verifiedAt = rec.verifiedAt || rec.sourceVerifiedAt || fallbackProv?.verifiedAt;
+  if (!sourceUrl || !URL.canParse(sourceUrl) || new URL(sourceUrl).protocol !== "https:") {
+    errors.push(`${where}: geçerli HTTPS sourceUrl eksik`);
+  }
+  if (!isIsoDate(verifiedAt) || !/T.*(Z|[+-]\d{2}:\d{2})$/.test(verifiedAt) || Date.parse(verifiedAt) > Date.now()) {
+    errors.push(`${where}: doğrulama zamanı eksik, geçersiz veya gelecekte`);
   }
 }
 
@@ -175,7 +183,7 @@ const scraped = readJson(path.join(DATA_DIR, "official-scraped-schedules.json"))
 if (scraped) {
   const arr = Array.isArray(scraped) ? scraped : scraped.trips ?? scraped.schedules ?? [];
   arr.forEach((t, i) => checkTripLike(t, `scraped[${i}]`));
-  console.log(`• official-scraped-schedules.json: ${arr.length} sefer doğrulandı`);
+  console.log(`• official-scraped-schedules.json: ${arr.length} sefer incelendi`);
 }
 
 // ---------- 5. Duyuru snapshot'ı ----------
@@ -208,7 +216,8 @@ if (warnings.length) {
 
 if (errors.length) {
   console.error(`\nHATA: ${errors.length} yapısal/provens hatası:`);
-  errors.forEach((e) => console.error(`  ✗ ${e}`));
+  errors.slice(0, 20).forEach((e) => console.error(`  ✗ ${e}`));
+  if (errors.length > 20) console.error(`  ... ve ${errors.length - 20} ek hata`);
   process.exit(1);
 }
 

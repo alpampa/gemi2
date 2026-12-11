@@ -1,56 +1,47 @@
 {
-  "generatedAt": "2026-12-10T08:45:39.338Z",
-  "failures": [
-    {
-      "operator": "Şehir Hatları",
-      "error": "HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler"
-    },
-    {
-      "operator": "Mavi Marmara",
-      "error": "HTTP 403: https://durum.mavimarmara.net/feed.json"
-    },
-    {
-      "operator": "İDO",
-      "error": "HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=CANCEL_VOYAGE | HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=ADDITIONAL_VOYAGE"
-    }
-  ],
+  "generatedAt": "2026-12-11T07:01:21.642Z",
+  "failures": [],
   "coverage": [
     {
       "operator": "Şehir Hatları",
-      "status": "FAILED",
+      "status": "SCANNED",
       "url": "https://sehirhatlari.istanbul/tr/iptal-seferler",
-      "error": "HTTP 403: https://sehirhatlari.istanbul/tr/iptal-seferler",
-      "latencyMs": 372
+      "announcementCount": 11,
+      "latencyMs": 1188,
+      "via": "direct"
     },
     {
       "operator": "Dentur Avrasya",
       "status": "SCANNED",
       "url": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcementCount": 20,
-      "latencyMs": 301,
+      "latencyMs": 962,
       "via": "direct"
     },
     {
       "operator": "Mavi Marmara",
-      "status": "FAILED",
+      "status": "SCANNED",
       "url": "https://durum.mavimarmara.net/feed.json",
-      "error": "HTTP 403: https://durum.mavimarmara.net/feed.json",
-      "latencyMs": 87
+      "announcementCount": 1,
+      "latencyMs": 730,
+      "via": "direct",
+      "note": "Durum akışı Beşiktaş-Kabataş, Kabataş-Büyükada, Sirkeci-Büyükada hatlarını \"iptal\" gösteriyor; kaynağın son güncellemesi 11.12.2026, 0 gün önce."
     },
     {
       "operator": "Turyol",
       "status": "SCANNED",
       "url": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcementCount": 0,
-      "latencyMs": 1095,
+      "latencyMs": 500,
       "via": "direct"
     },
     {
       "operator": "İDO",
-      "status": "FAILED",
+      "status": "SCANNED",
       "url": "https://www.ido.com.tr/tr/iptal-seferler",
-      "error": "HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=CANCEL_VOYAGE | HTTP 403: https://api.ido.com.tr/idows/v2/announcements?searchType=ADDITIONAL_VOYAGE",
-      "latencyMs": 1035
+      "announcementCount": 103,
+      "latencyMs": 504,
+      "via": "direct"
     },
     {
       "operator": "Prens Tur",
@@ -61,9 +52,20 @@
   "sources": [
     {
       "operator": "Dentur Avrasya",
-      "fetchedAt": "2026-12-10T08:45:38.207Z",
+      "fetchedAt": "2026-12-11T07:01:20.451Z",
       "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular",
       "announcements": [
+        {
+          "id": "den-duyurusu-heybeliada-buyukada-sefer-duyurusu",
+          "operator": "Dentur Avrasya",
+          "title": "Heybeliada Büyükada Sefer Duyurusu",
+          "type": "INFO",
+          "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular/heybeliada-buyukada-sefer-duyurusu",
+          "sourceVerified": true,
+          "body": "Değerli yolcularımız, Emniyet tedbirleri kapsamında, hava muhalefeti (olumsuz hava ve deniz koşulları) nedeniyle adalar seferlerimiz gün boyu iptal",
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE"
+        },
         {
           "id": "den-duyurusu-heybeli-ada-buyuk-ada-sefer-duyurusu",
           "operator": "Dentur Avrasya",
@@ -272,31 +274,21 @@
           "body": "Değerli müşterilerimiz, Sevgililer Gününde, Sevgiliniz ile Mükemmel bir deneyim yaşamak için 1 Boğaz Turu bileti alana 1 Boğaz Turu bileti bedava",
           "publishedAt": "14.02.2026",
           "publishedAtSource": "SOURCE"
-        },
-        {
-          "id": "den-unutmadik-6-subat-2023-unutmadik",
-          "operator": "Dentur Avrasya",
-          "title": "6 Şubat 2023... UNUTMADIK..",
-          "type": "INFO",
-          "sourceUrl": "https://www.denturavrasya.com/tr-TR/duyurular/6-subat-2023-unutmadik",
-          "sourceVerified": true,
-          "publishedAt": "06.02.2026",
-          "publishedAtSource": "SOURCE"
         }
       ]
     },
     {
       "operator": "Mavi Marmara",
-      "fetchedAt": "2026-12-06T20:16:31.522Z",
+      "fetchedAt": "2026-12-11T07:01:20.451Z",
       "sourceUrl": "https://durum.mavimarmara.net/feed.json",
       "announcements": [
         {
-          "id": "mavi-marmara-durum-iptal-29.11.2026",
+          "id": "mavi-marmara-durum-iptal-11.12.2026",
           "operator": "Mavi Marmara",
-          "title": "İptal Seferler — 29.11.2026",
-          "body": "İptal Seferler:\nBeşiktaş-Kabataş\nKabataş-Büyükada\nSirkeci-Büyükada\nKaynak durum akışı bu hatları hâlâ \"iptal\" gösteriyor (son güncelleme: 29.11.2026).",
+          "title": "İptal Seferler — 11.12.2026",
+          "body": "İptal Seferler:\nBeşiktaş-Kabataş\nKabataş-Büyükada\nSirkeci-Büyükada\nKaynak durum akışı (son güncelleme: 11.12.2026).",
           "type": "CANCELLED_TRIPS",
-          "publishedAt": "29.11.2026",
+          "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
           "ongoing": true,
           "sourceUrl": "https://mavimarmara.net/",
@@ -306,23 +298,23 @@
     },
     {
       "operator": "Turyol",
-      "fetchedAt": "2026-12-10T08:45:38.207Z",
+      "fetchedAt": "2026-12-11T07:01:20.451Z",
       "sourceUrl": "https://turyol.com/Home/AktifPopupDuyurulari",
       "announcements": []
     },
     {
       "operator": "Şehir Hatları",
-      "fetchedAt": "2026-12-06T21:46:14.145Z",
+      "fetchedAt": "2026-12-11T07:01:20.451Z",
       "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
       "announcements": [
         {
-          "id": "sh-status-07.12.2026",
+          "id": "sh-status-11.12.2026",
           "operator": "Şehir Hatları",
-          "title": "Sefer Durumu — 07.12.2026",
-          "body": "İptal seferimiz bulunmamaktadır.",
-          "type": "INFO",
+          "title": "İptal Seferler — 11.12.2026",
+          "body": "11.12.2026\nDeğerli yolcularımız,\nElverişsiz hava koşulları sebebiyle aşağıdaki hatlardaki seferlerimiz gerçekleştirilemeyecektir.\nBostancı-Moda-Karaköy-Kabataş Hattı seferlerinin Moda uğraması\nBüyükada-Sedef Adası Hattı\nUzun boğaz Turu\nBilgilerinize sunarız.",
+          "type": "CANCELLED_TRIPS",
           "affectedLines": [],
-          "publishedAt": "07.12.2026",
+          "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://sehirhatlari.istanbul/tr/iptal-seferler",
           "sourceVerified": true
@@ -413,255 +405,31 @@
     },
     {
       "operator": "İDO",
-      "fetchedAt": "2026-12-06T21:46:14.145Z",
+      "fetchedAt": "2026-12-11T07:01:20.451Z",
       "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
       "announcements": [
         {
-          "id": "ido-cancel_voyage-07122026-0745-bandirmayenikapikadikoy071220260745",
+          "id": "ido-cancel_voyage-11122026-1200-yalovapendik111220261200",
           "operator": "İDO",
-          "title": "Bandırma-Yenikapı-Kadıköy 07.12.2026 07:45",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 07.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "title": "Yalova-Pendik 11.12.2026 12:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Yalova-Pendik 12:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
-            "07:45"
+            "12:00"
           ],
-          "publishedAt": "07.12.2026",
+          "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
           "sourceVerified": true
         },
         {
-          "id": "ido-cancel_voyage-07122026-0830-bursaarmutluarmutlutatilkoyuyenikapikadikoy07122",
+          "id": "ido-cancel_voyage-11122026-1400-pendikyalova111220261400",
           "operator": "İDO",
-          "title": "Bursa-Armutlu-Armutlu Tatil Köyü-Yenikapı-Kadıköy 07.12.2026 08:30",
-          "body": "Değerli Misafirimiz; Olumsuz Hava Koşulları nedeniyle 07.12.2026 Bursa-Armutlu-Armutlu Tatil Köyü-Yenikapı-Kadıköy 08:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "title": "Pendik-Yalova 11.12.2026 14:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Pendik-Yalova 14:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
-            "08:30"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-07122026-1735-kadikoyyenikapiarmutlubursa071220261735",
-          "operator": "İDO",
-          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 07.12.2026 17:35",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 07.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "17:35"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-07122026-1800-kadikoyyenikapibandirma071220261800",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Bandırma 07.12.2026 18:00",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 07.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:00"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-07122026-1830-bursaarmutluyenikapikadikoykabatas071220261830",
-          "operator": "İDO",
-          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 07.12.2026 18:30",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 07.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:30"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-08122026-0745-bandirmayenikapikadikoy081220260745",
-          "operator": "İDO",
-          "title": "Bandırma-Yenikapı-Kadıköy 08.12.2026 07:45",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 08.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "07:45"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-08122026-1735-kadikoyyenikapiarmutlubursa081220261735",
-          "operator": "İDO",
-          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 08.12.2026 17:35",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 08.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "17:35"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-08122026-1800-kadikoyyenikapibandirma081220261800",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Bandırma 08.12.2026 18:00",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 08.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:00"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-08122026-1830-bursaarmutluyenikapikadikoykabatas081220261830",
-          "operator": "İDO",
-          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 08.12.2026 18:30",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 08.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:30"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-09122026-0745-bandirmayenikapikadikoy091220260745",
-          "operator": "İDO",
-          "title": "Bandırma-Yenikapı-Kadıköy 09.12.2026 07:45",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 09.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "07:45"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-09122026-1735-kadikoyyenikapiarmutlubursa091220261735",
-          "operator": "İDO",
-          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 09.12.2026 17:35",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 09.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "17:35"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-09122026-1800-kadikoyyenikapibandirma091220261800",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Bandırma 09.12.2026 18:00",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 09.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:00"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-09122026-1830-bursaarmutluyenikapikadikoykabatas091220261830",
-          "operator": "İDO",
-          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 09.12.2026 18:30",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 09.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:30"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-10122026-0745-bandirmayenikapikadikoy101220260745",
-          "operator": "İDO",
-          "title": "Bandırma-Yenikapı-Kadıköy 10.12.2026 07:45",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 10.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "07:45"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-10122026-1735-kadikoyyenikapiarmutlubursa101220261735",
-          "operator": "İDO",
-          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 10.12.2026 17:35",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 10.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "17:35"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-10122026-1800-kadikoyyenikapibandirma101220261800",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Bandırma 10.12.2026 18:00",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 10.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:00"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-10122026-1830-bursaarmutluyenikapikadikoykabatas101220261830",
-          "operator": "İDO",
-          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 10.12.2026 18:30",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 10.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "18:30"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-cancel_voyage-11122026-0745-bandirmayenikapikadikoy111220260745",
-          "operator": "İDO",
-          "title": "Bandırma-Yenikapı-Kadıköy 11.12.2026 07:45",
-          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 11.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
-          "type": "CANCELLED_TRIPS",
-          "mentionedTimes": [
-            "07:45"
+            "14:00"
           ],
           "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
@@ -683,6 +451,34 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-11122026-1600-yalovapendik111220261600",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 11.12.2026 16:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Yalova-Pendik 16:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "16:00"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-11122026-1700-pendikyalova111220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 11.12.2026 17:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Pendik-Yalova 17:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-11122026-1735-kadikoyyenikapiarmutlubursa111220261735",
           "operator": "İDO",
           "title": "Kadikoy-Yenikapı-Armutlu-Bursa 11.12.2026 17:35",
@@ -690,6 +486,20 @@
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
             "17:35"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-11122026-1800-yalovapendik111220261800",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 11.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Yalova-Pendik 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
           ],
           "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
@@ -711,6 +521,62 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-11122026-1900-pendikyalova111220261900",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 11.12.2026 19:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Pendik-Yalova 19:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "19:00"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-11122026-2000-yalovapendik111220262000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 11.12.2026 20:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 11.12.2026 Yalova-Pendik 20:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "20:00"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-12122026-0700-pendikyalova121220260700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 12.12.2026 07:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Pendik-Yalova 07:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "07:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-12122026-0800-yalovapendik121220260800",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 08:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Yalova-Pendik 08:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "08:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-12122026-0831-bandirmayenikapikadikoy121220260831",
           "operator": "İDO",
           "title": "Bandırma-Yenikapı-Kadıköy 12.12.2026 08:31",
@@ -718,6 +584,20 @@
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
             "08:31"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-12122026-0900-pendikyalova121220260900",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 12.12.2026 09:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Pendik-Yalova 09:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "09:00"
           ],
           "publishedAt": "12.12.2026",
           "publishedAtSource": "SOURCE",
@@ -767,6 +647,34 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-12122026-1600-yalovapendik121220261600",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 16:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Yalova-Pendik 16:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "16:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-12122026-1700-pendikyalova121220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 12.12.2026 17:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Pendik-Yalova 17:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-12122026-1735-kadikoyyenikapiarmutlubursa121220261735",
           "operator": "İDO",
           "title": "Kadikoy-Yenikapı-Armutlu-Bursa 12.12.2026 17:35",
@@ -774,6 +682,20 @@
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
             "17:35"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-12122026-1800-yalovapendik121220261800",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 12.12.2026 Yalova-Pendik 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
           ],
           "publishedAt": "12.12.2026",
           "publishedAtSource": "SOURCE",
@@ -809,6 +731,20 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-13122026-0900-pendikyalova131220260900",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 13.12.2026 09:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Pendik-Yalova 09:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "09:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-13122026-1115-kabataskadikoyyenikapiarmutlubursa131220261115",
           "operator": "İDO",
           "title": "Kabataş-Kadıköy-Yenikapı-Armutlu-Bursa 13.12.2026 11:15",
@@ -823,6 +759,34 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-13122026-1400-yalovapendik131220261400",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 14:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Yalova-Pendik 14:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-13122026-1500-pendikyalova131220261500",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 13.12.2026 15:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Pendik-Yalova 15:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "15:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-13122026-1530-bursaarmutluyenikapikadikoykabatas131220261530",
           "operator": "İDO",
           "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 13.12.2026 15:30",
@@ -830,6 +794,48 @@
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
             "15:30"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-13122026-1600-yalovapendik131220261600",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 16:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Yalova-Pendik 16:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "16:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-13122026-1700-pendikyalova131220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 13.12.2026 17:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Pendik-Yalova 17:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-13122026-1800-yalovapendik131220261800",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Yalova-Pendik 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
           ],
           "publishedAt": "13.12.2026",
           "publishedAtSource": "SOURCE",
@@ -865,6 +871,20 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-cancel_voyage-13122026-1900-pendikyalova131220261900",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 13.12.2026 19:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Pendik-Yalova 19:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "19:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-cancel_voyage-13122026-1900-kadikoyyenikapibandirma131220261900",
           "operator": "İDO",
           "title": "Kadıköy-Yenikapı-Bandırma 13.12.2026 19:00",
@@ -872,6 +892,20 @@
           "type": "CANCELLED_TRIPS",
           "mentionedTimes": [
             "19:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-13122026-2000-yalovapendik131220262000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 20:00",
+          "body": "Değerli Misafirimiz; Teknik Sebepler nedeniyle 13.12.2026 Yalova-Pendik 20:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "20:00"
           ],
           "publishedAt": "13.12.2026",
           "publishedAtSource": "SOURCE",
@@ -935,281 +969,239 @@
           "sourceVerified": true
         },
         {
-          "id": "ido-change_voyage_time-07122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa07122",
+          "id": "ido-cancel_voyage-15122026-0745-bandirmayenikapikadikoy151220260745",
           "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 07.12.2026 15:00",
-          "body": "Değerli Misafirimiz; 07.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "title": "Bandırma-Yenikapı-Kadıköy 15.12.2026 07:45",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 15.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "07:45"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-15122026-1735-kadikoyyenikapiarmutlubursa151220261735",
+          "operator": "İDO",
+          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 15.12.2026 17:35",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 15.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:35"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-15122026-1800-kadikoyyenikapibandirma151220261800",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Bandırma 15.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 15.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-15122026-1830-bursaarmutluyenikapikadikoykabatas151220261830",
+          "operator": "İDO",
+          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 15.12.2026 18:30",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 15.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:30"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-16122026-0745-bandirmayenikapikadikoy161220260745",
+          "operator": "İDO",
+          "title": "Bandırma-Yenikapı-Kadıköy 16.12.2026 07:45",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 16.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "07:45"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-16122026-1735-kadikoyyenikapiarmutlubursa161220261735",
+          "operator": "İDO",
+          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 16.12.2026 17:35",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 16.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:35"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-16122026-1800-kadikoyyenikapibandirma161220261800",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Bandırma 16.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 16.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-16122026-1830-bursaarmutluyenikapikadikoykabatas161220261830",
+          "operator": "İDO",
+          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 16.12.2026 18:30",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 16.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:30"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-17122026-0745-bandirmayenikapikadikoy171220260745",
+          "operator": "İDO",
+          "title": "Bandırma-Yenikapı-Kadıköy 17.12.2026 07:45",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 17.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "07:45"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-17122026-1735-kadikoyyenikapiarmutlubursa171220261735",
+          "operator": "İDO",
+          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 17.12.2026 17:35",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 17.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:35"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-17122026-1800-kadikoyyenikapibandirma171220261800",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Bandırma 17.12.2026 18:00",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 17.12.2026 Kadıköy-Yenikapı-Bandırma 18:00 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:00"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-17122026-1830-bursaarmutluyenikapikadikoykabatas171220261830",
+          "operator": "İDO",
+          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 17.12.2026 18:30",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 17.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:30"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-18122026-0745-bandirmayenikapikadikoy181220260745",
+          "operator": "İDO",
+          "title": "Bandırma-Yenikapı-Kadıköy 18.12.2026 07:45",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 18.12.2026 Bandırma-Yenikapı-Kadıköy 07:45 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "07:45"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-18122026-1531-bandirmayenikapikadikoy181220261531",
+          "operator": "İDO",
+          "title": "Bandırma-Yenikapı-Kadıköy 18.12.2026 15:31",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 18.12.2026 Bandırma-Yenikapı-Kadıköy 15:31 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "15:31"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-18122026-1735-kadikoyyenikapiarmutlubursa181220261735",
+          "operator": "İDO",
+          "title": "Kadikoy-Yenikapı-Armutlu-Bursa 18.12.2026 17:35",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 18.12.2026 Kadikoy-Yenikapı-Armutlu-Bursa 17:35 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "17:35"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-cancel_voyage-18122026-1830-bursaarmutluyenikapikadikoykabatas181220261830",
+          "operator": "İDO",
+          "title": "Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18.12.2026 18:30",
+          "body": "Değerli Misafirimiz; Tarife Değişikliği nedeniyle 18.12.2026 Bursa-Armutlu-Yenikapı-Kadıköy-Kabataş 18:30 seferimizi iptal etmek zorunda kaldık. Anlayışınız için teşekkür ederiz.",
+          "type": "CANCELLED_TRIPS",
+          "mentionedTimes": [
+            "18:30"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-11122026-1000-yalovapendik111220261000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 11.12.2026 10:00",
+          "body": "Değerli Misafirimiz; 11.12.2026 Yalova-Pendik 10:00 seferimizin saati 11:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
           "type": "SCHEDULE_CHANGE",
           "mentionedTimes": [
-            "15:00"
+            "10:00"
           ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-07122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa07122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 07.12.2026 14:50",
-          "body": "Değerli Misafirimiz; 07.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:50"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-07122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa07122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 07.12.2026 14:00",
-          "body": "Değerli Misafirimiz; 07.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:00"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-07122026-1700-yalovapendik071220261700",
-          "operator": "İDO",
-          "title": "Yalova-Pendik 07.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 07.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-07122026-1700-pendikyalova071220261700",
-          "operator": "İDO",
-          "title": "Pendik-Yalova 07.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 07.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "07.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-08122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa08122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 08.12.2026 15:00",
-          "body": "Değerli Misafirimiz; 08.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "15:00"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-08122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa08122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 08.12.2026 14:50",
-          "body": "Değerli Misafirimiz; 08.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:50"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-08122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa08122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 08.12.2026 14:00",
-          "body": "Değerli Misafirimiz; 08.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:00"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-08122026-1700-yalovapendik081220261700",
-          "operator": "İDO",
-          "title": "Yalova-Pendik 08.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 08.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-08122026-1700-pendikyalova081220261700",
-          "operator": "İDO",
-          "title": "Pendik-Yalova 08.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 08.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "08.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-09122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa09122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 09.12.2026 15:00",
-          "body": "Değerli Misafirimiz; 09.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "15:00"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-09122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa09122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 09.12.2026 14:50",
-          "body": "Değerli Misafirimiz; 09.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:50"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-09122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa09122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 09.12.2026 14:00",
-          "body": "Değerli Misafirimiz; 09.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:00"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-09122026-1700-yalovapendik091220261700",
-          "operator": "İDO",
-          "title": "Yalova-Pendik 09.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 09.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-09122026-1700-pendikyalova091220261700",
-          "operator": "İDO",
-          "title": "Pendik-Yalova 09.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 09.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "09.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-10122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa10122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 10.12.2026 15:00",
-          "body": "Değerli Misafirimiz; 10.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "15:00"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-10122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa10122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 10.12.2026 14:50",
-          "body": "Değerli Misafirimiz; 10.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:50"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-change_voyage_time-10122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa10122",
-          "operator": "İDO",
-          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 10.12.2026 14:00",
-          "body": "Değerli Misafirimiz; 10.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
-          "type": "SCHEDULE_CHANGE",
-          "mentionedTimes": [
-            "14:00"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-10122026-1700-yalovapendik101220261700",
-          "operator": "İDO",
-          "title": "Yalova-Pendik 10.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 10.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "10.12.2026",
-          "publishedAtSource": "SOURCE",
-          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
-          "sourceVerified": true
-        },
-        {
-          "id": "ido-create_extra_voyage-10122026-1700-pendikyalova101220261700",
-          "operator": "İDO",
-          "title": "Pendik-Yalova 10.12.2026 17:00",
-          "body": "Değerli Misafirimiz; 10.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
-          "type": "INFO",
-          "mentionedTimes": [
-            "17:00"
-          ],
-          "publishedAt": "10.12.2026",
+          "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
           "sourceVerified": true
@@ -1236,6 +1228,20 @@
           "type": "SCHEDULE_CHANGE",
           "mentionedTimes": [
             "14:50"
+          ],
+          "publishedAt": "11.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-11122026-1400-yalovapendik111220261400",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 11.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 11.12.2026 Yalova-Pendik 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
           ],
           "publishedAt": "11.12.2026",
           "publishedAtSource": "SOURCE",
@@ -1299,6 +1305,34 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-change_voyage_time-12122026-1000-yalovapendik121220261000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 10:00",
+          "body": "Değerli Misafirimiz; 12.12.2026 Yalova-Pendik 10:00 seferimizin saati 11:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "10:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-12122026-1200-yalovapendik121220261200",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 12:00",
+          "body": "Değerli Misafirimiz; 12.12.2026 Yalova-Pendik 12:00 seferimizin saati 13:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "12:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-change_voyage_time-12122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa12122",
           "operator": "İDO",
           "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 12.12.2026 15:00",
@@ -1327,6 +1361,20 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-change_voyage_time-12122026-1400-yalovapendik121220261400",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 12.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 12.12.2026 Yalova-Pendik 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-change_voyage_time-12122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa12122",
           "operator": "İDO",
           "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 12.12.2026 14:00",
@@ -1341,6 +1389,34 @@
           "sourceVerified": true
         },
         {
+          "id": "ido-change_voyage_time-12122026-1900-pendikyalova121220261900",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 12.12.2026 19:00",
+          "body": "Değerli Misafirimiz; 12.12.2026 Pendik-Yalova 19:00 seferimizin saati 20:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "19:00"
+          ],
+          "publishedAt": "12.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-13122026-1000-yalovapendik131220261000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 10:00",
+          "body": "Değerli Misafirimiz; 13.12.2026 Yalova-Pendik 10:00 seferimizin saati 11:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "10:00"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
           "id": "ido-change_voyage_time-13122026-1130-bursaarmutluarmutlutatilkoyuyenikapikadikoy13122",
           "operator": "İDO",
           "title": "Bursa-Armutlu-Armutlu Tatil Köyü-Yenikapı-Kadıköy 13.12.2026 11:30",
@@ -1348,6 +1424,20 @@
           "type": "SCHEDULE_CHANGE",
           "mentionedTimes": [
             "11:30"
+          ],
+          "publishedAt": "13.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-13122026-1200-yalovapendik131220261200",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 13.12.2026 12:00",
+          "body": "Değerli Misafirimiz; 13.12.2026 Yalova-Pendik 12:00 seferimizin saati 13:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "12:00"
           ],
           "publishedAt": "13.12.2026",
           "publishedAtSource": "SOURCE",
@@ -1462,6 +1552,300 @@
             "17:00"
           ],
           "publishedAt": "14.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-15122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa15122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15.12.2026 15:00",
+          "body": "Değerli Misafirimiz; 15.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "15:00"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-15122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa15122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15.12.2026 14:50",
+          "body": "Değerli Misafirimiz; 15.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:50"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-15122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa15122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 15.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-15122026-1700-yalovapendik151220261700",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 15.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 15.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-15122026-1700-pendikyalova151220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 15.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 15.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "15.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-16122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa16122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 16.12.2026 15:00",
+          "body": "Değerli Misafirimiz; 16.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "15:00"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-16122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa16122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 16.12.2026 14:50",
+          "body": "Değerli Misafirimiz; 16.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:50"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-16122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa16122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 16.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 16.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-16122026-1700-yalovapendik161220261700",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 16.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 16.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-16122026-1700-pendikyalova161220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 16.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 16.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "16.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-17122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa17122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 17.12.2026 15:00",
+          "body": "Değerli Misafirimiz; 17.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "15:00"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-17122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa17122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 17.12.2026 14:50",
+          "body": "Değerli Misafirimiz; 17.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:50"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-17122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa17122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 17.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 17.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-17122026-1700-yalovapendik171220261700",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 17.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 17.12.2026 Yalova-Pendik 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-17122026-1700-pendikyalova171220261700",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 17.12.2026 17:00",
+          "body": "Değerli Misafirimiz; 17.12.2026 Pendik-Yalova 17:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "17:00"
+          ],
+          "publishedAt": "17.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-18122026-1500-kadikoyyenikapiarmutlutatilkoyuarmutlubursa18122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 18.12.2026 15:00",
+          "body": "Değerli Misafirimiz; 18.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 15:00 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "15:00"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-18122026-1450-kadikoyyenikapiarmutlutatilkoyuarmutlubursa18122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 18.12.2026 14:50",
+          "body": "Değerli Misafirimiz; 18.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:50 seferimizin saati 14:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:50"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-18122026-1400-kadikoyyenikapiarmutlutatilkoyuarmutlubursa18122",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 18.12.2026 14:00",
+          "body": "Değerli Misafirimiz; 18.12.2026 Kadıköy-Yenikapı-Armutlu Tatil Köyü-Armutlu-Bursa 14:00 seferimizin saati 15:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "14:00"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-change_voyage_time-18122026-1900-kadikoyyenikapibandirma181220261900",
+          "operator": "İDO",
+          "title": "Kadıköy-Yenikapı-Bandırma 18.12.2026 19:00",
+          "body": "Değerli Misafirimiz; 18.12.2026 Kadıköy-Yenikapı-Bandırma 19:00 seferimizin saati 18:00 olarak değiştirilmiştir. Anlayışınız için teşekkür ederiz.",
+          "type": "SCHEDULE_CHANGE",
+          "mentionedTimes": [
+            "19:00"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-18122026-2000-yalovapendik181220262000",
+          "operator": "İDO",
+          "title": "Yalova-Pendik 18.12.2026 20:00",
+          "body": "Değerli Misafirimiz; 18.12.2026 Yalova-Pendik 20:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "20:00"
+          ],
+          "publishedAt": "18.12.2026",
+          "publishedAtSource": "SOURCE",
+          "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
+          "sourceVerified": true
+        },
+        {
+          "id": "ido-create_extra_voyage-18122026-2000-pendikyalova181220262000",
+          "operator": "İDO",
+          "title": "Pendik-Yalova 18.12.2026 20:00",
+          "body": "Değerli Misafirimiz; 18.12.2026 Pendik-Yalova 20:00 için ek sefer düzenlenecektir. Bilgilerinize sunarız.",
+          "type": "INFO",
+          "mentionedTimes": [
+            "20:00"
+          ],
+          "publishedAt": "18.12.2026",
           "publishedAtSource": "SOURCE",
           "sourceUrl": "https://www.ido.com.tr/tr/iptal-seferler",
           "sourceVerified": true

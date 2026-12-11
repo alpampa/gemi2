@@ -81,6 +81,8 @@ export interface RawOfficialTrip {
    * yayımlanmadı. Arayüz "doğrudan sefer" demek yerine "doğrulanamadı" der.
    */
   stopsUnverified?: boolean;
+  publicationStatus?: "QUARANTINED";
+  quarantineReason?: string;
   sourceUrl?: string;
   /** Ücret farklı bir resmî sayfadan doğrulandıysa o sayfanın adresi. */
   fareSourceUrl?: string;

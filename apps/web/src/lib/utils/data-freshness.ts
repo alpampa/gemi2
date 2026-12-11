@@ -35,17 +35,10 @@ export const AGING_MAX_AGE_DAYS = 7;
 /**
  * Tarife kaydının YAYINDAN GİZLENME eşiği (gün).
  *
- * Uyarı eşiklerinden (2/7 gün) farklıdır: 7 günü geçen kayıt "bayat" olarak
- * işaretlenir ama hâlâ gösterilir; 45 gün boyunca hiç doğrulanmamış kayıt ise
- * artık güncel kabul edilmez ve sefer listesinden çıkarılır (AGENTS.md:
- * "doğrulama süresi dolan sefer bilgisi gizlenmelidir").
- *
- * 45 gün gerekçesi: resmî tarifeler sezonluk (yaz/kış) dönemlerde sabit kalır;
- * 45 gün, bir sezonluk dönemin büyük bölümünde hiçbir doğrulama yapılmadığı
- * anlamına gelir ve gizleme için muhafazakâr bir alt sınırdır. Eşik tek
- * kaynaktır; değiştirilirse docs/DATA-SYNC.md de güncellenmelidir.
+ * Günlük kaynak kontrolü için 36 saatlik yayın süresi. Süre milisaniye
+ * düzeyinde değerlendirilir; eksik kanıt yayın kapısında ayrıca reddedilir.
  */
-export const SCHEDULE_EXPIRY_DAYS = 45;
+export const SCHEDULE_EXPIRY_DAYS = 1.5;
 
 // ---------- DUYURU TAZELİĞİ (dakika sınıfı; iptal duyuruları için) ----------
 
@@ -213,6 +206,6 @@ export function resolveTripFreshness(
     ageDays: base.ageDays,
     level: base.level,
     verifiedOnLabel: base.verifiedOnLabel,
-    isExpired: base.ageDays != null && base.ageDays > SCHEDULE_EXPIRY_DAYS,
+    isExpired: base.ageDays != null && nowMs - Date.parse(verifiedAt!) > SCHEDULE_EXPIRY_DAYS * MS_PER_DAY,
   };
 }

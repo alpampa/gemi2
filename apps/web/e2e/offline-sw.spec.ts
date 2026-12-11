@@ -94,7 +94,8 @@ test.describe("Service Worker — zayıf ağ dayanıklılığı", () => {
       // Sözleşme: çevrimdışıyken minimal "çevrimdışısınız" sayfasına değil,
       // önbellekteki uygulama kabuğuna düşülür (X-Vapur-Shell=cached).
       expect(res?.headers()["x-vapur-shell"]).toBe("cached");
-      await expect(page.getByRole("navigation", { name: "Ana gezinme" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Sefer bilgisi doğrulanamadı" })).toBeVisible();
+      await expect(page.getByRole("button", { name: /seferi, detay için açın/ })).toHaveCount(0);
     } finally {
       await context.setOffline(false);
     }

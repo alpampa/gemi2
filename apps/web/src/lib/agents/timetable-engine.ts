@@ -1,11 +1,10 @@
 import { OFFICIAL_SCHEDULES_DATA, RawOfficialTrip } from '../data/official-schedules';
 import type { ScheduleCardDto, SchedulesResponse, TripStatus } from '@/lib/types/schedule';
-import { getOfficialRouteFare } from '@/lib/data/official-fares';
-import { selfHealTripRecord } from '@/lib/agents/self-healing-engine';
 import { checkTurkishHoliday } from '@/lib/utils/holiday-calendar';
 import { getIstanbulParts, istanbulIsoFor, nightRolloverDayOffset } from '@/lib/utils/istanbul-time';
 import { sanitizeTripTiming } from '@/lib/utils/timetable-integrity';
 import { normalizePierName } from '@/lib/data/piers';
+import { getOperatorRecord } from '@/lib/data/operator-registry';
 import { resolveTripFreshness } from '@/lib/utils/data-freshness';
 
 /**
@@ -105,6 +104,22 @@ export function checkTripRunsOnDay(
   return { runsToday, runsWeekday, runsSaturday, runsSunday };
 }
 
+export function hasTariffEvidence(trip: Pick<RawOfficialTrip, "operator" | "sourceUrl" | "verifiedAt" | "publicationStatus">, nowMs: number): boolean {
+  if (trip.publicationStatus === "QUARANTINED") return false;
+  const stamp = trip.verifiedAt;
+  if (!stamp || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(stamp)) return false;
+  const instant = Date.parse(stamp);
+  const datePart = stamp.slice(0, 10);
+  const calendarDate = new Date(datePart + "T00:00:00Z");
+  if (!Number.isFinite(calendarDate.getTime()) || calendarDate.toISOString().slice(0, 10) !== datePart) return false;
+  if (!Number.isFinite(instant) || instant > nowMs) return false;
+  const url = URL.canParse(trip.sourceUrl ?? "") ? new URL(trip.sourceUrl!) : null;
+  const operator = getOperatorRecord(trip.operator);
+  if (!url || !operator || url.protocol !== "https:" || url.username || url.password || url.port || url.pathname === "/") return false;
+  const host = new URL(operator.officialWebsite).hostname.replace(/^www\./, "");
+  return url.hostname.replace(/^www\./, "") === host;
+}
+
 /**
  * Builds schedule DTOs for the current day and tags day-type availability
  * so users can also inspect Weekday / Saturday / Sunday-Holiday timetables.
@@ -153,7 +168,7 @@ export async function getLiveOrOfficialSchedules(options?: {
         );
       const timing = sanitizeTripTiming({
         departureTime: trip.departureTime,
-        arrivalTime: trip.arrivalTime,
+        arrivalTime: trip.arrivalSource === "derived" ? undefined : trip.arrivalTime,
         stops: cleanedStops && cleanedStops.length > 0 ? cleanedStops : undefined,
       });
       return {
@@ -166,34 +181,31 @@ export async function getLiveOrOfficialSchedules(options?: {
       };
     });
 
-  // 2. Harita: ham resmî seferleri gün tipi bayraklarıyla tam DTO'ya çevir.
-  // TAZELİK KAPISI (AGENTS.md): doğrulama süresi SCHEDULE_EXPIRY_DAYS'i aşan
-  // kayıt yayımlanmaz. Tarihi BİLİNMEYEN kayıt gizlenmez (kanıtsız silme
-  // yapılmaz); "UNKNOWN" olarak işaretlenir ve kullanıcıya tarihi yok denir.
-  const assessedTrips = sanitizedTrips.map((trip) => ({
-    trip,
-    freshness: resolveTripFreshness(trip.verifiedAt, nowMs),
-  }));
-  const publishedTrips = assessedTrips.filter((x) => !x.freshness.isExpired);
-  const expiredCount = assessedTrips.length - publishedTrips.length;
+  // Conflicting versions of the same operator record require review.
+  const signatures = new Map<string, string>();
+  const conflicts = new Set<string>();
+  const assessedTrips = sanitizedTrips.map((trip) => {
+    const key = JSON.stringify([trip.operator, trip.id]);
+    const { verifiedAt } = trip;
+    const signature = JSON.stringify(trip);
+    const previous = signatures.get(key);
+    if (previous !== undefined && previous !== signature) conflicts.add(key);
+    signatures.set(key, signature);
+    const freshness = resolveTripFreshness(verifiedAt, nowMs);
+    return { trip, key, freshness, verified: hasTariffEvidence(trip, nowMs) };
+  });
+  const publishedTrips = assessedTrips.filter(
+    (entry) => entry.verified && !entry.freshness.isExpired && !conflicts.has(entry.key),
+  );
+  const expiredCount = assessedTrips.filter((entry) => entry.verified && entry.freshness.isExpired).length;
 
   const schedules: ScheduleCardDto[] = publishedTrips.map(({ trip: rawTrip, freshness }) => {
     const dayFlags = checkTripRunsOnDay(rawTrip, { ...ist, isoWeekday: toIsoWeekday(ist.dayOfWeek) });
-    const trip = selfHealTripRecord(rawTrip);
+    const trip = rawTrip;
     const [hh, mm] = trip.departureTime.split(':');
 
-    // ÜCRET KURALI: Şehir Hatları seferleri resmi İBB/ŞH tarife tablosundan
-    // (rota + gece penceresi duyarlı) fiyatlanır; diğer operatörlerde (Turyol,
-    // Mavi Marmara, Dentur, Prens Tur) operatörün kendi doğrulanmış fiyatı esastır.
-    const officialFare = getOfficialRouteFare(trip.origin, trip.destination, trip.departureTime);
-    const operatorPrice = trip.price && trip.price.trim() !== "" ? trip.price : undefined;
-    const resolvedPrice = trip.operator === "Şehir Hatları"
-      ? officialFare.fullFare
-      : (operatorPrice ?? officialFare.fullFare);
-    const priceSource: "official-operator" | "official-fare-table" =
-      trip.operator !== "Şehir Hatları" && operatorPrice
-        ? "official-operator"
-        : "official-fare-table";
+    const resolvedPrice = trip.priceSource === "official-operator" ? trip.price : "—";
+    const priceSource = trip.priceSource === "official-operator" ? "official-operator" as const : "unknown" as const;
 
     // Gece seferi (00:00-04:59 kalkış) akşam saatlerinde (20:00+) görüntülenirken
     // kalkış yarına taşınır: 23:50'de 00:15 seferi "GİTTİ" değil "yaklaşan" olur.
@@ -243,13 +255,13 @@ export async function getLiveOrOfficialSchedules(options?: {
       status,
       delayText,
       targetTimeIso: targetIso,
-      platform: trip.platform ?? "",
-      platformSource: trip.platformSource ?? (trip.platform ? "official" : "unknown"),
+      platform: trip.platformSource === "official" ? trip.platform : "",
+      platformSource: trip.platformSource ?? "unknown",
       price: resolvedPrice,
       priceSource,
       progress,
       category: trip.category || (trip.destination.includes('ada') || trip.origin.includes('ada') || trip.destination === 'Büyükada' || trip.origin === 'Büyükada' ? 'ADALAR' : 'BOGAZ'),
-      stops: trip.stops && trip.stops.length > 0 ? trip.stops : undefined,
+      stops: !trip.stopsUnverified && trip.stops && trip.stops.length > 0 ? trip.stops : undefined,
       stopsUnverified: trip.stopsUnverified || undefined,
       arrivalTime: trip.arrivalTime,
       derivedArrivalTime: trip.derivedArrivalTime,
@@ -265,6 +277,7 @@ export async function getLiveOrOfficialSchedules(options?: {
       runsSaturday: dayFlags.runsSaturday,
       runsSunday: dayFlags.runsSunday,
       runsOnWeekdays: rawTrip.runsOnWeekdays,
+      sourceUrl: rawTrip.sourceUrl,
       verifiedAt: freshness.verifiedAt ?? undefined,
       freshnessLevel: freshness.level,
     };
@@ -291,7 +304,7 @@ export async function getLiveOrOfficialSchedules(options?: {
       totalCount: assessedTrips.length,
       publishedCount: schedules.length,
       expiredCount,
-      undatedCount: publishedTrips.filter((x) => x.freshness.level === "UNKNOWN").length,
+      undatedCount: assessedTrips.length - schedules.length - expiredCount,
       oldestVerifiedAt,
       newestVerifiedAt,
     },

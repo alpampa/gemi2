@@ -127,3 +127,10 @@ Kurallar:
   `docs/OFFICIAL-DATA-REQUEST.md`.
 - Kalıcı depo (KV) ve dakikalık izlemeye yönelik barındırma kararları kullanıcıda
   (bkz. DUZELTME_RAPORU.md, Faz 3.4).
+
+
+## 11 Aralık 2026 yayın kapısı
+
+Tarife yayın süresi son başarılı doğrulamadan itibaren 36 saattir. Kaynağı veya kontrol zamanı eksik, gelecekte tarihli ve aynı kimlikte çelişen kayıt yayımlanmaz. Eski Şehir Hatları ham kayıtları QUARANTINED ve gerekçesiyle korunur. Yeniden yayın için resmî belge eşlemesi ve güncel kontrol zamanı gerekir. Tarama zamanı toplama sırasında kaydedilir. Dentur kayıtları doğrudan hat sayfası URL’sini taşır. Hatalı kaynakta son kontrol ileri alınmaz. Günlük toplayıcı sonucu, yayın kapısı ve üretim sürümü ayrı izlenmelidir.
+
+İstemci boş sunucu yanıtını cihaz tarifesiyle doldurmaz. Service worker, ağdan doğrulanamayan gezinmede geçmiş yolcu HTML’i yerine doğrulanamadı ekranı gösterir.

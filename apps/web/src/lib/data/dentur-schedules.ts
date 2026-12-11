@@ -93,10 +93,10 @@ export function getDenturSchedules(): RawOfficialTrip[] {
       // Sürekli sefer: arrivalTime pencere bitişi değil (gece yarısını aşabilir),
       // selfHeal gerçekçi seyir süresiyle doldurur. Gerçek pencere continuousUntil'da.
       arrivalTime: isContinues ? undefined : r.arrivalTime,
-      platform: `${r.origin} Dentur İskelesi`,
-      price:
-        r.price ??
-        (toCategory(lineKey) === "ADALAR" ? ADA_FARE : CITY_FARE_UNVERIFIED),
+      platform: "",
+      platformSource: "unknown",
+      price: r.price ?? "—",
+      priceSource: r.price ? "official-operator" : "unknown",
       stops: r.stops && r.stops.length > 0 ? r.stops : undefined,
       runsWeekday: runs.runsWeekday,
       runsSaturday: runs.runsSaturday,
@@ -106,7 +106,7 @@ export function getDenturSchedules(): RawOfficialTrip[] {
       serviceFrequencyLabel: r.serviceFrequencyLabel,
       serviceWindows: r.serviceWindows,
       lineName: r.line,
-      sourceUrl: DENTUR_SOURCE_URL,
+      sourceUrl: r.sourceUrl,
       // Doğrulama damgası: JSON'un üretildiği an (canlı scrape zamanı).
       verifiedAt: denturRaw.generatedAt,
     });

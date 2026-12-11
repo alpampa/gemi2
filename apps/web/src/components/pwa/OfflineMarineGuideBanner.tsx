@@ -64,7 +64,7 @@ export function OfflineMarineGuideBanner() {
     return (
       <div className="bg-emerald-600 text-white px-3 py-1.5 text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-sm z-50">
         <Wifi size={13} />
-        <span>Bağlantı kuruldu — Canlı sefer ve meteoroloji verileri güncel.</span>
+        <span>Bağlantı kuruldu — Güncel bilgileri almak için sayfayı yenileyin.</span>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export function OfflineMarineGuideBanner() {
     <div className="bg-amber-600/95 text-slate-950 px-3 py-1.5 text-[11px] font-extrabold flex items-center justify-between gap-2 z-50">
       <div className="flex items-center gap-1.5 truncate">
         <WifiOff size={13} className="shrink-0" />
-        <span className="truncate">Çevrimdışı Mod — 692 Resmi Sefer Cihaz Hafızasından Çalışıyor</span>
+        <span className="truncate">Çevrimdışı — Sefer bilgisi doğrulanamadı</span>
       </div>
       <span className="px-1.5 py-0.5 rounded bg-black/15 text-[9px] font-mono shrink-0">ÇEVRİMDIŞI</span>
     </div>

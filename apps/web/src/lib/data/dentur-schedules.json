@@ -1,7 +1,7 @@
 {
   "operator": "Dentur Avrasya",
   "sourceBase": "https://www.denturavrasya.com/tr-TR/hatlarimiz/*",
-  "generatedAt": "2026-12-10T08:45:12.483Z",
+  "generatedAt": "2026-12-11T07:03:55.695Z",
   "scrapedAtUserAgent": "Vapur-Sync-Agent/3.0 (resmi denturavrasya.com sayfalarından birebir)",
   "note": "Sayfalarda birebir yazılı saatler kaydedildi; 'Sürekli Sefer' pencereleri isContinuous ile işaretlidir, sahte dakika üretilmedi.",
   "failures": [],
@@ -12,7 +12,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "07:30"
+      "departureTime": "07:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -20,7 +21,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "08:00"
+      "departureTime": "08:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -28,7 +30,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "08:30"
+      "departureTime": "08:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -36,7 +39,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "09:00"
+      "departureTime": "09:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -44,7 +48,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "09:30"
+      "departureTime": "09:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -52,7 +57,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "10:00"
+      "departureTime": "10:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -60,7 +66,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "10:30"
+      "departureTime": "10:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -68,7 +75,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "11:00"
+      "departureTime": "11:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -76,7 +84,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "11:30"
+      "departureTime": "11:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -84,7 +93,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "12:00"
+      "departureTime": "12:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -92,7 +102,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "12:30"
+      "departureTime": "12:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -100,7 +111,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "13:00"
+      "departureTime": "13:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -108,7 +120,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "13:30"
+      "departureTime": "13:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -116,7 +129,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "14:00"
+      "departureTime": "14:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -124,7 +138,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "14:30"
+      "departureTime": "14:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -132,7 +147,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "15:00"
+      "departureTime": "15:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -140,7 +156,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "15:30"
+      "departureTime": "15:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -148,7 +165,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "16:00"
+      "departureTime": "16:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -156,7 +174,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "16:30"
+      "departureTime": "16:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -164,7 +183,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "17:00"
+      "departureTime": "17:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -172,7 +192,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "17:30"
+      "departureTime": "17:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -180,7 +201,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "18:00"
+      "departureTime": "18:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -188,7 +210,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "18:30"
+      "departureTime": "18:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -196,7 +219,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "19:00"
+      "departureTime": "19:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -204,7 +228,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "19:30"
+      "departureTime": "19:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -212,7 +237,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "20:00"
+      "departureTime": "20:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -220,7 +246,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "20:30"
+      "departureTime": "20:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -228,7 +255,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "21:00"
+      "departureTime": "21:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -236,7 +264,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "07:30"
+      "departureTime": "07:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -244,7 +273,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "08:00"
+      "departureTime": "08:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -252,7 +282,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "08:30"
+      "departureTime": "08:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -260,7 +291,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "09:00"
+      "departureTime": "09:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -268,7 +300,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "09:30"
+      "departureTime": "09:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -276,7 +309,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "10:00"
+      "departureTime": "10:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -284,7 +318,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "10:30"
+      "departureTime": "10:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -292,7 +327,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "11:00"
+      "departureTime": "11:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -300,7 +336,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "11:30"
+      "departureTime": "11:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -308,7 +345,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "12:00"
+      "departureTime": "12:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -316,7 +354,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "12:30"
+      "departureTime": "12:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -324,7 +363,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "13:00"
+      "departureTime": "13:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -332,7 +372,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "13:30"
+      "departureTime": "13:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -340,7 +381,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "14:00"
+      "departureTime": "14:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -348,7 +390,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "14:30"
+      "departureTime": "14:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -356,7 +399,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "15:00"
+      "departureTime": "15:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -364,7 +408,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "15:30"
+      "departureTime": "15:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -372,7 +417,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "16:00"
+      "departureTime": "16:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -380,7 +426,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "16:30"
+      "departureTime": "16:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -388,7 +435,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "17:00"
+      "departureTime": "17:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -396,7 +444,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "17:30"
+      "departureTime": "17:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -404,7 +453,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "18:00"
+      "departureTime": "18:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -412,7 +462,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "18:30"
+      "departureTime": "18:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -420,7 +471,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "19:00"
+      "departureTime": "19:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -428,7 +480,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "19:30"
+      "departureTime": "19:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -436,7 +489,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "20:00"
+      "departureTime": "20:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -444,7 +498,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "20:30"
+      "departureTime": "20:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -452,71 +507,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "WEEKDAY_SAT",
-      "departureTime": "21:00"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "08:30"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "09:00"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "09:30"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "10:00"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "10:30"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "11:00"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "11:30"
-    },
-    {
-      "line": "Beşiktaş-Kadıköy",
-      "origin": "Beşiktaş",
-      "destination": "Kadıköy",
-      "directionLabel": "Beşiktaş → Kadıköy",
-      "dayType": "SUNDAY",
-      "departureTime": "12:00"
+      "departureTime": "21:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -524,7 +516,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "12:30"
+      "departureTime": "08:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -532,7 +525,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "13:00"
+      "departureTime": "09:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -540,7 +534,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "13:30"
+      "departureTime": "09:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -548,7 +543,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "14:00"
+      "departureTime": "10:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -556,7 +552,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "14:30"
+      "departureTime": "10:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -564,7 +561,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "15:00"
+      "departureTime": "11:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -572,7 +570,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "15:30"
+      "departureTime": "11:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -580,7 +579,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "16:00"
+      "departureTime": "12:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -588,7 +588,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "16:30"
+      "departureTime": "12:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -596,7 +597,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "17:00"
+      "departureTime": "13:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -604,7 +606,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "17:30"
+      "departureTime": "13:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -612,7 +615,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "18:00"
+      "departureTime": "14:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -620,7 +624,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "18:30"
+      "departureTime": "14:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -628,7 +633,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "19:00"
+      "departureTime": "15:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -636,7 +642,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "19:30"
+      "departureTime": "15:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -644,7 +651,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "20:00"
+      "departureTime": "16:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -652,7 +660,8 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "20:30"
+      "departureTime": "16:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -660,7 +669,80 @@
       "destination": "Kadıköy",
       "directionLabel": "Beşiktaş → Kadıköy",
       "dayType": "SUNDAY",
-      "departureTime": "21:00"
+      "departureTime": "17:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "17:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "18:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "18:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "19:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "19:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "20:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "20:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
+    },
+    {
+      "line": "Beşiktaş-Kadıköy",
+      "origin": "Beşiktaş",
+      "destination": "Kadıköy",
+      "directionLabel": "Beşiktaş → Kadıköy",
+      "dayType": "SUNDAY",
+      "departureTime": "21:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -668,7 +750,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "08:30"
+      "departureTime": "08:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -676,7 +759,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "09:00"
+      "departureTime": "09:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -684,7 +768,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "09:30"
+      "departureTime": "09:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -692,7 +777,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "10:00"
+      "departureTime": "10:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -700,7 +786,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "10:30"
+      "departureTime": "10:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -708,7 +795,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "11:00"
+      "departureTime": "11:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -716,7 +804,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "11:30"
+      "departureTime": "11:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -724,7 +813,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "12:00"
+      "departureTime": "12:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -732,7 +822,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "12:30"
+      "departureTime": "12:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -740,7 +831,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "13:00"
+      "departureTime": "13:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -748,7 +840,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "13:30"
+      "departureTime": "13:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -756,7 +849,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "14:00"
+      "departureTime": "14:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -764,7 +858,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "14:30"
+      "departureTime": "14:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -772,7 +867,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "15:00"
+      "departureTime": "15:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -780,7 +876,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "15:30"
+      "departureTime": "15:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -788,7 +885,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "16:00"
+      "departureTime": "16:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -796,7 +894,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "16:30"
+      "departureTime": "16:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -804,7 +903,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "17:00"
+      "departureTime": "17:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -812,7 +912,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "17:30"
+      "departureTime": "17:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -820,7 +921,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "18:00"
+      "departureTime": "18:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -828,7 +930,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "18:30"
+      "departureTime": "18:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -836,7 +939,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "19:00"
+      "departureTime": "19:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -844,7 +948,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "19:30"
+      "departureTime": "19:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -852,7 +957,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "20:00"
+      "departureTime": "20:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -860,7 +966,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "20:30"
+      "departureTime": "20:30",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Beşiktaş-Kadıköy",
@@ -868,7 +975,8 @@
       "destination": "Beşiktaş",
       "directionLabel": "Kadıköy → Beşiktaş",
       "dayType": "SUNDAY",
-      "departureTime": "21:00"
+      "departureTime": "21:00",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy"
     },
     {
       "line": "Adalar",
@@ -891,7 +999,8 @@
           "name": "HEYBELİADA",
           "time": "11:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -914,7 +1023,8 @@
           "name": "HEYBELİADA",
           "time": "13:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -937,7 +1047,8 @@
           "name": "KABATAŞ",
           "time": "16:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -960,7 +1071,8 @@
           "name": "KABATAŞ",
           "time": "17:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -983,7 +1095,8 @@
           "name": "HEYBELİADA",
           "time": "11:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -1006,7 +1119,8 @@
           "name": "HEYBELİADA",
           "time": "13:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -1029,7 +1143,8 @@
           "name": "KABATAŞ",
           "time": "16:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Adalar",
@@ -1052,7 +1167,8 @@
           "name": "KABATAŞ",
           "time": "17:00"
         }
-      ]
+      ],
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1080,7 +1196,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1101,7 +1218,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1122,7 +1240,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1150,7 +1269,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1171,7 +1291,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Kabataş",
@@ -1192,7 +1313,8 @@
           "note": "Her 20 dakikada bir"
         }
       ],
-      "price": "51,81₺"
+      "price": "51,81₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas"
     },
     {
       "line": "Üsküdar-Beşiktaş",
@@ -1203,7 +1325,8 @@
       "departureTime": "06:10",
       "isContinuous": true,
       "continuousUntil": "00:45",
-      "price": "50,15 ₺"
+      "price": "50,15 ₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas"
     },
     {
       "line": "Üsküdar-Beşiktaş",
@@ -1214,7 +1337,8 @@
       "departureTime": "06:20",
       "isContinuous": true,
       "continuousUntil": "00:45",
-      "price": "50,15 ₺"
+      "price": "50,15 ₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas"
     },
     {
       "line": "Üsküdar-Beşiktaş",
@@ -1225,7 +1349,8 @@
       "departureTime": "06:20",
       "isContinuous": true,
       "continuousUntil": "01:00",
-      "price": "50,15 ₺"
+      "price": "50,15 ₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas"
     },
     {
       "line": "Üsküdar-Beşiktaş",
@@ -1236,7 +1361,8 @@
       "departureTime": "06:30",
       "isContinuous": true,
       "continuousUntil": "01:00",
-      "price": "50,15 ₺"
+      "price": "50,15 ₺",
+      "sourceUrl": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas"
     }
   ]
 }

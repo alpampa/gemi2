@@ -86,6 +86,7 @@ export interface ScheduleCardDto {
 
   /** Kaydın resmî kaynaktan son doğrulanma zamanı (ISO). Bilinmiyorsa yok. */
   verifiedAt?: string;
+  sourceUrl?: string;
   /** Tazelik seviyesi; UNKNOWN = doğrulama tarihi yok (taze iddia edilmez). */
   freshnessLevel?: "FRESH" | "AGING" | "STALE" | "UNKNOWN";
 }
@@ -98,7 +99,7 @@ export interface ScheduleDataQuality {
   publishedCount: number;
   /** Doğrulama süresi dolduğu için gizlenen kayıt sayısı */
   expiredCount: number;
-  /** Doğrulama tarihi bilinmeyen (gizlenmeyen) kayıt sayısı */
+  /** Kaynağı doğrulanamadığı veya çelişkili olduğu için gizlenen kayıt sayısı */
   undatedCount: number;
   /** Yayımlanan kayıtlar arasındaki en eski/en yeni doğrulama damgası */
   oldestVerifiedAt: string | null;

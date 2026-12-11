@@ -20,7 +20,7 @@
  *  6. Runtime cache en fazla 60 giriş tutar; en eski girişler atılır.
  */
 
-const CACHE_NAME = 'vapur-cache-v10';
+const CACHE_NAME = 'vapur-cache-v11';
 const RUNTIME_MAX_ENTRIES = 60;
 const NAVIGATION_TIMEOUT_MS = 3000;
 /**
@@ -152,12 +152,12 @@ function withShellMarker(response) {
  */
 async function cachedShellResponse(req) {
   const cached = await caches.match(req, { ignoreVary: true });
-  if (cached) return withShellMarker(cached);
+  if (cached) return withShellMarker(offlinePageResponse());
 
   const rootFallback =
     (await caches.match('/', { ignoreVary: true })) ||
     (await caches.match(new URL('/', req.url).href, { ignoreVary: true }));
-  if (rootFallback) return withShellMarker(rootFallback);
+  if (rootFallback) return withShellMarker(offlinePageResponse());
 
   return null;
 }
@@ -172,8 +172,8 @@ function offlinePageResponse() {
       'background:#070e1e;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center">' +
       '<main style="padding:24px;max-width:420px">' +
       '<div style="font-size:40px">⛴️</div>' +
-      '<h1 style="font-size:18px;margin:12px 0 6px">Çevrimdışısınız</h1>' +
-      '<p style="color:#94a3b8;font-size:13px;line-height:1.6">İnternet bağlantınız geri geldiğinde seferler ve harita yeniden yüklenecektir.</p>' +
+      '<h1 style="font-size:18px;margin:12px 0 6px">Sefer bilgisi doğrulanamadı</h1>' +
+      '<p style="color:#94a3b8;font-size:13px;line-height:1.6">Güncel bilgileri almak için bağlantınızı kontrol edip sayfayı yenileyin.</p>' +
       '</main></body></html>',
     {
       status: 503,

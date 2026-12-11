@@ -90,7 +90,7 @@ describe("resmî tarife veri seti — zaman tutarlılığı", () => {
   it("motorun ürettiği DTO'larda yayımlanan zaman sırası tutarlıdır", async () => {
     const { getLiveOrOfficialSchedules } = await import("@/lib/agents/timetable-engine");
     const res = await getLiveOrOfficialSchedules({
-      nowMs: Date.UTC(2026, 11, 3, 6, 0),
+      nowMs: Date.parse("2026-11-05T00:00:00+03:00"),
     });
 
     const bad: string[] = [];
@@ -130,6 +130,7 @@ describe("resmî tarife veri seti — zaman tutarlılığı", () => {
     }
 
     expect(bad).toEqual([]);
-    expect(res.schedules.length).toBeGreaterThan(1000);
+    expect(res.schedules.length).toBeGreaterThan(0);
+    expect(res.schedules.every((trip) => trip.sourceUrl && trip.verifiedAt && trip.freshnessLevel !== "UNKNOWN")).toBe(true);
   }, 90000);
 });
