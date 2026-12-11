@@ -57,7 +57,9 @@ Salt okunur kaynak araştırması komutları şunlardır.
 
 - Canlı resmî kaynak kontrolünde 6 işletmeci denendi, 6 kontrol başarılı, 0 tamamen başarısız; 1 işletmecide otomatik kanal yok. Bu sayılar olay yakalama doğruluğu değildir.
 - 7 ana sayfa HTTP ile okunabildi, 63 aday kanal bulundu. Temiz tarayıcı 6 işletmeci için kanıt topladı; İDO ana sayfasında zaman aşımı kaydedildi. İDO’nun JSON servisi ayrı olarak okunabildi.
-- Yeni merkezî güvenilirlik dosyasında 35 test, tam web birim testlerinde 502 test geçti. Tarihî resmî duyuru fixture’ları gerçek dünya doğrulaması yerine geçmez. Eşleştirme testlerinin sentetik tarife kanıtı üretime yazılmaz.
-- ESLint 0 hata ve mevcut 148 uyarıyla tamamlandı. Üretim derlemesi ve mobil kabul kontrollerinin temiz bağımlılıklı çalışma alanı doğrulaması sürüyor; sonuç bu kayda eklenecek.
+- Yeni merkezî güvenilirlik dosyasında 35 test, tam web birim testlerinde 505 test geçti. Tarihî resmî duyuru fixture’ları gerçek dünya doğrulaması yerine geçmez. Eşleştirme testlerinin sentetik tarife kanıtı üretime yazılmaz.
+- Standart Turbopack üretim derlemesi ve derleme içindeki TypeScript kontrolü temiz bağımlılıklı çalışma alanında geçti. ESLint 0 hata ve mevcut 148 uyarıyla tamamlandı. Gizli anahtar taraması temiz.
+- Yerel üretim API kontrolünde 17 duyuru ve 2 sefer eşleştirmesi döndü. Dönen duyurularda eksik resmî kaynak veya kontrol zamanı yoktu. Bu, 11 Aralık 2026 11:18 İstanbul saatiyle yapılan noktasal kontroldür.
+- Mobil kabul testlerinin sonucu doğrulama tamamlandığında bu kayda eklenecek.
 
 Yeni yolcu saat/ücret/durak/gemi verisi eklenmedi. BUDO yalnız kaynak izleme kaydıdır. Bu çalışma alanının üretime dağıtıldığı veya 5 dakikalık görevin etkinleştirildiği iddia edilmez.
