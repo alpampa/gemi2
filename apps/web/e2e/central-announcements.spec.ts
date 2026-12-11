@@ -45,3 +45,33 @@ test("kaynak yönetimi anahtarsız okunamaz veya çalıştırılamaz",async({req
   expect((await request.get("/api/admin/source-monitor")).status()).toBe(401);
   expect((await request.post("/api/admin/source-monitor")).status()).toBe(401);
 });
+
+
+test("yönetici kaynak paneli kanıtı, eski/yeni sürümü ve geciken turu gösterir",async({page},testInfo)=>{
+  const at=new Date().toISOString();
+  // Bu senaryoda yalnız panel görünümü mock edilir. Gerçek anahtarsız
+  // endpoint reddi üstteki ayrı testte sunucuda doğrulanır.
+  await page.addInitScript(()=>sessionStorage.setItem("vapur_admin_key","ui-fixture-only"));
+  await page.route("**/api/telemetry/stats",route=>route.fulfill({contentType:"application/json",body:"null"}));
+  await page.route("**/api/audit",route=>route.fulfill({status:401,json:{error:"fixture"}}));
+  await page.route("**/api/ads",route=>route.fulfill({status:401,json:{error:"fixture"}}));
+  await page.route("**/api/admin/source-monitor",route=>route.fulfill({json:{
+    storage:"memory",health:[],recentChanges:[],lastTick:null,
+    discovery:{checks:[],history:[]},
+    heartbeat:{lastTickAt:null,overdue:true,persistent:false,note:"Sentetik panel doğrulaması."},
+    inventory:[{operator:"Dentur Avrasya",website:"https://www.denturavrasya.com",timetableSources:[],pollMinutes:5,discoveryMinutes:30,unsupported:[],channels:[{label:"Resmî duyurular",url:"https://www.denturavrasya.com/tr-TR/duyurular",method:"GET"}]}],
+    events:[{id:"ui-event",operator:"Dentur Avrasya",status:"PENDING_VERIFICATION",effect:"STOP_SKIP",categories:["BOGAZ"],firstSeenAt:at,lastVerifiedAt:at,times:[],piers:[],canonicalContent:"fixture",
+      reviewReasons:["Sentetik kapsam incelemesi gerekiyor."],evidence:[{announcementId:"fixture",url:"https://www.denturavrasya.com/tr-TR/duyurular",checkedAt:at,contentHash:"fixture"}],
+      versions:[{at,title:"Sentetik inceleme kaydı",body:"Önceki kaynak metni",effect:"STOP_SKIP",contentHash:"old"},{at,title:"Sentetik inceleme kaydı",body:"Yeni kaynak metni",effect:"STOP_SKIP",contentHash:"new"}],
+    }],
+  }}));
+  await gotoReady(page,"/admin");
+  await page.getByRole("button",{name:"Kaynak ve iptal izleme",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Merkezî kaynak ve iptal izleme"})).toBeVisible();
+  await expect(page.getByText(/Arka plan turu gecikti/)).toBeVisible();
+  await page.locator("summary").filter({hasText:"Sentetik inceleme kaydı"}).click();
+  await expect(page.getByText("Önceki kaynak metni",{exact:true})).toBeVisible();
+  await expect(page.getByText("Yeni kaynak metni",{exact:true})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Resmî kanıt",exact:true})).toHaveAttribute("href","https://www.denturavrasya.com/tr-TR/duyurular");
+  await page.screenshot({path:testInfo.outputPath("source-monitor.png"),fullPage:true});
+});
