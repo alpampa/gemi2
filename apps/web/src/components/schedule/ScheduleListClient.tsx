@@ -325,7 +325,7 @@ export function ScheduleListClient({
   }, [disruptions]);
 
   // Yalnız sunucunun doğrulama kapısından geçen seferler gösterilir.
-  const effectiveSchedules = isOnline ? schedules : [];
+  const effectiveSchedules = useMemo(() => isOnline ? schedules : [], [isOnline, schedules]);
   const [sponsoredAds, setSponsoredAds] = useState<SponsoredAdOffer[]>(() => getSponsoredAdsStore());
 
   useEffect(() => {
