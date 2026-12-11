@@ -212,12 +212,13 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
       if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
+      if (url.includes("beyden.net")) return new Response('<div class="popup">Beyden Beykoz-Yeniköy 16.10.2026 10:00 seferi iptal edilmiştir.</div>', {status:200});
       if (url.includes("budo.burulas.com.tr")) return new Response(`<div class="headerTitle">${url.includes("AllAnnouncements") ? "Tüm Duyurular" : "İptal Seferler"}</div><div class="specialOffer"><div class="lostItem">İptal Sefer Bulunamadı</div></div>`,{status:200});
       throw new Error(`beklenmeyen URL: ${url}`);
     });
   }
 
-  it("ilk tur: 6 firma kontrol edilir, sağlık OK, değişiklikler kalıcı yazılır", async () => {
+  it("ilk tur: 7 firma kontrol edilir, sağlık OK, değişiklikler kalıcı yazılır", async () => {
     vi.stubGlobal("fetch", okFetch());
     const result = await runMonitorTick({
       trigger: "test",
@@ -227,8 +228,8 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
       now: new Date("2026-10-16T10:00:00Z"),
     });
 
-    expect(result.checksAttempted).toBe(6);
-    expect(result.checksSucceeded).toBe(6);
+    expect(result.checksAttempted).toBe(7);
+    expect(result.checksSucceeded).toBe(7);
     expect(result.checksFailed).toBe(0);
     expect(result.noSource).toBe(1);
     expect(result.skippedByBackoff).toBe(0);
@@ -242,7 +243,7 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
     expect(state.health.find((h) => h.operator === "Prens Tur")?.status).toBe("NO_SOURCE");
     expect(state.recentChanges.length).toBeGreaterThan(0);
     expect(state.lastTick?.persisted).toBe(true);
-    expect(state.archives.size).toBe(6);
+    expect(state.archives.size).toBe(7);
   });
 
   it("ikinci tur (aynı kaynak): yeni ANNOUNCED üretmez (idempotent)", async () => {
@@ -261,14 +262,15 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
       if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
+      if (url.includes("beyden.net")) return new Response('<div class="popup">Beyden Beykoz-Yeniköy 16.10.2026 10:00 seferi iptal edilmiştir.</div>', {status:200});
       if (url.includes("budo.burulas.com.tr")) return new Response(`<div class="headerTitle">${url.includes("AllAnnouncements") ? "Tüm Duyurular" : "İptal Seferler"}</div><div class="specialOffer"><div class="lostItem">İptal Sefer Bulunamadı</div></div>`,{status:200});
       throw new Error(`beklenmeyen URL: ${url}`);
     });
     vi.stubGlobal("fetch", failing);
 
     const first = await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:00:00Z") });
-    expect(first.checksAttempted).toBe(6);
-    expect(first.checksSucceeded).toBe(5);
+    expect(first.checksAttempted).toBe(7);
+    expect(first.checksSucceeded).toBe(6);
     expect(first.checksFailed).toBe(1);
     const shHealth = (await getMonitorState()).health.find((h) => h.operator === "Şehir Hatları");
     expect(shHealth?.status).toBe("UNREACHABLE");
@@ -278,7 +280,7 @@ describe("runMonitorTick (uçtan uca, sahte kaynaklar)", () => {
 
     const second = await runMonitorTick({ trigger: "test", now: new Date("2026-10-16T10:00:30Z") });
     expect(second.skippedByBackoff).toBe(1);
-    expect(second.checksAttempted).toBe(5);
+    expect(second.checksAttempted).toBe(6);
     expect(second.operators.find((o) => o.operator === "Şehir Hatları")?.skipped).toBe(true);
   });
 

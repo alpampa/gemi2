@@ -6,6 +6,9 @@ import { sanitizeTripTiming } from '@/lib/utils/timetable-integrity';
 import { normalizePierName } from '@/lib/data/piers';
 import { getOperatorRecord } from '@/lib/data/operator-registry';
 import { resolveTripFreshness } from '@/lib/utils/data-freshness';
+import { classifyTrip } from '@/lib/utils/schedule-category';
+import { isOfficialAnnouncementUrl, isVerificationFresh } from '@/lib/utils/announcement-evidence';
+import { readRuntimeTariffs } from '@/lib/agents/runtime-feed';
 
 /**
  * Returns current Istanbul time components (UTC+3)
@@ -79,7 +82,7 @@ export function checkTripRunsOnDay(
    */
   if (trip.runsOnWeekdays && trip.runsOnWeekdays.length > 0) {
     const days = trip.runsOnWeekdays;
-    const effectiveDay = ist.isHoliday ? 7 : ist.isoWeekday;
+    const effectiveDay = ist.isHoliday && !trip.sourceVoyageId ? 7 : ist.isoWeekday;
     return {
       runsToday: days.includes(effectiveDay),
       runsWeekday: days.some((d) => d >= 1 && d <= 5),
@@ -116,8 +119,7 @@ export function hasTariffEvidence(trip: Pick<RawOfficialTrip, "operator" | "sour
   const url = URL.canParse(trip.sourceUrl ?? "") ? new URL(trip.sourceUrl!) : null;
   const operator = getOperatorRecord(trip.operator);
   if (!url || !operator || url.protocol !== "https:" || url.username || url.password || url.port || url.pathname === "/") return false;
-  const host = new URL(operator.officialWebsite).hostname.replace(/^www\./, "");
-  return url.hostname.replace(/^www\./, "") === host;
+  return isOfficialAnnouncementUrl(trip.operator, url.href);
 }
 
 /**
@@ -138,6 +140,11 @@ export async function getLiveOrOfficialSchedules(options?: {
   const yearStr = ist.year;
   const monthStr = String(ist.month).padStart(2, '0');
   const dayStr = String(ist.day).padStart(2, '0');
+  const today = `${yearStr}-${monthStr}-${dayStr}`;
+  const runtime = options?.nowMs === undefined ? await readRuntimeTariffs(nowMs) : null;
+  // Üretimde paylaşılan yayın okunamazsa eski derleme/snapshot tekrar güncel sayılmaz.
+  // Sabit zaman enjeksiyonu yalnız yerel denetim ve mevcut test sözleşmesi içindir.
+  const allTrips = runtime?.trips ?? (options?.nowMs !== undefined || process.env.NODE_ENV === "test" ? OFFICIAL_SCHEDULES_DATA : []);
 
   // 1. Sanitize: veri kaynağındaki bozuk kayıtları temizle
   //   - departureTime "HH:mm" formatında değilse kayıt atlanır
@@ -146,7 +153,7 @@ export async function getLiveOrOfficialSchedules(options?: {
   //     varış kalkıştan önceyse veya duraklar geriye gidiyorsa o alan YAYIMLANMAZ.
   //     Eski "17:00'den sonraysa gece yarısıdır" varsayımı kaldırıldı; saat
   //     tahmini yapılmaz, "doğrulanamadı" denir.
-  const sanitizedTrips: RawOfficialTrip[] = OFFICIAL_SCHEDULES_DATA
+  const sanitizedTrips: RawOfficialTrip[] = allTrips
     .filter(trip => /^\d{2}:\d{2}$/.test(trip.departureTime))
     .filter(trip =>
       !trip.origin.includes('...') && !trip.destination.includes('...')
@@ -192,7 +199,9 @@ export async function getLiveOrOfficialSchedules(options?: {
     if (previous !== undefined && previous !== signature) conflicts.add(key);
     signatures.set(key, signature);
     const freshness = resolveTripFreshness(verifiedAt, nowMs);
-    return { trip, key, freshness, verified: hasTariffEvidence(trip, nowMs) };
+    const periodValid = (!trip.effectiveFrom || today >= trip.effectiveFrom) && (!trip.effectiveUntil || today <= trip.effectiveUntil);
+    const dateValid = !trip.serviceDate || trip.serviceDate >= today;
+    return { trip, key, freshness, verified: hasTariffEvidence(trip, nowMs) && periodValid && dateValid && Boolean(classifyTrip(trip)) };
   });
   const publishedTrips = assessedTrips.filter(
     (entry) => entry.verified && !entry.freshness.isExpired && !conflicts.has(entry.key),
@@ -211,7 +220,7 @@ export async function getLiveOrOfficialSchedules(options?: {
     // kalkış yarına taşınır: 23:50'de 00:15 seferi "GİTTİ" değil "yaklaşan" olur.
     // Kural tek kaynaktır: nightRolloverDayOffset (istanbul-time).
     const targetIso =
-      istanbulIsoFor(trip.departureTime, nowMs, nightRolloverDayOffset(trip.departureTime, nowMs) === 1) ??
+      (trip.serviceDate ? `${trip.serviceDate}T${hh}:${mm}:00+03:00` : istanbulIsoFor(trip.departureTime, nowMs, nightRolloverDayOffset(trip.departureTime, nowMs) === 1)) ??
       `${yearStr}-${monthStr}-${dayStr}T${hh}:${mm}:00+03:00`;
     const targetTimeMs = new Date(targetIso).getTime();
     const diff = targetTimeMs - nowMs;
@@ -244,6 +253,7 @@ export async function getLiveOrOfficialSchedules(options?: {
     const h12 = hNum % 12 === 0 ? 12 : hNum % 12;
     const dep12 = `${h12}:${String(mNum).padStart(2, '0')} ${isPm ? 'PM' : 'AM'}`;
 
+    if (trip.operationalStatus === "CANCELLED" && trip.serviceDate === today && isVerificationFresh(trip.operationalCheckedAt, nowMs)) status = "CANCELLED";
     return {
       id: trip.id,
       origin: trip.origin,
@@ -260,7 +270,13 @@ export async function getLiveOrOfficialSchedules(options?: {
       price: resolvedPrice,
       priceSource,
       progress,
-      category: trip.category || (trip.destination.includes('ada') || trip.origin.includes('ada') || trip.destination === 'Büyükada' || trip.origin === 'Büyükada' ? 'ADALAR' : 'BOGAZ'),
+      category: classifyTrip(trip),
+      serviceDate: trip.serviceDate,
+      validityKind: trip.validityKind,
+      effectiveFrom: trip.effectiveFrom,
+      effectiveUntil: trip.effectiveUntil,
+      operationalCheckedAt: trip.operationalCheckedAt,
+      operationalStatus: trip.operationalStatus,
       stops: !trip.stopsUnverified && trip.stops && trip.stops.length > 0 ? trip.stops : undefined,
       stopsUnverified: trip.stopsUnverified || undefined,
       arrivalTime: trip.arrivalTime,
@@ -272,7 +288,7 @@ export async function getLiveOrOfficialSchedules(options?: {
       serviceNote: trip.serviceNote,
       serviceWindows: trip.serviceWindows,
       lineName: trip.lineName,
-      runsToday: dayFlags.runsToday,
+      runsToday: dayFlags.runsToday && (!trip.serviceDate || trip.serviceDate === today),
       runsWeekday: dayFlags.runsWeekday,
       runsSaturday: dayFlags.runsSaturday,
       runsSunday: dayFlags.runsSunday,

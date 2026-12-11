@@ -473,6 +473,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       if (url.includes("durum.mavimarmara.net")) return new Response(mmFeed, { status: 200 });
       if (url.includes("turyol.com")) return new Response(turyolHtml, { status: 200 });
       if (url.includes("api.ido.com.tr")) return new Response(idoFeed, { status: 200 });
+      if (url.includes("beyden.net")) return new Response('<div class="popup">Beyden Beykoz-Yeniköy 16.10.2026 10:00 seferi iptal edilmiştir.</div>', {status:200});
       if (url.includes("budo.burulas.com.tr")) return new Response(`<div class="headerTitle">${url.includes("AllAnnouncements") ? "Tüm Duyurular" : "İptal Seferler"}</div><div class="specialOffer"><div class="lostItem">İptal Sefer Bulunamadı</div></div>`, {status:200});
       throw new Error(`beklenmeyen URL: ${url}`);
     });
@@ -484,6 +485,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
       expect(failures).toHaveLength(0);
       expect(snapshots.map((s) => s.operator).sort()).toEqual([
         "BUDO",
+        "Beyden",
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",
@@ -496,6 +498,7 @@ describe("KULLANICI KURALI: TÜM firmalar taranır (çok-firmalı tarama)", () =
         .sort();
       expect(scanned).toEqual([
         "BUDO",
+        "Beyden",
         "Dentur Avrasya",
         "Mavi Marmara",
         "Turyol",

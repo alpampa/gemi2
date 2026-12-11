@@ -30,6 +30,7 @@ export function useAnnouncements(refreshMs = 60 * 1000) {
         setData({
           announcements: Array.isArray(json.announcements) ? json.announcements : [],
           disruptions: Array.isArray(json.disruptions) ? json.disruptions : [],
+          previousDisruptions: Array.isArray(json.previousDisruptions) ? json.previousDisruptions : [...useAnnouncementStore.getState().previousDisruptions,...useAnnouncementStore.getState().disruptions],
           sourceHealth: Array.isArray(json.sourceHealth) ? json.sourceHealth : [],
           recentChanges: Array.isArray(json.recentChanges) ? json.recentChanges : [],
           coverage: Array.isArray(json.meta?.coverage) ? json.meta.coverage : [],
@@ -46,6 +47,7 @@ export function useAnnouncements(refreshMs = 60 * 1000) {
         if (cancelled) return;
         const previous = useAnnouncementStore.getState();
         setData({ announcements: [], disruptions: [],
+          previousDisruptions:[...previous.previousDisruptions,...previous.disruptions],
           coverage: previous.coverage.map(c => ({ ...c, status: "FAILED", error: "Duyuru servisine erişilemedi; bilgi doğrulanamadı." })),
         });
         setError(e instanceof Error ? e.message : "Duyuru alınamadı");
@@ -64,6 +66,7 @@ export function useAnnouncements(refreshMs = 60 * 1000) {
       if (!stale.size && announcements.length === state.announcements.length) return;
       const ids = new Set(announcements.map(a => a.operator+"|"+a.id));
       setData({ announcements, disruptions:state.disruptions.filter(d => ids.has(d.operator+"|"+d.announcementId)),
+        previousDisruptions:[...state.previousDisruptions,...state.disruptions.filter(d=>!ids.has(d.operator+"|"+d.announcementId))],
         coverage:state.coverage.map(c => stale.has(c.operator) ? { ...c,status:"FAILED",error:"Resmî kaynak kontrolünün süresi doldu." } : c),
         sourceHealth:state.sourceHealth,recentChanges:state.recentChanges,liveScanAt:state.liveScanAt,snapshotGeneratedAt:state.snapshotGeneratedAt });
     },30_000);

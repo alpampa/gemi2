@@ -10,6 +10,7 @@ import { reconcileOperationalEvents } from "@/lib/agents/operational-events";
 import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 import { hasAnnouncementEvidence, isVerificationFresh } from "@/lib/utils/announcement-evidence";
 import { classifyOperationalEffect } from "@/lib/utils/operational-effect";
+import type { RawOfficialTrip } from "@/lib/data/official-schedules";
 
 export type CoverageWithFallback = OperatorScanReport & {
   usedFallback?: boolean;
@@ -36,6 +37,7 @@ export function buildAnnouncementsPayload(input: {
   health: readonly OperatorHealth[];
   todayTr: string;
   nowMs?: number;
+  trips?: readonly RawOfficialTrip[];
 }): {
   announcements: OperatorAnnouncement[];
   disruptions: TripDisruption[];
@@ -88,7 +90,7 @@ export function buildAnnouncementsPayload(input: {
     const key = a.operator+"|"+a.publishedAt+"|"+(a.body || a.title).replace(/\s+/g," ").trim();
     if (seen.has(key)) return false;
     seen.add(key); return true;
-  }).map(a => ({ ...a, checkedAt:coverageByOperator.get(a.operator)?.checkedAt }));
+  }).map(a => ({ ...a, checkedAt:a.checkedAt ?? coverageByOperator.get(a.operator)?.checkedAt }));
 
   const freshnessFor = (operator: string): DisruptionFreshness => {
     const cov = coverageByOperator.get(operator);
@@ -102,7 +104,7 @@ export function buildAnnouncementsPayload(input: {
     input.coverage.filter((c) => c.status === "SCANNED").map((c) => c.operator),
   );
 
-  const disruptions = matchAnnouncementsToTrips(announcements, { nowMs })
+  const disruptions = matchAnnouncementsToTrips(announcements, { nowMs, trips: input.trips })
     .filter((d) => d.kind === "CANCELLED" && scannedOperators.has(d.operator))
     .map((d) => ({ ...d, freshness: freshnessFor(d.operator) }));
 

@@ -109,12 +109,12 @@ describe("tripMatchesCategory", () => {
     expect(tripMatchesCategory(trip, "ADALAR")).toBe(false);
   });
 
-  it("kategori yazılı değilse eski ada sezgisi korunur", () => {
+  it("kategori yazılı değilse uç iskelelerden dört kategori belirlenir", () => {
     expect(
       tripMatchesCategory({ origin: "Bostancı", destination: "Büyükada" }, "ADALAR")
     ).toBe(true);
     expect(
-      tripMatchesCategory({ origin: "Kadıköy", destination: "Karaköy" }, "BOGAZ")
+      tripMatchesCategory({ origin: "Kadıköy", destination: "Karaköy" }, "IC_HATLAR")
     ).toBe(true);
     expect(
       tripMatchesCategory({ origin: "Kadıköy", destination: "Karaköy" }, "DIS_HATLAR")

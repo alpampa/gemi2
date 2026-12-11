@@ -16,7 +16,7 @@ export interface SponsoredAdOffer {
   whatsappPhone?: string;
   whatsappPrefillText?: string;
   targetPiers: string[];
-  routeCategory: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+  routeCategory: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
   billingModel: SponsoredBillingModel;
   monthlyFeeTry: number;
   commissionRateText: string;
@@ -192,7 +192,7 @@ export function createSponsoredAd(newAd: Omit<SponsoredAdOffer, "id" | "impressi
 export function selectContextualSponsoredAd(
   ads: SponsoredAdOffer[],
   context: {
-    selectedCategory: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+    selectedCategory: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
     selectedOrigin: string;
     selectedDestination: string;
     searchQuery: string;

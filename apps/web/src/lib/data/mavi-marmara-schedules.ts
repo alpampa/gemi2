@@ -79,8 +79,8 @@ function buildBostanciTrip(
     stopsUnverified: true,
     platform: opts.platform,
     platformSource: "unknown",
-    price: snapshot.bostanciAdalarFare ?? "151,23 ₺",
-    priceSource: "official-operator",
+    price: snapshot.bostanciAdalarFare ?? "—",
+    priceSource: snapshot.bostanciAdalarFare ? "official-operator" : "unknown",
     fareSourceUrl: snapshot.fareSourceUrl,
     ...(opts.starred ? NOT_SUNDAY_HOLIDAY : EVERYDAY),
     stops: opts.stops?.map((s) => ({

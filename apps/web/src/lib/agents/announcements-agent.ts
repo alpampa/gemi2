@@ -780,6 +780,23 @@ function maviMarmaraStaleReason(
 
 export const ANNOUNCEMENT_SOURCES: AnnouncementSource[] = [
   {
+    operator: "Beyden", url: "https://www.beyden.net/",
+    channels: [{ label: "resmî ana sayfa / popup", url: "https://www.beyden.net/",
+      validate: html => /Beyden/i.test(html) && /YENİKÖY|Yeniköy|YENIKOY|yenikoy/i.test(html),
+      parser: html => {
+        const $ = load(html); const out: OperatorAnnouncement[] = [];
+        $("script,style").remove();
+        $("[class*=popup],[id*=popup],[class*=modal],[role=dialog]").each((_, el) => {
+          const body = $(el).text().replace(/\s+/g," ").trim(); const date = extractTrDate(body);
+          if (!date || !/sefer|iptal/i.test(body)) return;
+          out.push({id:"beyden-"+contentKey(body),operator:"Beyden",title:"Beyden resmî sefer duyurusu",body,
+            type:classifyAnnouncement(body),publishedAt:date,publishedAtSource:"SOURCE",sourceUrl:"https://www.beyden.net/",sourceVerified:true});
+        }); return out;
+      }, emptyIsUnverified:true,
+      emptyReason: () => "Ana sayfa okundu; görsel/popup ve sosyal kanalların tamamı tarihli metin olarak doğrulanamadı. İptal bilgisi doğrulanamadı.",
+    }],
+  },
+  {
     operator: "BUDO", url: "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
     channels: [
       {

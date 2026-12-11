@@ -53,8 +53,11 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { writeLocalStorageValue, removeLocalStorageValue, useLocalStorageValue } from "@/hooks/useLocalStorageValue";
 import { LiveTripTrackerBar } from "@/components/schedule/LiveTripTrackerBar";
 import { IslandHopPickerModal } from "@/components/schedule/IslandHopPickerModal";
-import { PIER_GEO_COORDINATES, calculateDistanceKm, isIslandRoute } from "@/lib/data/piers";
-import { tripMatchesCategory, type TripCategoryFilter } from "@/lib/utils/schedule-category";
+import { PIER_GEO_COORDINATES, calculateDistanceKm } from "@/lib/data/piers";
+import { classifyTrip, tripMatchesCategory, type TripCategoryFilter } from "@/lib/utils/schedule-category";
+import { resolveTripFreshness } from "@/lib/utils/data-freshness";
+import { confirmedDisruptionsForDate, disruptionServiceDate } from "@/lib/utils/dated-disruption";
+import { isVerificationFresh } from "@/lib/utils/announcement-evidence";
 import { DIS_HAT_UNVERIFIED_NOTE, DIS_HAT_DAY_HINT } from "@/lib/data/dis-hat-schedules";
 import { IMMINENT_DEPARTURE_MS, FAST_TICK_THRESHOLD_MIN, SLOW_TICK_INTERVAL_MS } from "@/lib/constants";
 import { useAnnouncements } from "@/hooks/useAnnouncements";
@@ -207,7 +210,7 @@ export function ScheduleListClient({
       // Paylaşılan bir rota bağlantısıyla gelindiğinde kategori kilidini aç
       if (!catParam) setSelectedCategory("ALL");
     }
-    if (catParam === "ADALAR" || catParam === "BOGAZ" || catParam === "DIS_HATLAR" || catParam === "ALL") {
+    if (catParam === "IC_HATLAR" || catParam === "ADALAR" || catParam === "BOGAZ" || catParam === "DIS_HATLAR" || catParam === "ALL") {
       setSelectedCategory(catParam);
     }
     if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= initialDateKey && dateParam <= addDateDays(initialDateKey, 14)) {
@@ -300,6 +303,7 @@ export function ScheduleListClient({
   useAnnouncements();
   const announcements = useAnnouncementStore((s) => s.announcements);
   const disruptions = useAnnouncementStore((s) => s.disruptions);
+  const previousDisruptions = useAnnouncementStore((s) => s.previousDisruptions);
   const coverage = useAnnouncementStore((s) => s.coverage);
 
   // AI 1: DOĞAL DİL ARAMA & AKILLI ASİSTAN
@@ -314,18 +318,11 @@ export function ScheduleListClient({
 
   // Duyuru → sefer eşleşmesi: iptal duyurusu ilgili kartı CANCELLED yapar.
   const disruptionByTrip = useMemo(() => {
-    const map = new Map<string, "CANCELLED" | "SCHEDULE_CHANGE" | "EXTRA">();
-    for (const d of disruptions) {
-      const confirmed = (d.confidence ?? "CONFIRMED") === "CONFIRMED";
-      if (d.kind === "CANCELLED" && confirmed) map.set(d.tripId, "CANCELLED");
-      else if (d.kind === "SCHEDULE_CHANGE" && confirmed && !map.has(d.tripId))
-        map.set(d.tripId, "SCHEDULE_CHANGE");
-    }
-    return map;
-  }, [disruptions]);
+    return confirmedDisruptionsForDate(disruptions, activeDate, now);
+  }, [disruptions, activeDate, now]);
 
   // Yalnız sunucunun doğrulama kapısından geçen seferler gösterilir.
-  const effectiveSchedules = useMemo(() => isOnline ? schedules : [], [isOnline, schedules]);
+  const effectiveSchedules = useMemo(() => isOnline ? schedules.filter(s => !resolveTripFreshness(s.verifiedAt, now).isExpired) : [], [isOnline, schedules, now]);
   const [sponsoredAds, setSponsoredAds] = useState<SponsoredAdOffer[]>(() => getSponsoredAdsStore());
 
   useEffect(() => {
@@ -410,6 +407,9 @@ export function ScheduleListClient({
       return jsDay === 0 ? 7 : jsDay;
     })();
     return effectiveSchedules.filter((s) => {
+      if (s.serviceDate && s.serviceDate !== activeDate) return false;
+      if (s.effectiveFrom && activeDate < s.effectiveFrom) return false;
+      if (s.effectiveUntil && activeDate > s.effectiveUntil) return false;
       if (s.runsOnWeekdays && s.runsOnWeekdays.length > 0) {
         return s.runsOnWeekdays.includes(isoWeekday);
       }
@@ -427,10 +427,13 @@ export function ScheduleListClient({
   const activeSchedulesWithDyn = useMemo(() => {
     const rawList = dayFilteredSchedules
       .map((s) => {
-        const disruption = selectedDayType === "TODAY" ? disruptionByTrip.get(s.id) : undefined;
+        const disruption = disruptionByTrip.get(s.id)?.kind;
+        const previous = previousDisruptions.find(d=>d.tripId===s.id&&d.operator===s.operator&&disruptionServiceDate(d.validDate)===activeDate);
+        const staleDirectCancellation=s.status==="CANCELLED"&&s.operationalCheckedAt&&!isVerificationFresh(s.operationalCheckedAt,now);
         const overlaySchedule =
           disruption === "CANCELLED"
             ? { ...s, status: "CANCELLED" as const, delayText: s.delayText || "İptal" }
+            : previous || staleDirectCancellation ? {...s,status:"UNVERIFIED" as const,delayText:undefined,previousCancellationAt:previous?.checkedAt??s.operationalCheckedAt,previousCancellationSource:previous?.sourceUrl??s.sourceUrl}
             : s;
         const dyn = resolveDynamicTrip(
           overlaySchedule.origin,
@@ -441,8 +444,14 @@ export function ScheduleListClient({
           undefined,
           now,
           serverTimeIso,
-          overlaySchedule.isContinuous ? overlaySchedule.continuousUntil : undefined
+          overlaySchedule.isContinuous ? overlaySchedule.continuousUntil : undefined,
+          activeDate
         );
+        if (overlaySchedule.status === "CANCELLED" || overlaySchedule.previousCancellationAt) {
+          dyn.currentOrigin = overlaySchedule.origin; dyn.destination = overlaySchedule.destination;
+          dyn.currentDepartureTime = overlaySchedule.departureTime; dyn.status = overlaySchedule.status;
+          dyn.countdown = null; dyn.underway = null;
+        }
         return {
           schedule: overlaySchedule,
           dyn: selectedDayType !== "TODAY"
@@ -460,7 +469,7 @@ export function ScheduleListClient({
         };
       })
       .filter(({ dyn, schedule }) => {
-        if (!isTimetablePreviewMode && dyn.isExpired) return false;
+        if (!isTimetablePreviewMode && dyn.isExpired && schedule.status !== "CANCELLED" && !schedule.previousCancellationAt) return false;
         if (dyn.currentOrigin.trim() === dyn.destination.trim()) return false;
         if (schedule.origin.trim() === schedule.destination.trim()) return false;
 
@@ -471,8 +480,8 @@ export function ScheduleListClient({
 
         return tripMatchesCategory(
           {
-            origin: dyn.currentOrigin,
-            destination: dyn.destination,
+            origin: schedule.origin,
+            destination: schedule.destination,
             category: schedule.category,
           },
           selectedCategory
@@ -480,6 +489,7 @@ export function ScheduleListClient({
       });
 
     const masterList = selectedOrigin === "ALL" ? rawList.filter((item, idx) => {
+      if (item.schedule.status === "CANCELLED" || item.schedule.previousCancellationAt) return true;
       return !rawList.some((other, oIdx) => {
         if (idx === oIdx) return false;
         if (other.schedule.operator !== item.schedule.operator) return false;
@@ -516,6 +526,8 @@ export function ScheduleListClient({
     now,
     serverTimeIso,
     disruptionByTrip,
+    previousDisruptions,
+    activeDate,
   ]);
 
   const uniqueOperators = useMemo(() => {
@@ -773,7 +785,7 @@ export function ScheduleListClient({
   const noticeScope = savedNoticeScope === "ALL" || savedNoticeScope === "FAVORITES" ? savedNoticeScope : "CURRENT";
   const favoriteNoticeCategories = useMemo(() => {
     const matched = effectiveSchedules.filter(s => favorites.some(f => f.replace(/➔/g,"→") === s.origin+" → "+s.destination));
-    return (["ADALAR","BOGAZ","DIS_HATLAR"] as const).filter(c => matched.some(s => tripMatchesCategory(s,c)));
+    return (["IC_HATLAR","ADALAR","BOGAZ","DIS_HATLAR"] as const).filter(c => matched.some(s => tripMatchesCategory(s,c)));
   }, [favorites,effectiveSchedules]);
   const hasCurrentSearch = selectedOrigin !== "ALL" || selectedDestination !== "ALL";
   const { relevantAnnouncements, relevantCoverage } = useMemo(() => {
@@ -1006,7 +1018,10 @@ export function ScheduleListClient({
             </div>
 
             {/* Hat Kategorisi Segmented Control */}
-            <div className="lg:w-[290px] shrink-0 grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800/80">
+            <div className="lg:w-[380px] shrink-0 grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800/80">
+              <button type="button" onClick={() => { updateCategory(selectedCategory === "IC_HATLAR" ? "ALL" : "IC_HATLAR"); setSelectedOrigin("ALL"); setSelectedDestination("ALL"); }}
+                aria-pressed={selectedCategory === "IC_HATLAR"}
+                className={`min-h-11 px-2 rounded-lg text-[11px] font-bold cursor-pointer ${selectedCategory === "IC_HATLAR" ? "bg-[#FFC72C] text-slate-950" : "text-slate-600 dark:text-slate-300"}`}>İç Hatlar</button>
               <button
                 type="button"
                 onClick={() => {
@@ -1083,9 +1098,7 @@ export function ScheduleListClient({
                     setSelectedOperator("ALL");
                     updateCategory(
                       selectedCategory === "ALL"
-                        ? isIslandRoute(origin, destination)
-                          ? "ADALAR"
-                          : "BOGAZ"
+                        ? classifyTrip({ origin, destination }) ?? "ALL"
                         : selectedCategory
                     );
                     setShowAllDay(true);
@@ -1356,6 +1369,13 @@ export function ScheduleListClient({
                       serverTimeIso={serverTimeIso}
                       nowMs={nowMs}
                       delayText={schedule.delayText}
+                      cancellationVerified={!schedule.previousCancellationAt && (schedule.operationalStatus ? schedule.operationalStatus !== "UNKNOWN" && isVerificationFresh(schedule.operationalCheckedAt, now) : coverage.some(c => c.operator === schedule.operator && c.status === "SCANNED" && !c.partial && isVerificationFresh(c.checkedAt, now)))}
+                      previousCancellationAt={schedule.previousCancellationAt}
+                      previousCancellationSource={schedule.previousCancellationSource}
+                      serviceDate={activeDate}
+                      validityKind={schedule.validityKind}
+                      sourceUrl={schedule.sourceUrl}
+                      verifiedAt={schedule.verifiedAt}
                       vessel={schedule.vessel}
                       platform={schedule.platform}
                       platformSource={schedule.platformSource}

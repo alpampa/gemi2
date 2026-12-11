@@ -18,6 +18,7 @@ export interface OperatorCoverageItem {
 interface AnnouncementState {
   announcements: OperatorAnnouncement[];
   disruptions: TripDisruption[];
+  previousDisruptions: TripDisruption[];
   sourceHealth: OperatorHealth[];
   recentChanges: ChangeEvent[];
   coverage: OperatorCoverageItem[];
@@ -31,6 +32,7 @@ interface AnnouncementState {
   setData: (data: {
     announcements: OperatorAnnouncement[];
     disruptions: TripDisruption[];
+    previousDisruptions?: TripDisruption[];
     sourceHealth?: OperatorHealth[];
     recentChanges?: ChangeEvent[];
     coverage?: OperatorCoverageItem[];
@@ -44,6 +46,7 @@ interface AnnouncementState {
 export const useAnnouncementStore = create<AnnouncementState>((set) => ({
   announcements: [],
   disruptions: [],
+  previousDisruptions: [],
   sourceHealth: [],
   recentChanges: [],
   coverage: [],
@@ -57,6 +60,7 @@ export const useAnnouncementStore = create<AnnouncementState>((set) => ({
     set({
       announcements: data.announcements,
       disruptions: data.disruptions,
+      previousDisruptions: [...new Map((data.previousDisruptions??[]).filter(d=>d.kind==="CANCELLED"&&d.confidence==="CONFIRMED").map(d=>[d.operator+"|"+d.tripId+"|"+d.validDate,d])).values()].slice(-5000),
       sourceHealth: data.sourceHealth ?? [],
       recentChanges: data.recentChanges ?? [],
       coverage: data.coverage ?? [],

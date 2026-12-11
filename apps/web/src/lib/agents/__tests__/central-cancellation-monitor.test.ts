@@ -117,7 +117,7 @@ describe("kategori ve kanal keşfi",() => {
   it("Dentur duyuruları firma adına göre tek kategoriye sabitlenmez",() => {
     expect(announcementMatchesCategory(ann({body:"Yalova-Büyükada seferi iptal."}),"DIS_HATLAR")).toBe(true);
     expect(announcementMatchesCategory(ann({title:"Adalar",body:"Adalar seferleri iptal."}),"BOGAZ")).toBe(false);
-    expect(announcementMatchesCategory(ann({body:"Beşiktaş-Kadıköy seferi iptal."}),"BOGAZ")).toBe(true);
+    expect(announcementMatchesCategory(ann({body:"Beşiktaş-Kadıköy seferi iptal."}),"IC_HATLAR")).toBe(true);
   });
   it("belirsiz hat yalnız tüm hatlarda kalır",() => {
     const a=ann({title:"Duyuru",body:"Bazı seferler iptal edilmiştir."});

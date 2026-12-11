@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import type { SchedulesResponse } from "@/lib/types/schedule";
 import { ScheduleListClient } from "@/components/schedule/ScheduleListClient";
 import { DepartureBoardView } from "@/components/views/DepartureBoardView";
 import { PiersDirectoryView } from "@/components/views/PiersDirectoryView";
@@ -24,12 +25,26 @@ interface MainAppShellProps {
 }
 
 export function MainAppShell({
-  schedules,
-  serverTimeIso,
+  schedules: initialSchedules,
+  serverTimeIso: initialServerTimeIso,
   marineWeather,
   sourceFreshness,
   initialView = "schedules",
 }: MainAppShellProps) {
+  const [timetable,setTimetable]=useState<SchedulesResponse>({schedules:initialSchedules,serverTimeIso:initialServerTimeIso});
+  const {schedules,serverTimeIso}=timetable;
+  useEffect(()=>{
+    const controller=new AbortController();let busy=false;
+    async function load(){
+      if(busy||document.hidden)return;busy=true;
+      try{const res=await fetch("/api/timetable",{cache:"no-store",signal:controller.signal});if(!res.ok)throw new Error("Tarife doğrulanamadı");
+        const next=await res.json();if(!Array.isArray(next.schedules)||!next.serverTimeIso)throw new Error("Tarife biçimi doğrulanamadı");
+        if(!controller.signal.aborted)setTimetable(next);
+      }catch{if(!controller.signal.aborted)setTimetable({schedules:[],serverTimeIso:new Date().toISOString()});}finally{busy=false;}
+    }
+    const interval=setInterval(load,60_000);document.addEventListener("visibilitychange",load);
+    return()=>{controller.abort();clearInterval(interval);document.removeEventListener("visibilitychange",load);};
+  },[]);
   const [activeTab, setActiveTab] = useState<string>(initialView);
   const [forcedPierFilter, setForcedPierFilter] = useState<string | null>(null);
 

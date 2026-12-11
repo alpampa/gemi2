@@ -44,7 +44,7 @@ export const TURYOL_DIS_HAT_VERIFIED_AT = "2026-12-03";
  * hatlar listelenmez — ve bunun nedeni yolcuya söylenir.
  */
 export const DIS_HAT_UNVERIFIED_NOTE =
-  "İDO'nun Bursa, Bandırma ve Armutlu tarifesi resmî kaynaktan makine-okunur biçimde doğrulanamadığı için bu listede gösterilmiyor. Saat uydurulmaz; doğrulanmış tarife eklenene kadar yalnızca kaynağı doğrulanmış hatlar yayımlanır.";
+  "İDO ve BUDO için yalnız resmî tarihli sefer sorgusunda doğrulanan yön ve günler gösterilir. Diğer mevsimlik hatların kapsamı doğrulanamadı; listede görünmeyen bir hat için sefer yok sonucu çıkarılamaz.";
 
 const TR_DAY_NAMES = [
   "",

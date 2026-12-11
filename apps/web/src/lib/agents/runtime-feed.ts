@@ -1,0 +1,95 @@
+import { z } from "zod";
+import { rawOfficialTripSchema } from "@/lib/data/schema";
+import type { RawOfficialTrip } from "@/lib/data/official-schedules";
+import type { AnnouncementsSnapshotFile } from "@/lib/agents/data-snapshot-store";
+import type { TripDisruption } from "@/lib/types/announcement";
+import { isOfficialAnnouncementUrl } from "@/lib/utils/announcement-evidence";
+import type { OperationalEvent } from "./operational-events";
+import type { ChangeEvent, MonitorPrevState, OperatorHealth } from "./monitor-types";
+
+// Sabit depo, yetkili toplayıcı. Asıl kanıt her kayıttaki resmî işletmeci URL'sidir.
+export const RUNTIME_FEED_BASE = "https://raw.githubusercontent.com/alpampa/gemi2/codex/runtime-data/";
+export interface TariffCheck {
+  operator: string; sourceUrl: string; checkedAt: string; lastSuccessfulUpdate?: string;
+  status: "VERIFIED" | "FAILED" | "REVIEW_REQUIRED"; recordCount: number;
+  contentHash?: string; previousHash?: string; note?: string;
+}
+export interface TariffFeed {
+  schemaVersion: 1; generatedAt: string; managedOperators: string[];
+  trips: RawOfficialTrip[]; checks: TariffCheck[];
+  review: { id: string; operator: string; sourceUrl: string; reason: string; checkedAt: string }[];
+}
+export type MonitorFeed = AnnouncementsSnapshotFile & { schemaVersion: 1; history: ChangeEvent[]; events: OperationalEvent[]; prev: MonitorPrevState; health: OperatorHealth[]; lastConfirmedDisruptions?:TripDisruption[] };
+const timestamp = z.string().datetime({ offset: true });
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>{const parsed=new Date(v+"T00:00:00Z");return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===v;});
+const tariffSchema = z.object({
+  schemaVersion: z.literal(1), generatedAt: timestamp, managedOperators: z.array(z.string()).max(40),
+  checks: z.array(z.object({ operator: z.string(), sourceUrl: z.string().url(), checkedAt: timestamp,
+    lastSuccessfulUpdate: timestamp.optional(), status: z.enum(["VERIFIED", "FAILED", "REVIEW_REQUIRED"]),
+    recordCount: z.number().int().nonnegative(), contentHash: z.string().optional(), previousHash: z.string().optional(), note: z.string().optional() })).max(300),
+  trips: z.array(rawOfficialTripSchema.safeExtend({ serviceDate: date.optional(), effectiveFrom: date.optional(), effectiveUntil: date.optional(),
+    validityKind:z.enum(["SOURCE_DATE","SOURCE_PERIOD","CHECKED_DAY"]).optional(),
+    sourceVoyageId: z.string().optional(), operationalStatus: z.enum(["CANCELLED", "NORMAL", "UNKNOWN"]).optional(),
+    operationalCheckedAt: timestamp.optional(), sourceContentHash: z.string().optional(), lastSuccessfulUpdate: timestamp.optional(),
+    publicationStatus:z.literal("QUARANTINED").optional(),quarantineReason:z.string().optional() })).max(30000),
+  review: z.array(z.object({ id: z.string(), operator: z.string(), sourceUrl: z.string().url(), reason: z.string(), checkedAt: timestamp })).max(1000),
+});
+export function validateTariffFeed(value: unknown, nowMs: number): TariffFeed | null {
+  const result = tariffSchema.safeParse(value);
+  if (!result.success) return null;
+  const feed = result.data;
+  const age = nowMs - Date.parse(feed.generatedAt);
+  if (age < 0 || age > 36 * 3600000) return null;
+  const checks = new Set(feed.checks.filter(c => c.status === "VERIFIED" && isOfficialAnnouncementUrl(c.operator, c.sourceUrl))
+    .map(c => c.operator + "|" + c.sourceUrl + "|" + c.checkedAt));
+  feed.trips = feed.trips.filter(r => isOfficialAnnouncementUrl(r.operator, r.sourceUrl ?? "") &&
+    checks.has(r.operator + "|" + r.sourceUrl + "|" + r.verifiedAt) && Date.parse(r.verifiedAt ?? "") <= nowMs);
+  return feed as TariffFeed;
+}
+const cache = new Map<string, { at: number; value: unknown }>();
+const pending = new Map<string, Promise<unknown>>();
+export async function readRuntimeFile(name: "tariffs.json" | "monitor.json" | "discovery.json"): Promise<unknown> {
+  if (process.env.NODE_ENV === "test") return null;
+  const old = cache.get(name);
+  if (old && Date.now() - old.at < 30_000) return old.value;
+  if (pending.has(name)) return pending.get(name)!;
+  const request = (async () => {
+    try {
+      if (process.env.GEMI_RUNTIME_DATA_DIR && !process.env.VERCEL) {
+        const { readFile } = await import("node:fs/promises");
+        const { join } = await import("node:path");
+        return JSON.parse(await readFile(join(process.env.GEMI_RUNTIME_DATA_DIR, name), "utf8")) as unknown;
+      }
+      const res = await fetch(RUNTIME_FEED_BASE + name + "?v=" + Math.floor(Date.now()/30_000), { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(6000) });
+      if (!res.ok || Number(res.headers.get("content-length") ?? 0) > 12_000_000) return null;
+      const text = await res.text();
+      if (text.length > 12_000_000) return null;
+      const value: unknown = JSON.parse(text);
+      cache.set(name, { at: Date.now(), value }); return value;
+    } catch { return null; }
+    finally { pending.delete(name); }
+  })();
+  pending.set(name, request); return request;
+}
+export async function readRuntimeTariffs(nowMs = Date.now()) {
+  return validateTariffFeed(await readRuntimeFile("tariffs.json"), nowMs);
+}
+const monitorSchema = z.object({ schemaVersion:z.literal(1),generatedAt:timestamp,
+  sources:z.array(z.object({operator:z.string(),sourceUrl:z.string().url(),fetchedAt:timestamp,
+    announcements:z.array(z.object({id:z.string(),operator:z.string(),title:z.string(),body:z.string().optional(),
+      type:z.enum(["CANCELLATION","CANCELLED_TRIPS","SCHEDULE_CHANGE","INFO","EXTRA_SERVICE","WEATHER","RESUMED_SERVICE"]),
+      sourceUrl:z.string().url(),sourceVerified:z.boolean(),publishedAt:z.string().optional(),
+      publishedAtSource:z.enum(["SOURCE","SCAN_DAY"]).optional(),checkedAt:timestamp.optional(),
+      ongoing:z.boolean().optional(),sourceVoyageId:z.string().optional(),
+      categories:z.array(z.enum(["IC_HATLAR","BOGAZ","ADALAR","DIS_HATLAR"])).optional(),
+    }).passthrough()).max(3000) })).max(40),
+  coverage:z.array(z.object({operator:z.string(),status:z.enum(["SCANNED","FAILED","NO_SOURCE"]),checkedAt:timestamp.optional(),partial:z.boolean().optional()}).passthrough()).max(40),
+}).passthrough();
+export async function readRuntimeMonitor(nowMs=Date.now(),maxAgeMs=15*60_000):Promise<MonitorFeed|null> {
+  const result=monitorSchema.safeParse(await readRuntimeFile("monitor.json"));
+  if(!result.success)return null;
+  const age=nowMs-Date.parse(result.data.generatedAt);
+  if(age<0||age>maxAgeMs)return null;
+  for(const source of result.data.sources)source.announcements=source.announcements.filter(a=>isOfficialAnnouncementUrl(a.operator,a.sourceUrl));
+  return result.data as unknown as MonitorFeed;
+}

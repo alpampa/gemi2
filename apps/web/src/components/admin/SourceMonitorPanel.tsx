@@ -3,8 +3,13 @@
 import { useEffect, useState } from "react";
 import type { MonitorState } from "@/lib/agents/announcement-monitor";
 import type { DiscoveryState, getSourceInventory } from "@/lib/agents/source-discovery";
+import { VerifiedTariffPanel } from "./VerifiedTariffPanel";
+import type { ComponentProps } from "react";
 
 type MonitorView = Omit<MonitorState,"archives"> & {
+  tariffs?:ComponentProps<typeof VerifiedTariffPanel>["tariffs"];
+  catalog?:ComponentProps<typeof VerifiedTariffPanel>["catalog"];
+  weekly?:ComponentProps<typeof VerifiedTariffPanel>["weekly"];
   inventory:ReturnType<typeof getSourceInventory>; discovery:DiscoveryState;
   heartbeat:{ lastTickAt:string|null; overdue:boolean; persistent:boolean; note:string };
 };
@@ -50,9 +55,10 @@ export function SourceMonitorPanel({adminKey}:{adminKey:string}) {
     {data && <>
       <div className="border border-slate-700 rounded-xl p-4 space-y-2">
         <p className={data.heartbeat.overdue ? "text-amber-300" : "text-emerald-300"}>{data.heartbeat.overdue ? "Arka plan turu gecikti veya henüz çalışmadı." : "Son arka plan turu zamanında."} Son tur {when(data.heartbeat.lastTickAt)}</p>
-        <p>{data.heartbeat.persistent ? "Kalıcı KV bağlı." : "Kalıcı KV bağlı değil; süreç yeniden başlarsa geçmiş kaybolur."}</p>
+        <p>{data.heartbeat.persistent ? "Kalıcı geçmiş deposu bağlı." : "Kalıcı geçmiş deposu bağlı değil; süreç yeniden başlarsa geçmiş kaybolur."}</p>
         <p className="text-slate-400">{data.heartbeat.note}</p>
       </div>
+      <VerifiedTariffPanel tariffs={data.tariffs} catalog={data.catalog} weekly={data.weekly}/>
       <h3 className="font-bold">Firma kaynakları ve kapsam açıkları</h3>
       <div className="space-y-2">{data.inventory.map(op => {
         const health=data.health.find(h => h.operator===op.operator);

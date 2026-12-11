@@ -19,14 +19,16 @@ export type FerryOperatorName =
   | 'Turyol' 
   | 'Mavi Marmara' 
   | 'Dentur Avrasya' 
-  | 'Prens Tur';
+  | 'Prens Tur'
+  | 'BUDO'
+  | 'Beyden';
 
 export interface RawOfficialTrip {
   id: string;
   origin: string;
   destination: string;
   operator: FerryOperatorName;
-  category?: 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
+  category?: 'IC_HATLAR' | 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
 
   departureTime: string;
   arrivalTime?: string;
@@ -87,6 +89,15 @@ export interface RawOfficialTrip {
   /** Ücret farklı bir resmî sayfadan doğrulandıysa o sayfanın adresi. */
   fareSourceUrl?: string;
   verifiedAt?: string;
+  serviceDate?: string;
+  validityKind?: "SOURCE_DATE" | "SOURCE_PERIOD" | "CHECKED_DAY";
+  effectiveFrom?: string;
+  effectiveUntil?: string;
+  sourceVoyageId?: string;
+  operationalStatus?: "CANCELLED" | "NORMAL" | "UNKNOWN";
+  operationalCheckedAt?: string;
+  sourceContentHash?: string;
+  lastSuccessfulUpdate?: string;
 }
 
 /**

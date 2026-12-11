@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 export type FontScale = "normal" | "large";
-export type ScheduleCategory = "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+export type ScheduleCategory = "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
 
 interface PreferencesState {
   fontScale: FontScale;

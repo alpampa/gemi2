@@ -112,17 +112,19 @@ export function resolveDynamicTrip(
    * arasında süren bir servis olarak yorumlanır: pencere bitmeden "geçti"
    * sayılmaz ve listeden düşürülmez.
    */
-  serviceWindowEnd?: string
+  serviceWindowEnd?: string,
+  /** Açıkça seçilmiş hizmet günü; dünün aynı saati yarına taşınmaz. */
+  serviceDate?: string
 ): DynamicTripResolution {
   const accurateNow = nowMs;
   const istParts = getIstanbulParts(accurateNow);
-  const todayIsoDate = istParts.dateStr;
+  const todayIsoDate = serviceDate ?? istParts.dateStr;
 
   // Gece seferi (00:00-04:59 kalkış), akşam saatlerinde (20:00+) görüntülenirken
   // bugünkü gerçekleşimi çoktan geçmiştir: kalkış yarına taşınır.
   // Örn: 23:50'de 00:15 kalkışlı sefer → yarın 00:15 (25 dk sonra, aktif sefer).
   // Kural tek kaynaktır: nightRolloverDayOffset (istanbul-time).
-  const baseDayOffset = nightRolloverDayOffset(departureTime, accurateNow);
+  const baseDayOffset = serviceDate ? 0 : nightRolloverDayOffset(departureTime, accurateNow);
 
   // 0. Güvenlik Kontrolü: Kalkış ve varış aynı olamaz (örn: Büyükada -> Büyükada)
   if (!initialOrigin || !destination || initialOrigin.trim() === destination.trim()) {

@@ -7,6 +7,7 @@
  */
 
 export type TripStatus =
+  | "UNVERIFIED"
   | "ON_TIME"
   | "DEPARTING_SOON"
   | "BOARDING"
@@ -26,6 +27,14 @@ export interface ScheduleCardDto {
   departureTime12: string;
   status: TripStatus;
   targetTimeIso?: string;
+  serviceDate?: string;
+  validityKind?: "SOURCE_DATE" | "SOURCE_PERIOD" | "CHECKED_DAY";
+  effectiveFrom?: string;
+  effectiveUntil?: string;
+  operationalCheckedAt?: string;
+  operationalStatus?: "CANCELLED" | "NORMAL" | "UNKNOWN";
+  previousCancellationAt?: string;
+  previousCancellationSource?: string;
   delayText?: string;
   vessel?: string;
   /** Kaynakta doğrulanmış platform; bilinmiyorsa boş string. */
@@ -34,7 +43,7 @@ export interface ScheduleCardDto {
   price: string;
   priceSource?: "official-operator" | "official-fare-table" | "unknown";
   progress: number;
-  category?: 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
+  category?: 'IC_HATLAR' | 'ADALAR' | 'BOGAZ' | 'DIS_HATLAR';
   stops?: { name: string; time: string }[];
   /** Durak listesi kaynakta vardı ama kronolojik olarak tutarsızdı → yayımlanmadı. */
   stopsUnverified?: boolean;

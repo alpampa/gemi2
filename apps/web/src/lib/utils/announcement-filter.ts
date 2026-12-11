@@ -171,7 +171,7 @@ export function isAnnouncementCurrent(
   return true;
 }
 
-export type AnnouncementCategoryFilter = "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+export type AnnouncementCategoryFilter = "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
 
 const DIS_HAT_ANNOUNCEMENT_KEYWORDS = [
   "bursa",
@@ -271,7 +271,7 @@ export function announcementMatchesCategory(
     const hasBogaz = BOGAZ_ANNOUNCEMENT_KEYWORDS.some((kw) => line.includes(kw));
     if (hasDisHat) categories.add("DIS_HATLAR");
     else if (hasAdalar) categories.add("ADALAR");
-    else if (hasBogaz) categories.add("BOGAZ");
+    else if (hasBogaz) categories.add(/boğaz|bogaz|beykoz|sarıyer|sariyer|istinye|çubuklu|cubuklu|emirgan|bebek|ortaköy|ortakoy|arnavutköy|arnavutkoy|kanlıca|kanlica|kuzguncuk|çengelköy|cengelkoy|kavağı|kavagi/.test(line) ? "BOGAZ" : "IC_HATLAR");
     if (/boğaz|bogaz/.test(line)) categories.add("BOGAZ");
   }
   // Bir işletmeci birden çok kategoride çalışabilir. İşletmeci adına göre

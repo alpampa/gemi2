@@ -14,6 +14,7 @@ import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 import { classifyOperationalEffect, isWholeTripCancellation, operationalText } from "@/lib/utils/operational-effect";
 import { hasTariffEvidence } from "@/lib/agents/timetable-engine";
 import { resolveTripFreshness } from "@/lib/utils/data-freshness";
+import { toTrDate } from "@/lib/utils/istanbul-date";
 import type { RawOfficialTrip } from "@/lib/data/official-schedules";
 import { OFFICIAL_SCHEDULES_DATA } from "@/lib/data/official-schedules";
 import { normalizePierName } from "@/lib/agents/scraper-agent";
@@ -170,7 +171,8 @@ export function matchAnnouncementToTrips(
   if (effect === "RESUMED_SERVICE" || effect === "INFORMATION_ONLY") return [];
   const candidates = (options.trips ?? OFFICIAL_SCHEDULES_DATA).filter(trip =>
     trip.operator === announcement.operator && hasTariffEvidence(trip, nowMs) &&
-    !resolveTripFreshness(trip.verifiedAt, nowMs).isExpired);
+    !resolveTripFreshness(trip.verifiedAt, nowMs).isExpired &&
+    (!announcement.sourceVoyageId || (trip.operator === "İDO" && trip.sourceVoyageId === announcement.sourceVoyageId)));
   const piers = pierMentions(announcement).filter(p => !isRegionToken(p));
   const times = timeMentions(announcement);
   const chains = extractCancelledRouteChains(announcement.body);
@@ -208,7 +210,9 @@ export function matchAnnouncementToTrips(
     const confirmed = !partial && !mixedRoutes && (chainMatch || exactRoute || ada);
     return [{ operator: announcement.operator, tripId: trip.id, kind,
       announcementTitle: announcement.title, announcementId: announcement.id,
-      reason: announcement.body, validDate: announcement.publishedAt,
+      checkedAt: announcement.checkedAt,
+      sourceUrl: announcement.sourceUrl,
+      reason: announcement.body, validDate: announcement.ongoing ? toTrDate(nowMs) : announcement.publishedAt,
       confidence: confirmed ? "CONFIRMED" as const : "UNCERTAIN" as const }];
   });
 }

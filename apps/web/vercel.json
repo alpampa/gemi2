@@ -1,11 +1,7 @@
 {
   "regions": ["fra1"],
-  "crons": [
-    {
-      "path": "/api/cron/scan-announcements",
-      "schedule": "5 21 * * *"
-    }
-  ],
+  "git": { "deploymentEnabled": { "codex/runtime-data": false } },
+  "crons": [],
   "headers": [
     {
       "source": "/sw.js",

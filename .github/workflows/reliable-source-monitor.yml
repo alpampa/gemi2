@@ -1,0 +1,78 @@
+name: Güvenilir tarife ve iptal takibi
+on:
+  schedule:
+    # 5 dk hedefi; GitHub planlayıcısındaki gecikme ayrıca heartbeat ile görünür.
+    - cron: '2-57/5 * * * *'
+    # 03:10 İstanbul günlük tarife / Pazartesi 04:00 İstanbul haftalık keşif
+    - cron: '10 0 * * *'
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: İşlem
+        type: choice
+        options: [monitor, daily, weekly]
+        default: monitor
+      review_candidate:
+        description: İnceleme adayı kimliği (isteğe bağlı)
+        type: string
+      decision:
+        description: Aday kararı; onay saat/tarife doğrulamasının yerine geçmez
+        type: choice
+        options: [none, approve, reject]
+        default: none
+permissions:
+  contents: write
+concurrency:
+  group: gemi2-runtime-data
+  cancel-in-progress: false
+jobs:
+  official-source-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/runtime-data
+          path: .runtime-data
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Yönetici aday kararını kaydet
+        if: github.event_name == 'workflow_dispatch' && inputs.review_candidate != '' && inputs.decision != 'none'
+        env:
+          REVIEW_CANDIDATE: ${{ inputs.review_candidate }}
+          REVIEW_DECISION: ${{ inputs.decision }}
+          REVIEW_ACTOR: ${{ github.actor }}
+        run: node apps/web/scripts/review-source-candidate.mjs .runtime-data
+      - name: Resmî kaynakları kontrol et
+        working-directory: apps/web
+        env:
+          NODE_USE_SYSTEM_CA: '1'
+          GEMI_COLLECT_RUNTIME: '1'
+          GEMI_RUNTIME_DATA_DIR: ${{ github.workspace }}/.runtime-data
+          DISPATCH_MODE: ${{ inputs.mode }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_SCHEDULE" = '10 0 * * *' ]; then export GEMI_COLLECT_MODE=daily;
+          elif [ "$EVENT_SCHEDULE" = '0 1 * * 1' ]; then export GEMI_COLLECT_MODE=weekly;
+          else export GEMI_COLLECT_MODE="${DISPATCH_MODE:-monitor}"; fi
+          npx vitest run src/lib/agents/__tests__/collect-runtime.test.ts --maxWorkers=1
+      - name: Kalıcı kanıt ve eski/yeni geçmişini kaydet
+        if: always()
+        working-directory: .runtime-data
+        run: |
+          git config user.name 'gemi2-source-monitor[bot]'
+          git config user.email 'gemi2-source-monitor[bot]@users.noreply.github.com'
+          git add -- '*.json'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Resmî kaynak kontrolü ve tarihli veri geçmişi'
+            git push origin HEAD:codex/runtime-data
+          fi
+      - name: Kaynak sağlık raporu
+        if: always()
+        run: node apps/web/scripts/report-runtime-health.mjs .runtime-data >> "$GITHUB_STEP_SUMMARY"

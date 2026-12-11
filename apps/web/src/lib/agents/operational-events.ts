@@ -12,7 +12,7 @@ export interface EventVersion {
 }
 export interface OperationalEvent {
   id: string; operator: string; status: EventVerificationStatus;
-  effect: OperationalEffectKind; categories: ("ADALAR" | "BOGAZ" | "DIS_HATLAR")[];
+  effect: OperationalEffectKind; categories: ("IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR")[];
   publishedAt?: string; firstSeenAt: string; lastVerifiedAt?: string;
   times: string[]; piers: string[]; evidence: EventEvidence[];
   versions: EventVersion[]; reviewReasons: string[]; canonicalContent: string;
@@ -28,7 +28,7 @@ export function contentKey(text: string): string {
   return (a>>>0).toString(16)+(b>>>0).toString(16);
 }
 const PIER_NAMES = ["Kadıköy", "Beşiktaş", "Üsküdar", "Kabataş", "Bostancı", "Eminönü", "Karaköy", "Heybeliada", "Büyükada", "Burgazada", "Kınalıada", "Kartal", "Yalova", "Mudanya", "Armutlu", "Bandırma", "Çınarcık", "Esenköy", "Sarıyer", "Rumeli Kavağı", "Anadolu Kavağı", "Aşiyan", "Emirgan", "Beykoz"];
-const CATEGORIES = ["ADALAR", "BOGAZ", "DIS_HATLAR"] as const;
+const CATEGORIES = ["IC_HATLAR", "ADALAR", "BOGAZ", "DIS_HATLAR"] as const;
 
 export function eventStatusAt(event: OperationalEvent, nowMs: number): EventVerificationStatus {
   if (event.status === "SOURCE_UNAVAILABLE" || event.status === "PENDING_VERIFICATION" || event.status === "CONFLICTING_EVIDENCE") return event.status;

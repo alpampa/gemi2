@@ -47,8 +47,10 @@ export interface OperatorAnnouncement {
   checkedAt?: string;
   /** Tek olay altında birleştirilen resmî kanıt bağlantıları. */
   evidenceUrls?: string[];
+  /** Resmî rezervasyon kaynağındaki tekil, tarihli sefer kimliği. */
+  sourceVoyageId?: string;
   /** Doğrulanmış güzergâh eşleştirmesinin kategorileri. Boşsa inceleme gerekir. */
-  categories?: ("ADALAR" | "BOGAZ" | "DIS_HATLAR")[];
+  categories?: ("IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR")[];
 }
 
 /** Duyuru → sefer eşleştirme sonucu (uygulamaya işlenir) */
@@ -72,6 +74,7 @@ export type DisruptionConfidence = "CONFIRMED" | "UNCERTAIN";
 export type DisruptionFreshness = "FRESH" | "STALE" | "UNKNOWN";
 
 export interface TripDisruption {
+  sourceUrl?: string;
   operator: string;
   /** Eşleşen RawOfficialTrip.id */
   tripId: string;
@@ -87,6 +90,7 @@ export interface TripDisruption {
   confidence?: DisruptionConfidence;
   /** Kaynak tazeliği (yoksa UNKNOWN) */
   freshness?: DisruptionFreshness;
+  checkedAt?: string;
 }
 
 export interface AnnouncementsSnapshot {

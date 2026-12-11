@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
         whatsappPhone: p.whatsappPhone ? String(p.whatsappPhone).replace(/\D/g, "").slice(0, 15) : undefined,
         whatsappPrefillText: p.whatsappPrefillText ? String(p.whatsappPrefillText).slice(0, 250) : undefined,
         targetPiers: Array.isArray(p.targetPiers) && p.targetPiers.length > 0 ? (p.targetPiers as string[]).slice(0, 12) : ["Büyükada", "Heybeliada"],
-        routeCategory: (p.routeCategory as "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL") || "ADALAR",
+        routeCategory: (p.routeCategory as "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL") || "ADALAR",
         billingModel: (p.billingModel as "MONTHLY_FIXED" | "CPC_AFFILIATE" | "PER_RESERVATION") || "MONTHLY_FIXED",
         monthlyFeeTry: Number(p.monthlyFeeTry) || 10000,
         commissionRateText: String(p.commissionRateText || "Aylık Sabit Sponsorluk").slice(0, 100),

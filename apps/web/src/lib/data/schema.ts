@@ -24,7 +24,7 @@ export const rawOfficialTripSchema = z
     origin: z.string().min(1),
     destination: z.string().min(1),
     operator: z.string().min(1),
-    category: z.enum(["ADALAR", "BOGAZ", "DIS_HATLAR"]).optional(),
+    category: z.enum(["IC_HATLAR", "ADALAR", "BOGAZ", "DIS_HATLAR"]).optional(),
     departureTime: z.string().regex(/^\d{2}:\d{2}$/, "kalkış saati HH:mm olmalı"),
     // "" = kaynakta varış yok (bilinmiyor). Dürüstlük kuralı gereği uydurulmaz;
     // tahmin varsa ayrı `derivedArrivalTime` alanında taşınır.

@@ -8,21 +8,21 @@ interface CommuteRoute {
   title: string;
   origin: string;
   destination: string;
-  category: "ADALAR" | "BOGAZ" | "DIS_HATLAR";
+  category: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR";
 }
 
 const TOP_COMMUTE_ROUTES: CommuteRoute[] = [
   { id: "bos-ada", title: "Bostancı ↔ Adalar", origin: "Bostancı", destination: "Büyükada", category: "ADALAR" },
-  { id: "kad-bes", title: "Kadıköy ↔ Beşiktaş", origin: "Kadıköy", destination: "Beşiktaş", category: "BOGAZ" },
+  { id: "kad-bes", title: "Kadıköy ↔ Beşiktaş", origin: "Kadıköy", destination: "Beşiktaş", category: "IC_HATLAR" },
   { id: "kab-ada", title: "Kabataş ↔ Adalar", origin: "Kabataş", destination: "Büyükada", category: "ADALAR" },
-  { id: "emi-kad", title: "Eminönü ↔ Kadıköy", origin: "Eminönü", destination: "Kadıköy", category: "BOGAZ" },
-  { id: "usk-kar", title: "Üsküdar ↔ Karaköy", origin: "Üsküdar", destination: "Karaköy", category: "BOGAZ" },
+  { id: "emi-kad", title: "Eminönü ↔ Kadıköy", origin: "Eminönü", destination: "Kadıköy", category: "IC_HATLAR" },
+  { id: "usk-kar", title: "Üsküdar ↔ Karaköy", origin: "Üsküdar", destination: "Karaköy", category: "IC_HATLAR" },
 ];
 
 interface SmartCommutePillsProps {
   currentOrigin: string;
   currentDestination: string;
-  onSelectRoute: (origin: string, destination: string, category: "ADALAR" | "BOGAZ" | "DIS_HATLAR") => void;
+  onSelectRoute: (origin: string, destination: string, category: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR") => void;
 }
 
 /**

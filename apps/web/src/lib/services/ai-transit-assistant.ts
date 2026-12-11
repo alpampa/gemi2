@@ -1,3 +1,4 @@
+import { classifyTrip } from "@/lib/utils/schedule-category";
 /**
  * AI TRANSIT SEYAHAT ASİSTANI (NLP Intent & Semantic Query Parser)
  * 
@@ -10,7 +11,7 @@ export interface AiParsedQuery {
   origin?: string;
   destination?: string;
   operator?: string;
-  category?: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
+  category?: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL";
   afterTime?: string;
   onlyImminent?: boolean;
   highlightedKeyword?: string;
@@ -56,7 +57,7 @@ export function parseNaturalTransitQuery(query: string): AiParsedQuery {
   let matchedOrigin: string | undefined;
   let matchedDestination: string | undefined;
   let matchedOperator: string | undefined;
-  let matchedCategory: "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL" | undefined;
+  let matchedCategory: "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "ALL" | undefined;
   let afterTime: string | undefined;
   let onlyImminent = false;
 
@@ -156,6 +157,9 @@ export function parseNaturalTransitQuery(query: string): AiParsedQuery {
   ) {
     matchedCategory = "DIS_HATLAR";
   }
+
+  if (matchedOrigin && matchedDestination) matchedCategory = classifyTrip({origin:matchedOrigin,destination:matchedDestination});
+  else if (q.includes("iç hat") || q.includes("ic hat")) matchedCategory = "IC_HATLAR";
 
   const isAiUnderstood = Boolean(matchedOrigin || matchedDestination || matchedOperator || afterTime || onlyImminent);
 

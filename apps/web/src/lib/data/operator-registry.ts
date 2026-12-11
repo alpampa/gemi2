@@ -19,7 +19,7 @@ export type OperatorDataStatus =
   | "IMAGE_ONLY"      // tarife yalnızca görsel (OCR gerekli)
   | "STANDBY";        // henüz işlenmedi
 
-export type OperatorCategory = "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "HEPSI";
+export type OperatorCategory = "IC_HATLAR" | "ADALAR" | "BOGAZ" | "DIS_HATLAR" | "HEPSI";
 
 export interface OperatorRecord {
   /** UI'da ve veri modelinde kullanılan sabit görünen ad (kartlarda görünür) */
@@ -54,6 +54,13 @@ export interface OperatorRecord {
 
 export const OPERATOR_REGISTRY: OperatorRecord[] = [
   {
+    name: "Beyden", shortName: "Beyden", officialWebsite: "https://www.beyden.net",
+    timetableEndpoints: ["https://www.beyden.net/TAR%C4%B0FELER/"],
+    announcementEndpoints: ["https://www.beyden.net/"], officialAnnouncementsUrl: "https://www.beyden.net/",
+    logoPath: "", brandColor: "#334155", category: "BOGAZ", dataStatus: "REAL",
+    statusNote: "Resmî Beykoz–Yeniköy ve Beykoz–Sarıyer kaynağı bulundu. Gün ve dönem kapsamı doğrulanan kayıtlar yayımlanır; belirsiz saatler incelemede tutulur.",
+  },
+  {
     name: "BUDO", shortName: "BUDO",
     officialWebsite: "https://budo.burulas.com.tr",
     timetableEndpoints: ["https://budo.burulas.com.tr/tr/Budo/VoyageTime"],
@@ -61,8 +68,8 @@ export const OPERATOR_REGISTRY: OperatorRecord[] = [
     officialAnnouncementsUrl: "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
     officialUrl: "https://budo.burulas.com.tr",
     logoPath: "/logos/operator-budo.png", brandColor: "#005b96",
-    category: "DIS_HATLAR", dataStatus: "UNAVAILABLE",
-    statusNote: "Resmî iptal ve duyuru kaynakları izlenir. Güncel tarife aktarımı doğrulanmadığı için sefer saati gösterilmez.",
+    category: "DIS_HATLAR", dataStatus: "REAL",
+    statusNote: "Resmî tarihli Kabataş–Mudanya sefer sorgusu ve iptal sayfaları izlenir. İhlas/Armutlu yönleri ayrı doğrulama ve yönetici onayı bekler.",
   },
   {
     name: "Şehir Hatları",
@@ -90,9 +97,9 @@ export const OPERATOR_REGISTRY: OperatorRecord[] = [
     logoPath: "/logos/operator-ido.png",
     brandColor: "#0B4F9C",
     category: "HEPSI",
-    dataStatus: "UNAVAILABLE",
+    dataStatus: "REAL",
     statusNote:
-      "İstanbul Adaları için güncel İDO kalkış saati doğrulanamadı. Doğrulanmış tarife bulunana kadar İDO adına Adalar seferi gösterilmez.",
+      "Resmî tarihli sefer servisi doğrulanan dış hatları sağlar. İstanbul Adaları için ayrıca güncel tarife bulunmadan Adalar seferi eklenmez.",
   },
   {
     name: "Mavi Marmara",

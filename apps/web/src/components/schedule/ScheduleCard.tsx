@@ -37,6 +37,13 @@ export interface ScheduleCardProps {
   /** Paylaşılan transit saati damgası (useTransitClock) — render'da impure Date.now() çağrılmamalı */
   nowMs: number;
   delayText?: string;
+  cancellationVerified?: boolean;
+  previousCancellationAt?: string;
+  previousCancellationSource?: string;
+  serviceDate?: string;
+  validityKind?: "SOURCE_DATE" | "SOURCE_PERIOD" | "CHECKED_DAY";
+  sourceUrl?: string;
+  verifiedAt?: string;
   vessel?: string;
   platform: string;
   platformSource?: "official" | "unknown";
@@ -97,7 +104,8 @@ export function ScheduleCard(props: ScheduleCardProps) {
     props.arrivalTime ?? props.derivedArrivalTime,
     accurateNow,
     props.serverTimeIso,
-    props.isContinuous ? props.continuousUntil : undefined
+    props.isContinuous ? props.continuousUntil : undefined,
+    props.serviceDate
   );
 
   // Eğer kullanıcı başka bir günün tarifesini (ör. Cumartesi veya Pazar) inceliyorsa,
@@ -117,6 +125,11 @@ export function ScheduleCard(props: ScheduleCardProps) {
         boardingDeadline: null,
       }
     : rawDynState;
+  if (!isOtherDayPreview && (props.status === "CANCELLED" || props.previousCancellationAt)) {
+    dynState.currentOrigin = props.origin; dynState.destination = props.destination;
+    dynState.currentDepartureTime = props.departureTime; dynState.status = props.status;
+    dynState.countdown = null; dynState.underway = null;
+  }
 
   // KULLANICI ROTA SABİTLEMESİ (29 EKİM 2026 MOBİL UX DÜZELTMESİ):
   // Kullanıcı özel olarak "Bostancı -> Büyükada" seçtiyse, kart başlığında kullanıcının seçtiği biniş iskelesi (Bostancı)
@@ -139,7 +152,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
   // 1. Süresi dolan seferler normal canlı modda render edilmez (ancak Tüm Gün / Gün Tipi önizlemesinde gösterilir).
   // 2. Kalkış ve varış noktası aynı olan (örn: Büyükada → Büyükada) anlamsız/hatalı seferler ASLA render edilemez!
   if (
-    (!props.isTimetablePreview && dynState.isExpired) ||
+    (!props.isTimetablePreview && dynState.isExpired && props.status !== "CANCELLED" && !props.previousCancellationAt) ||
     !props.origin ||
     !props.destination ||
     props.origin.trim() === props.destination.trim() ||
@@ -171,7 +184,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
 
   // YETİŞME MODU: Tahmini son giriş penceresi (turnike + rampa güvenlik payı).
   const boarding = !isOtherDayPreview ? (dynState.boardingDeadline ?? null) : null;
-  const canBoard = !isOtherDayPreview && !isCancelled && !dynState.isDeparted;
+  const canBoard = !isOtherDayPreview && !isCancelled && props.cancellationVerified === true && !dynState.isDeparted;
   const showLastEntrySoon = canBoard && boarding?.isWithinWarningWindow === true;
   const showLastEntryPassed = canBoard && boarding?.isPastLastEntry === true;
 
@@ -299,6 +312,8 @@ export function ScheduleCard(props: ScheduleCardProps) {
     dynState.currentDepartureTime,
     isCancelled
       ? "sefer iptal edildi"
+      : props.cancellationVerified !== true
+      ? "İptal bilgisi doğrulanamadı"
       : dynState.isDeparted
       ? "sefer hareket etti"
       : minsLeft != null
@@ -361,7 +376,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
               <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {props.dayPreviewLabel}
               </span>
-            ) : dynState.isDeparted ? (
+            ) : isCancelled ? <TripStatusBadge status="CANCELLED" /> : props.cancellationVerified !== true ? <span className="text-[10px] text-amber-700 dark:text-amber-300">{props.previousCancellationAt?"Son doğrulanmış durum: İptal · güncel durum doğrulanamadı":"İptal bilgisi doğrulanamadı"}</span> : dynState.isDeparted ? (
               <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                 {t("departed")}
               </span>
@@ -572,7 +587,7 @@ export function ScheduleCard(props: ScheduleCardProps) {
                 {formatRemainingShort(dynState.minutesUntilDeparture)}
               </span>
             ) : (
-              <TripStatusBadge status={dynState.status} delayText={props.delayText} />
+              <TripStatusBadge status={isCancelled ? "CANCELLED" : props.cancellationVerified === true ? dynState.status : "UNVERIFIED"} delayText={isCancelled ? props.delayText : undefined} />
             )}
           </div>
         </div>
@@ -601,6 +616,10 @@ export function ScheduleCard(props: ScheduleCardProps) {
             )}
           </div>
 
+          {!isCancelled && props.cancellationVerified !== true && <p className="text-[11px] text-amber-700 dark:text-amber-300">İptal bilgisi doğrulanamadı</p>}
+          {props.previousCancellationAt && <p className="text-[11px] text-rose-700 dark:text-rose-300">Son doğrulanmış durum: İptal · {new Date(props.previousCancellationAt).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})} · güncel durum doğrulanamadı. {props.previousCancellationSource&&<a href={props.previousCancellationSource} target="_blank" rel="noopener noreferrer" className="underline">İptal kaynağı</a>}</p>}
+          {props.sourceUrl && <a href={props.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] underline text-slate-600 dark:text-slate-300">Resmî tarife · son kontrol {props.verifiedAt ? new Date(props.verifiedAt).toLocaleString("tr-TR", {timeZone:"Europe/Istanbul"}) : "doğrulanamadı"}</a>}
+          {props.validityKind === "CHECKED_DAY" && <p className="text-[10px] text-slate-600 dark:text-slate-300">Kaynakta dönem sınırı belirtilmedi; yalnız seçili hizmet günü için kontrol edildi.</p>}
           {isCancelled && props.delayText && (
             <div className="text-[10px] font-semibold text-rose-700 dark:text-rose-300 mt-0.5 truncate">
               <AlertTriangle size={10} className="inline mr-0.5" aria-hidden="true" /> {props.delayText}

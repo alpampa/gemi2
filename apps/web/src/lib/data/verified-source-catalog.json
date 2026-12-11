@@ -1,0 +1,1638 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-12-11",
+  "approvalBasis": "Kullanıcı: kaynak envanteri ve uygulama planına onay.",
+  "registrySources": [
+    "https://tuhim.ibb.gov.tr/deniz-araclari/",
+    "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31"
+  ],
+  "operators": [
+    {
+      "brand": "Şehir Hatları",
+      "legal": "İstanbul Şehir Hatları",
+      "source": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "state": "Resmî hat ve dönemli PDF bulundu",
+      "scope": "31 hat detay sayfası incelendi. Bu sayı yönlü yolculuk sayısı değildir; turlar ayrı hizmet sınıfı.",
+      "cancel": "https://sehirhatlari.istanbul/tr/duyurular",
+      "method": "HTML + PDF; günlük tam tarife, duyuru 5 dk.",
+      "checkedAt": "2026-12-11T16:02:11.326Z"
+    },
+    {
+      "brand": "Turyol",
+      "legal": "S.S. Turizm ve Yolcu Deniz Taşıyıcılar Kooperatifi • DTO 101725",
+      "source": "https://www.turyol.com/Home/Tarifeler",
+      "state": "Resmî seçici ve POST tarifeleri incelendi",
+      "scope": "İç hat, Adalar, Eminönü/Kadıköy–Çınarcık/Kocadere/Esenköy yönleri. Bakırköy seçeneklerinde boş tarifeler var.",
+      "cancel": "https://www.turyol.com/Home/AktifPopupDuyurulari",
+      "method": "Resmî GetVarislar2 ile izinli yönler keşfi; her yönün ayrı POST yanıtı ve gün sütunu.",
+      "checkedAt": "2026-12-11T16:02:11.335Z"
+    },
+    {
+      "brand": "Dentur Avrasya",
+      "legal": "DTO: kooperatif 105009; Dentur Avrasya A.Ş. 105719. İki tüzel kişi ayrı tutulmalı.",
+      "source": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "state": "5 hat sayfası bulundu; saat kapsamı tamamlanmadı",
+      "scope": "Üsküdar–Beşiktaş; Üsküdar–Kabataş; Beşiktaş–Kadıköy; Adalar; Yalova–Adalar. Adalar sayfası Beşiktaş/Kabataş/Sirkeci kalkışlarını anlatıyor.",
+      "cancel": "https://www.denturavrasya.com/tr-TR/duyurular",
+      "method": "HTML + resmî sayfanın görsel/dinamik içeriği; kesin tarife dönemi ve taşıyıcı tüzel kişi teyidi.",
+      "checkedAt": "2026-12-11T16:02:11.333Z"
+    },
+    {
+      "brand": "Mavi Marmara",
+      "legal": "S.S. Mavi Marmara Turizm Deniz Yolcu ve Yük Taşıma ve İşletme Kooperatifi • DTO 106209",
+      "source": "https://mavimarmara.net/",
+      "state": "21 ayrı tarife URL’si incelendi",
+      "scope": "Bostancı ve Beşiktaş/Kabataş/Eminönü–Adalar; ada arası bacaklar. Boğaz turu ayrı sayfa, toplu taşıma hattıyla karıştırılmamalı.",
+      "cancel": "https://durum.mavimarmara.net/feed.json",
+      "method": "HTML saat tabloları + durum JSON. Başarılı okuma zamanı ile durumun son değişme zamanı ayrı.",
+      "checkedAt": "2026-12-11T16:02:11.330Z"
+    },
+    {
+      "brand": "İDO",
+      "legal": "İstanbul Deniz Otobüsleri Sanayi ve Ticaret A.Ş. • DTO 100949",
+      "source": "https://www.ido.com.tr/tr/sefer-saatleri",
+      "state": "Resmî tarihli JSON kaynağı doğrulandı",
+      "scope": "11 Aralık için 50 kayıt / 10 yönlü kalkış–son varış çifti. Bu, mevsimlik bütün ağın envanteri değildir.",
+      "cancel": "https://www.ido.com.tr/tr/iptal-seferler",
+      "method": "Resmî sitenin /ido/voyages tarih aralığı isteği; source id + date + durum alanları. “upcoming” tüm gün yerine kullanılamaz.",
+      "checkedAt": "2026-12-11T16:02:11.336Z"
+    },
+    {
+      "brand": "BUDO",
+      "legal": "BURULAŞ • DTO 114906",
+      "source": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "state": "İşletmeci ve Kabataş–Mudanya doğrulandı",
+      "scope": "Günlük saat kaynağı dinamik; Armutlu/diğer dönemli uğraklar doğrulanmadan kapsam iddiası yok.",
+      "cancel": "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
+      "method": "Sefer/bilet sayfasının resmî dinamik isteği; iptal sayfası ve AllAnnouncements birlikte, 5 dk.",
+      "checkedAt": "2026-12-11T16:02:11.339Z"
+    },
+    {
+      "brand": "Beyden",
+      "legal": "BEYDEN Deniz Ulaşım Hizmetleri Turizm ve Ticaret Ltd. Şti.; kendi kurumsal sayfasına göre 2013’te şirketleşti.",
+      "source": "https://www.beyden.net/KURUMSAL/",
+      "state": "İki hattın resmî saat tablosu bulundu",
+      "scope": "Beykoz–Yeniköy ve Beykoz–Sarıyer; eski kooperatif adı ayrı güncel işletmeci olarak sayılmaz.",
+      "cancel": "https://www.beyden.net/",
+      "method": "Tarife HTML; ana sayfa popup/banner ve resmî siteden bağlantılanan sosyal hesaplar. Eski duyuruya tarih kontrolü.",
+      "checkedAt": "2026-12-11T16:02:11.337Z"
+    },
+    {
+      "brand": "Prens Tur",
+      "legal": "S.S. İstanbul Kartal Deniz Yolcu Yük ve Turizm Taşımacılığı Motorlu Taşıyıcılar Kooperatifi • DTO 109916",
+      "source": "https://prenstur.net/",
+      "state": "2026–2027 kış tarife görseli bulundu",
+      "scope": "Kartal–Büyükada–Heybeliada, iki yön; gün ve tatil istisnaları.",
+      "cancel": "https://prenstur.net/",
+      "method": "Resmî JPEG/PDF keşfi; görsel hash + OCR önerisi ve insan teyidi. Ayrı tarihli iptal servisi bulunamadı.",
+      "checkedAt": "2026-12-11T16:02:11.338Z"
+    }
+  ],
+  "pendingOperators": [
+    {
+      "registryId": "122309",
+      "legalName": "S.S. Beşiktaş Ticari Yatlar Deniz Yolcu Taşıma Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "106042",
+      "legalName": "S.S. Boğaziçi Turizm ve Deniz Yolcu Taşıma Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "110193",
+      "legalName": "S.S. Embaktur Tur Yolcu ve Turizm Deniz Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "122056",
+      "legalName": "S.S. Ortur Deniz Turizmi ve Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "110332",
+      "legalName": "S.S. Tarihi Mavi Haliç Dolmuş Deniz Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    }
+  ],
+  "routes": [
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - KABATAŞ",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-kabatas-766",
+      "checkedAt": "2026-12-11T16:03:36.317Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ÜSKÜDAR - KARAKÖY - EMİNÖNÜ",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudar-karakoy-eminonu-164",
+      "checkedAt": "2026-12-11T16:03:36.382Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - KARAKÖY - EMİNÖNÜ",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-eminonu-163",
+      "checkedAt": "2026-12-11T16:03:36.371Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - BEŞİKTAŞ",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-besiktas-165",
+      "checkedAt": "2026-12-11T16:03:37.127Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - KARAKÖY - BEŞİKTAŞ",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-besiktas-768",
+      "checkedAt": "2026-12-11T16:03:37.183Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ÜSKÜDAR-HALİÇ HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudarhalic-hatti-37",
+      "checkedAt": "2026-12-11T16:03:37.335Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ÜSKÜDAR - AŞİYAN",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudar-asiyan-2015",
+      "checkedAt": "2026-12-11T16:03:37.896Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - HALİÇ HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-halic-hatti-2017",
+      "checkedAt": "2026-12-11T16:03:38.026Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "AŞİYAN - ANADOLU HİSARI - KÜÇÜKSU RİNG HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/asiyan-anadolu-hisari-kucuksu-ring-hatti-2014",
+      "checkedAt": "2026-12-11T16:03:37.784Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ÇENGELKÖY - KUZGUNCUK - BEŞİKTAŞ-KABATAŞ HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/cengelkoy-kuzguncuk-besiktaskabatas-hatti-2021",
+      "checkedAt": "2026-12-11T16:03:38.363Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BEŞİKTAŞ - HALİÇ HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/besiktas-halic-hatti-2019",
+      "checkedAt": "2026-12-11T16:03:38.301Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BOSTANCI - MODA - KARAKÖY- KABATAŞ HATTI",
+      "category": "İç Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/bostanci-moda-karakoy-kabatas-hatti-2024",
+      "checkedAt": "2026-12-11T16:03:38.452Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ANADOLUKAVAĞI - RUMELİKAVAĞI - SARIYER",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/anadolukavagi-rumelikavagi-sariyer-168",
+      "checkedAt": "2026-12-11T16:03:38.698Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BOĞAZ'dan Geliş - BOĞAZ'a Gidiş",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/bogazdan-gelis-bogaza-gidis-167",
+      "checkedAt": "2026-12-11T16:03:38.655Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KÜÇÜKSU - BEŞİKTAŞ - KABATAŞ",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kucuksu-besiktas-kabatas-169",
+      "checkedAt": "2026-12-11T16:03:38.754Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ÇENGELKÖY - İSTİNYE",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/cengelkoy-istinye-170",
+      "checkedAt": "2026-12-11T16:03:38.976Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KADIKÖY - SARIYER",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kadikoy-sariyer-171",
+      "checkedAt": "2026-12-11T16:03:38.990Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ANADOLUKAVAĞI - ÜSKÜDAR",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/anadolukavagi-uskudar-172",
+      "checkedAt": "2026-12-11T16:03:39.045Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KÜÇÜKSU - İSTİNYE",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kucuksu-istinye-175",
+      "checkedAt": "2026-12-11T16:03:39.355Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "RUMELİKAVAĞI - EMİNÖNÜ",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/rumelikavagi-eminonu-174",
+      "checkedAt": "2026-12-11T16:03:39.328Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BEBEK - EMİRGAN",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/bebek-emirgan-595",
+      "checkedAt": "2026-12-11T16:03:39.628Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BEYKOZ - SARIYER",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/beykoz-sariyer-767",
+      "checkedAt": "2026-12-11T16:03:39.646Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "İSTİNYE - ÇUBUKLU",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/istinye-cubuklu-3598",
+      "checkedAt": "2026-12-11T16:03:39.902Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ORTAKÖY - BEŞİKTAŞ - EMİNÖNÜ",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/ortakoy-besiktas-eminonu-2078",
+      "checkedAt": "2026-12-11T16:03:39.888Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ORTAKÖY - ÜSKÜDAR - KADIKÖY",
+      "category": "Boğaz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/ortakoy-uskudar-kadikoy-173",
+      "checkedAt": "2026-12-11T16:03:39.280Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "KABATAŞ-ADALAR",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/kabatasadalar-177",
+      "checkedAt": "2026-12-11T16:03:40.220Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BOSTANCI - ADALAR RİNG HATTI",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/bostanci-adalar-ring-hatti-770",
+      "checkedAt": "2026-12-11T16:03:40.275Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "ADALAR - BEŞİKTAŞ",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/adalar-besiktas-769",
+      "checkedAt": "2026-12-11T16:03:40.267Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "MALTEPE - BÜYÜKADA - HEYBELİADA - BURGAZADA - KINALIADA HATTI",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/maltepe-buyukada-heybeliada-burgazada-kinaliada-hatti-2020",
+      "checkedAt": "2026-12-11T16:03:40.580Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "BÜYÜKADA -SEDEF ADASI HATTI",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/buyukada-sedef-adasi-hatti-895",
+      "checkedAt": "2026-12-11T16:03:40.568Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Şehir Hatları",
+      "line": "TUZLA - PENDİK - BÜYÜKADA HATTI",
+      "category": "Adalar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/tuzla-pendik-buyukada-hatti-3373",
+      "checkedAt": "2026-12-11T16:03:40.607Z",
+      "status": "Resmî hat ve tarife sayfası",
+      "note": "Kitapçık dönemi: 07.09.2026–27.06.2027. Hat sayfası başlığı ara durak içerebilir; son kategori yolculuk uçlarıyla hesaplanacak.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Büyükada – Bostancı / Büyükada – Heybeliada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-11T16:03:40.893Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Heybeliada – Bostancı / Heybeliada – Büyükada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-11T16:03:40.944Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Burgazada – Bostancı",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-11T16:03:41.032Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Burgazada – Kınalıada / Kınalıada – Burgazada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "checkedAt": "2026-12-11T16:03:41.427Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Kınalıada – Bostancı",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-bostanci/",
+      "checkedAt": "2026-12-11T16:03:41.473Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Bostancı – Heybeliada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-heybeliada/",
+      "checkedAt": "2026-12-11T16:03:41.579Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Bostancı – Büyükada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-buyukada/",
+      "checkedAt": "2026-12-11T16:03:41.567Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Bostancı – Kınalıada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-kinaliada/",
+      "checkedAt": "2026-12-11T16:03:41.716Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Bostancı – Burgazada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-burgazada/",
+      "checkedAt": "2026-12-11T16:03:41.705Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Beşiktaş – Büyükada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-buyukada/",
+      "checkedAt": "2026-12-11T16:03:41.743Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Beşiktaş – Heybeliada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-heybeliada/",
+      "checkedAt": "2026-12-11T16:03:41.870Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Kabataş – Büyükada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-buyukada/",
+      "checkedAt": "2026-12-11T16:03:41.927Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Kabataş – Heybeliada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-heybeliada/",
+      "checkedAt": "2026-12-11T16:03:41.960Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Eminönü – Büyükada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-buyukada/",
+      "checkedAt": "2026-12-11T16:03:42.010Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Eminönü – Heybeliada",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-heybeliada/",
+      "checkedAt": "2026-12-11T16:03:42.077Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Büyükada – Beşiktaş",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-besiktas/",
+      "checkedAt": "2026-12-11T16:03:42.113Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Büyükada – Kabataş",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-kabatas/",
+      "checkedAt": "2026-12-11T16:03:42.184Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Büyükada – Eminönü",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-eminonu/",
+      "checkedAt": "2026-12-11T16:03:42.231Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Heybeliada – Beşiktaş",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-besiktas/",
+      "checkedAt": "2026-12-11T16:03:42.299Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Heybeliada – Eminönü",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-eminonu/",
+      "checkedAt": "2026-12-11T16:03:42.326Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Mavi Marmara",
+      "line": "Heybeliada – Kabataş",
+      "category": "Adalar",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-kabatas/",
+      "checkedAt": "2026-12-11T16:03:42.409Z",
+      "status": "Resmî 2026 kış tarife tablosu",
+      "note": "Başlangıç/bitiş günleri açık değil; çalışma günü ve istisnalar tablo üzerinden ayrıştırılmalı. Bir sayfa birden fazla yön/ada bacağı içerebilir.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Dentur Avrasya",
+      "line": "Üsküdar–Beşiktaş",
+      "category": "İç Hatlar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas",
+      "checkedAt": "2026-12-11T16:03:44.269Z",
+      "status": "Hat doğrulandı; saat doğrulaması kısmi",
+      "note": "HTML tek başına tüm güncel saatleri vermiyor. Görsel/dinamik kaynak ve geçerlilik dönemi ayrıca doğrulanmadan saat yayımlanmaz.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Dentur Avrasya",
+      "line": "Üsküdar–Kabataş",
+      "category": "İç Hatlar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas",
+      "checkedAt": "2026-12-11T16:03:44.287Z",
+      "status": "Hat doğrulandı; saat doğrulaması kısmi",
+      "note": "HTML tek başına tüm güncel saatleri vermiyor. Görsel/dinamik kaynak ve geçerlilik dönemi ayrıca doğrulanmadan saat yayımlanmaz.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Dentur Avrasya",
+      "line": "Beşiktaş–Kadıköy",
+      "category": "İç Hatlar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy",
+      "checkedAt": "2026-12-11T16:03:44.618Z",
+      "status": "Hat doğrulandı; saat doğrulaması kısmi",
+      "note": "HTML tek başına tüm güncel saatleri vermiyor. Görsel/dinamik kaynak ve geçerlilik dönemi ayrıca doğrulanmadan saat yayımlanmaz.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Dentur Avrasya",
+      "line": "Beşiktaş/Kabataş/Sirkeci–Heybeliada/Büyükada",
+      "category": "Adalar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar",
+      "checkedAt": "2026-12-11T16:03:44.758Z",
+      "status": "Hat doğrulandı; saat doğrulaması kısmi",
+      "note": "HTML tek başına tüm güncel saatleri vermiyor. Görsel/dinamik kaynak ve geçerlilik dönemi ayrıca doğrulanmadan saat yayımlanmaz.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Dentur Avrasya",
+      "line": "Yalova–Adalar",
+      "category": "Dış Hatlar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/yalova-adalar",
+      "checkedAt": "2026-12-11T16:03:44.878Z",
+      "status": "Hat doğrulandı; saat doğrulaması kısmi",
+      "note": "HTML tek başına tüm güncel saatleri vermiyor. Görsel/dinamik kaynak ve geçerlilik dönemi ayrıca doğrulanmadan saat yayımlanmaz.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "İDO",
+      "line": "Yalova → Pendik",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Pendik → Yalova",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Yalova → Yenikapı",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Yenikapı → Yalova",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Bandırma → Kadıköy",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Bursa → Kadıköy",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Kabataş → Bursa",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Kadıköy → Bandırma",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Kadıköy → Bursa",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "İDO",
+      "line": "Bursa → Kabataş",
+      "category": "Dış Hatlar",
+      "url": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-11&toDate=2026-12-11&lang=tr&curr=TRY",
+      "checkedAt": "2026-12-11T16:06:43.029Z",
+      "status": "11.12.2026 tarihli resmî sefer yanıtı",
+      "note": "O gün gözlenen yön; bütün yıl/gelecek gün garantisi değil. Sefer durumu ve hizmet tarihi ayrı okunur.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Büyükada İskele → Kadıköy Metro İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:31.905Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_16_116&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Büyükada İskele → Eminönü İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:33.224Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_16_116&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Burgazada İskele → Bakırköy İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:31.596Z",
+      "status": "Seçicide var; saat doğrulanamadı",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_402_403&TarifeVarisId=107. Dönem sınırları açık değil.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Burgazada İskele → Kadıköy Metro İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:33.065Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_402_403&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Burgazada İskele → Eminönü İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:34.417Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_402_403&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Kınalıada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:31.705Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_1_101&TarifeVarisId=117. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Burgazada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:33.156Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_1_101&TarifeVarisId=403. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Heybeliada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:34.692Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_1_101&TarifeVarisId=118. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Büyükada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:35.991Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_1_101&TarifeVarisId=116. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Heybeliada İskele → Bakırköy İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:34.403Z",
+      "status": "Seçicide var; saat doğrulanamadı",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_18_118&TarifeVarisId=107. Dönem sınırları açık değil.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Heybeliada İskele → Kadıköy Metro İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:35.853Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_18_118&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Heybeliada İskele → Eminönü İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:37.036Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_18_118&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Kınalıada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:36.014Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_4_104&TarifeVarisId=117. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Burgazada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:37.159Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_4_104&TarifeVarisId=403. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Heybeliada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:38.487Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_4_104&TarifeVarisId=118. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Büyükada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:40.046Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_4_104&TarifeVarisId=116. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kınalıada İskele → Bakırköy İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:38.339Z",
+      "status": "Seçicide var; saat doğrulanamadı",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_17_117&TarifeVarisId=107. Dönem sınırları açık değil.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kınalıada İskele → Kadıköy Metro İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:39.498Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_17_117&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kınalıada İskele → Eminönü İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:40.707Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_17_117&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Kınalıada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:37.779Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_2_102&TarifeVarisId=117. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Burgazada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:39.257Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_2_102&TarifeVarisId=403. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Heybeliada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:40.716Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_2_102&TarifeVarisId=118. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Büyükada İskele",
+      "category": "Adalar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:42.370Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=3&TarifeKalkisId=3_103_2_102&TarifeVarisId=116. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Çınarcık İskele → Kadıköy Metro İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:41.780Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_14_114&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Çınarcık İskele → Eminönü İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:42.991Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_14_114&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Çınarcık İskele → Büyükada İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:43.972Z",
+      "status": "Seçicide var; saat doğrulanamadı",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_14_114&TarifeVarisId=116. Dönem sınırları açık değil.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Esenköy İskele → Kadıköy Metro İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:43.820Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_13_113&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Esenköy İskele → Eminönü İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:45.138Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_13_113&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Çınarcık İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:42.624Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_1_101&TarifeVarisId=114. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Kocadere İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:43.855Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_1_101&TarifeVarisId=115. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Esenköy İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:45.205Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_1_101&TarifeVarisId=113. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Çınarcık İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:45.568Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_4_104&TarifeVarisId=114. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Kocadere İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:46.874Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_4_104&TarifeVarisId=115. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Esenköy İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:48.207Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_4_104&TarifeVarisId=113. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kocadere İskele → Kadıköy Metro İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:46.922Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_15_115&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kocadere İskele → Eminönü İskele",
+      "category": "Dış Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:48.491Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "Dış hat örneğinde “Hafta içi Seferimiz Yoktur” görüldü; her yönün kendi gün sütunları esas alınmalı. POST MainHatTuruId=2&TarifeKalkisId=2_102_15_115&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Kadıköy Yeni İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:46.977Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_1_101&TarifeVarisId=105. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Eminönü İskele → Üsküdar İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:48.523Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_1_101&TarifeVarisId=103. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Metro İskele → Karaköy İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:50.695Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_4_104&TarifeVarisId=102. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Yeni İskele → Karaköy İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:50.245Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_5_105&TarifeVarisId=102. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Kadıköy Yeni İskele → Eminönü İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:51.428Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_5_105&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Kadıköy Metro İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:50.262Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_2_102&TarifeVarisId=104. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Kadıköy Yeni İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:51.739Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_2_102&TarifeVarisId=105. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Karaköy İskele → Üsküdar İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:53.265Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_2_102&TarifeVarisId=103. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Üsküdar İskele → Karaköy İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:52.454Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_3_103&TarifeVarisId=102. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Turyol",
+      "line": "Üsküdar İskele → Eminönü İskele",
+      "category": "İç Hatlar",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:14:53.679Z",
+      "status": "Resmî sorguda saat tablosu var",
+      "note": "POST MainHatTuruId=1&TarifeKalkisId=1_101_3_103&TarifeVarisId=101. Dönem sınırları açık değil.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Beyden",
+      "line": "Beykoz ↔ Yeniköy",
+      "category": "Boğaz",
+      "url": "https://www.beyden.net/TAR%C4%B0FELER/",
+      "checkedAt": "2026-12-11T16:02:11.337Z",
+      "status": "Resmî hafta içi/sonu saat tablosu",
+      "note": "Açık dönem başlangıç/bitişi yok. Eski ana sayfa duyurusu bugünkü iptal kanıtı sayılmaz.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Beyden",
+      "line": "Beykoz ↔ Sarıyer",
+      "category": "Boğaz",
+      "url": "https://www.beyden.net/TAR%C4%B0FELER/",
+      "checkedAt": "2026-12-11T16:02:11.337Z",
+      "status": "Resmî hafta içi/sonu saat tablosu",
+      "note": "Açık dönem başlangıç/bitişi yok. Eski ana sayfa duyurusu bugünkü iptal kanıtı sayılmaz.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "Prens Tur",
+      "line": "Kartal → Büyükada → Heybeliada / Heybeliada → Büyükada → Kartal",
+      "category": "Adalar",
+      "url": "https://prenstur.net/2026-2027-kis-tarifesi.jpeg",
+      "checkedAt": "2026-12-11T16:02:11.338Z",
+      "status": "Resmî 2026–2027 kış görseli incelendi",
+      "note": "Yıldızlı seferler hafta sonu ve tatillerde yapılmaz. Kesin dönem günleri yazmıyor; OCR ardından insan kontrolü gerekli.",
+      "approvalStatus": "APPROVED_SOURCE"
+    },
+    {
+      "operator": "BUDO",
+      "line": "Kabataş ↔ Mudanya",
+      "category": "Dış Hatlar",
+      "url": "https://budo.burulas.com.tr/tr/Budo/FrequentlyAskedQuestions",
+      "checkedAt": "2026-12-11T16:02:11.339Z",
+      "status": "İskele/hizmet doğrulandı; günlük saat sorgusu açık",
+      "note": "Resmî SSS: Eminönü/Sirkeci 01.01.2026 itibarıyla kapalı, Kabataş’a taşındı. Günlük sefer listesi JS kaynağından ayrıca doğrulanmalı; Armutlu kapsamı henüz doğrulanmadı.",
+      "approvalStatus": "PENDING_VERIFICATION"
+    }
+  ],
+  "turyol": [
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_16_116",
+      "varisId": "104",
+      "origin": "Büyükada",
+      "destination": "Kadıköy Metro",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_16_116",
+      "varisId": "101",
+      "origin": "Büyükada",
+      "destination": "Eminönü",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_402_403",
+      "varisId": "104",
+      "origin": "Burgazada",
+      "destination": "Kadıköy Metro",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_402_403",
+      "varisId": "101",
+      "origin": "Burgazada",
+      "destination": "Eminönü",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_1_101",
+      "varisId": "117",
+      "origin": "Eminönü",
+      "destination": "Kınalıada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_1_101",
+      "varisId": "403",
+      "origin": "Eminönü",
+      "destination": "Burgazada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_1_101",
+      "varisId": "118",
+      "origin": "Eminönü",
+      "destination": "Heybeliada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_1_101",
+      "varisId": "116",
+      "origin": "Eminönü",
+      "destination": "Büyükada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_18_118",
+      "varisId": "104",
+      "origin": "Heybeliada",
+      "destination": "Kadıköy Metro",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_18_118",
+      "varisId": "101",
+      "origin": "Heybeliada",
+      "destination": "Eminönü",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_4_104",
+      "varisId": "117",
+      "origin": "Kadıköy Metro",
+      "destination": "Kınalıada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_4_104",
+      "varisId": "403",
+      "origin": "Kadıköy Metro",
+      "destination": "Burgazada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_4_104",
+      "varisId": "118",
+      "origin": "Kadıköy Metro",
+      "destination": "Heybeliada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_4_104",
+      "varisId": "116",
+      "origin": "Kadıköy Metro",
+      "destination": "Büyükada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_17_117",
+      "varisId": "104",
+      "origin": "Kınalıada",
+      "destination": "Kadıköy Metro",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_17_117",
+      "varisId": "101",
+      "origin": "Kınalıada",
+      "destination": "Eminönü",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_2_102",
+      "varisId": "117",
+      "origin": "Karaköy",
+      "destination": "Kınalıada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_2_102",
+      "varisId": "403",
+      "origin": "Karaköy",
+      "destination": "Burgazada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_2_102",
+      "varisId": "118",
+      "origin": "Karaköy",
+      "destination": "Heybeliada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "3",
+      "kalkisVal": "3_103_2_102",
+      "varisId": "116",
+      "origin": "Karaköy",
+      "destination": "Büyükada",
+      "category": "ADALAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_14_114",
+      "varisId": "104",
+      "origin": "Çınarcık",
+      "destination": "Kadıköy Metro",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_14_114",
+      "varisId": "101",
+      "origin": "Çınarcık",
+      "destination": "Eminönü",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_13_113",
+      "varisId": "104",
+      "origin": "Esenköy",
+      "destination": "Kadıköy Metro",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_13_113",
+      "varisId": "101",
+      "origin": "Esenköy",
+      "destination": "Eminönü",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_1_101",
+      "varisId": "114",
+      "origin": "Eminönü",
+      "destination": "Çınarcık",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_1_101",
+      "varisId": "115",
+      "origin": "Eminönü",
+      "destination": "Kocadere",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_1_101",
+      "varisId": "113",
+      "origin": "Eminönü",
+      "destination": "Esenköy",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_4_104",
+      "varisId": "114",
+      "origin": "Kadıköy Metro",
+      "destination": "Çınarcık",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_4_104",
+      "varisId": "115",
+      "origin": "Kadıköy Metro",
+      "destination": "Kocadere",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_4_104",
+      "varisId": "113",
+      "origin": "Kadıköy Metro",
+      "destination": "Esenköy",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_15_115",
+      "varisId": "104",
+      "origin": "Kocadere",
+      "destination": "Kadıköy Metro",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "2",
+      "kalkisVal": "2_102_15_115",
+      "varisId": "101",
+      "origin": "Kocadere",
+      "destination": "Eminönü",
+      "category": "DIS_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_1_101",
+      "varisId": "105",
+      "origin": "Eminönü",
+      "destination": "Kadıköy Yeni",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_1_101",
+      "varisId": "103",
+      "origin": "Eminönü",
+      "destination": "Üsküdar",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_4_104",
+      "varisId": "102",
+      "origin": "Kadıköy Metro",
+      "destination": "Karaköy",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_5_105",
+      "varisId": "102",
+      "origin": "Kadıköy Yeni",
+      "destination": "Karaköy",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_5_105",
+      "varisId": "101",
+      "origin": "Kadıköy Yeni",
+      "destination": "Eminönü",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_2_102",
+      "varisId": "104",
+      "origin": "Karaköy",
+      "destination": "Kadıköy Metro",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_2_102",
+      "varisId": "105",
+      "origin": "Karaköy",
+      "destination": "Kadıköy Yeni",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_2_102",
+      "varisId": "103",
+      "origin": "Karaköy",
+      "destination": "Üsküdar",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_3_103",
+      "varisId": "102",
+      "origin": "Üsküdar",
+      "destination": "Karaköy",
+      "category": "IC_HATLAR"
+    },
+    {
+      "mainHatTuruId": "1",
+      "kalkisVal": "1_101_3_103",
+      "varisId": "101",
+      "origin": "Üsküdar",
+      "destination": "Eminönü",
+      "category": "IC_HATLAR"
+    }
+  ],
+  "sehirPeriod": {
+    "url": "https://files.sehirhatlari.istanbul/tarife.pdf",
+    "sha256": "d7fb3b7a84b0452e1cf03c24bfc1cdd5e1100a9dda1dcf5d715c28b44c7e8c3d",
+    "effectiveFrom": "2026-09-07",
+    "effectiveUntil": "2027-06-27"
+  },
+  "prensDocument": {
+    "url": "https://prenstur.net/2026-2027-kis-tarifesi.jpeg",
+    "sha256": "0cc7036f468f468ac16e3123447ebb9b13afb40d215f220abb76e34016a4320b"
+  }
+}

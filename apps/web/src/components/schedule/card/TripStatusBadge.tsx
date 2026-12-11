@@ -18,6 +18,11 @@ export function TripStatusBadge({
   let Icon: typeof Timer | null = null;
 
   switch (status) {
+    case "UNVERIFIED":
+      label = "İptal bilgisi doğrulanamadı";
+      bgColor = "bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-200";
+      Icon = Clock;
+      break;
     case "ON_TIME":
       // Kullanıcı kuralı: "Zamanında" yazısı kaldırıldı, yalın görünür
       return null;
