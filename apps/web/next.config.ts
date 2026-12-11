@@ -88,7 +88,8 @@ const nextConfig: NextConfig = {
               "worker-src 'self' blob:",
               "object-src 'none'",
               "base-uri 'self'",
-              ...(isDev ? [] : ["upgrade-insecure-requests"]),
+              // Vercel terminates HTTPS. Local production-build tests use HTTP.
+              ...(!isDev && process.env.VERCEL === "1" ? ["upgrade-insecure-requests"] : []),
             ].join("; "),
           },
         ],
