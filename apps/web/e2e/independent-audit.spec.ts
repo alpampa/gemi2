@@ -14,7 +14,7 @@ import { gotoReady, waitForHydration } from "./hydration";
  *  - KAYIT: konsol hataları, aynı-kaynak 4xx (favicon hariç), harici hatalar.
  */
 
-const BASE = "http://localhost:3000";
+const BASE = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 
 interface Diag {
   consoleErrors: string[];
