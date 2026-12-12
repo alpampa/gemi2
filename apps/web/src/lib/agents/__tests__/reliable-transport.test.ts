@@ -88,6 +88,13 @@ describe("İDO tarihli resmî sefer kimliği",()=>{
  });
 });
 describe("yayın beslemesi ve değişiklik geçmişi",()=>{
+ it("noktalı saat içeren çok tarihli duyuruyu yalnız ilgili gün, yön ve saate uygular",()=>{
+  const source="https://www.turyol.com/Home/Tarifeler";
+  const make=(id:string,origin:string,destination:string,departureTime:string,days=[5])=>makeVerifiedTrip({id,operator:"Turyol",origin,destination,departureTime,days,sourceUrl:source,checkedAt:at})!;
+  const trips=[make("first","Eminönü","Esenköy","18:00"),make("leg","Eminönü","Çınarcık","18:00"),make("different-time","Kadıköy Metro","Esenköy","18:20"),make("other-day","Esenköy","Eminönü","16:05"),make("unrelated","Eminönü","Kadıköy","18:00"),make("weekend","Eminönü","Kocadere","18:00",[6])];
+  const matched=matchAnnouncementToTrips({id:"fixture-multiday",operator:"Turyol",title:"İptal Seferler",body:"11.12.2026 18.00 Eminönü / Kadıköy - Çınarcık - Kocadere - Esenköy\n12.12.2026 16.05 Esenköy - Çınarcık - Eminönü\nSeferleri iptal edilmiştir.",type:"CANCELLED_TRIPS",sourceVerified:true,sourceUrl:source,publishedAt:"11.12.2026",publishedAtSource:"SOURCE",checkedAt:at},{nowMs:now,trips});
+  expect(matched.map(m=>[m.tripId,m.confidence])).toEqual([["first","CONFIRMED"],["leg","CONFIRMED"]]);
+ });
  it("başarılı kaynak kontrolü olmayan, sahte alan adlı ve gelecekte damgalanmış kaydı kabul etmez",()=>{
   expect(validateTariffFeed(feed(),now)?.trips).toHaveLength(1);
   const failed=feed();failed.checks[0].status="FAILED";expect(validateTariffFeed(failed,now)?.trips).toHaveLength(0);

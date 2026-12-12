@@ -12,7 +12,7 @@
 import { hasAnnouncementEvidence } from "@/lib/utils/announcement-evidence";
 import { isAnnouncementCurrent } from "@/lib/utils/announcement-filter";
 import { classifyOperationalEffect, isWholeTripCancellation, operationalText } from "@/lib/utils/operational-effect";
-import { hasTariffEvidence } from "@/lib/agents/timetable-engine";
+import { checkTripRunsOnDay, getIstanbulTime, hasTariffEvidence } from "@/lib/agents/timetable-engine";
 import { resolveTripFreshness } from "@/lib/utils/data-freshness";
 import { toTrDate } from "@/lib/utils/istanbul-date";
 import type { RawOfficialTrip } from "@/lib/data/official-schedules";
@@ -133,6 +133,41 @@ function timeMentions(announcement: OperatorAnnouncement): string[] {
   return Array.from(new Set([...text.matchAll(TIME_RE_G)].map((m) => m[0])));
 }
 
+/** Dated timetable lines are independent. Never pool their piers or times. */
+function matchDatedRows(announcement: OperatorAnnouncement, trips: readonly RawOfficialTrip[], nowMs: number): TripDisruption[] | undefined {
+  const lines = (announcement.body ?? "").split(/\r?\n/);
+  const datedRows = lines.flatMap((line) => {
+    const match = line.trim().match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2})[:.]([0-5]\d)\s+(.+)$/);
+    return match ? [match] : [];
+  });
+  if (!datedRows.length) return undefined;
+  const istanbul = getIstanbulTime(nowMs);
+  const weekday = istanbul.dayOfWeek || 7;
+
+  return datedRows.flatMap(([, day, month, year, hour, minute, route]) => {
+    const date = `${year}-${month}-${day}`;
+    const dateValue = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(dateValue.getTime()) || dateValue.toISOString().slice(0,10) !== date || Number(hour) > 23) return [];
+    const validDate = `${day}.${month}.${year}`;
+    if (validDate !== toTrDate(nowMs)) return [];
+    const endpoints = route.split(/\s*[-–—→]\s*/);
+    if (endpoints.length < 2) return [];
+    const origins = endpoints[0].split("/").map(normalizePierName);
+    const destinations = endpoints.slice(1).flatMap((stop) => stop.split("/").map(normalizePierName));
+    const matches = trips.filter((trip) => (!trip.serviceDate || trip.serviceDate === date) &&
+      origins.includes(normalizePierName(trip.origin)) && destinations.includes(normalizePierName(trip.destination)) &&
+      trip.departureTime === `${hour}:${minute}` && checkTripRunsOnDay(trip, {...istanbul,isoWeekday:weekday}).runsToday);
+    const uniqueOrigin = new Set(matches.map((trip) => normalizePierName(trip.origin))).size === 1;
+    return matches.map((trip) => ({
+        operator: trip.operator, tripId: trip.id, kind: "CANCELLED" as const,
+        announcementTitle: announcement.title, announcementId: announcement.id,
+        checkedAt: announcement.checkedAt, sourceUrl: announcement.sourceUrl,
+        reason: announcement.body, validDate,
+        confidence: uniqueOrigin ? "CONFIRMED" as const : "UNCERTAIN" as const,
+      }));
+  });
+}
+
 function inferKind(type: OperatorAnnouncement["type"]): DisruptionKind {
   switch (type) {
     case "CANCELLATION":
@@ -173,6 +208,10 @@ export function matchAnnouncementToTrips(
     trip.operator === announcement.operator && hasTariffEvidence(trip, nowMs) &&
     !resolveTripFreshness(trip.verifiedAt, nowMs).isExpired &&
     (!announcement.sourceVoyageId || (trip.operator === "İDO" && trip.sourceVoyageId === announcement.sourceVoyageId)));
+  if (kind === "CANCELLED") {
+    const datedMatches = matchDatedRows(announcement, candidates, nowMs);
+    if (datedMatches !== undefined) return datedMatches;
+  }
   const piers = pierMentions(announcement).filter(p => !isRegionToken(p));
   const times = timeMentions(announcement);
   const chains = extractCancelledRouteChains(announcement.body);
