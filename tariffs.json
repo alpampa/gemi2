@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T11:05:35.285Z",
+  "generatedAt": "2026-12-12T11:10:32.610Z",
   "managedOperators": [
     "Şehir Hatları",
     "Turyol",
@@ -71109,8 +71109,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71123,8 +71123,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.0700",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.0700",
@@ -71138,8 +71138,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71152,8 +71152,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.0700",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.0715",
@@ -71167,8 +71167,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71181,8 +71181,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.0715",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.0745",
@@ -71196,8 +71196,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71210,8 +71210,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.0745",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.0800",
@@ -71225,8 +71225,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71239,8 +71239,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.0800",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.0800",
@@ -71254,8 +71254,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71268,8 +71268,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.0800",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO214.20261212.0830",
@@ -71283,8 +71283,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71297,8 +71297,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO214.20261212.0830",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO252.20261212.0830",
@@ -71312,8 +71312,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71326,8 +71326,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO252.20261212.0830",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO214.20261212.0831",
@@ -71341,8 +71341,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71355,8 +71355,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO214.20261212.0831",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.0900",
@@ -71370,8 +71370,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71384,8 +71384,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.0900",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.0900",
@@ -71399,8 +71399,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71413,8 +71413,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.0900",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO2109.20261212.0905",
@@ -71428,8 +71428,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71442,8 +71442,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO2109.20261212.0905",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.0945",
@@ -71457,8 +71457,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71471,8 +71471,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.0945",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.0945",
@@ -71486,8 +71486,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71500,8 +71500,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.0945",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1000",
@@ -71515,8 +71515,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71529,8 +71529,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1000",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO252.20261212.1030",
@@ -71544,8 +71544,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71558,8 +71558,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO252.20261212.1030",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1000",
@@ -71573,8 +71573,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71587,8 +71587,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1000",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO2117.20261212.1135",
@@ -71602,8 +71602,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71616,8 +71616,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO2117.20261212.1135",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.1145",
@@ -71631,8 +71631,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71645,8 +71645,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.1145",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.1145",
@@ -71660,8 +71660,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71674,8 +71674,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.1145",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO213.20261212.1200",
@@ -71689,8 +71689,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71703,8 +71703,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO213.20261212.1200",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1200",
@@ -71718,8 +71718,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71732,8 +71732,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1200",
       "operationalStatus": "NORMAL",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO2118.20261212.1230",
@@ -71747,8 +71747,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71761,8 +71761,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO2118.20261212.1230",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1200",
@@ -71776,8 +71776,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71790,8 +71790,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1200",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.1345",
@@ -71805,8 +71805,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71819,8 +71819,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.1345",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.1345",
@@ -71834,8 +71834,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71848,8 +71848,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.1345",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO251.20261212.1450",
@@ -71863,8 +71863,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71877,8 +71877,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO251.20261212.1450",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1400",
@@ -71892,8 +71892,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71906,8 +71906,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1400",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1400",
@@ -71921,8 +71921,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71935,8 +71935,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1400",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO214.20261212.1530",
@@ -71950,8 +71950,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71964,8 +71964,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO214.20261212.1530",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.1545",
@@ -71979,8 +71979,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -71993,8 +71993,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.1545",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.1545",
@@ -72008,8 +72008,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72022,8 +72022,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.1545",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1600",
@@ -72037,8 +72037,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72051,8 +72051,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1600",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1600",
@@ -72066,8 +72066,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72080,8 +72080,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1600",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1700",
@@ -72095,8 +72095,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72109,8 +72109,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1700",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1700",
@@ -72124,8 +72124,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72138,8 +72138,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1700",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO2117.20261212.1735",
@@ -72153,8 +72153,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72167,8 +72167,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO2117.20261212.1735",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.1745",
@@ -72182,8 +72182,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72196,8 +72196,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.1745",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.1745",
@@ -72211,8 +72211,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72225,8 +72225,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.1745",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO213.20261212.1900",
@@ -72240,8 +72240,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72254,8 +72254,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO213.20261212.1900",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1800",
@@ -72269,8 +72269,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72283,8 +72283,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1800",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1800",
@@ -72298,8 +72298,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72312,8 +72312,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1800",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO2110.20261212.1830",
@@ -72327,8 +72327,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72341,8 +72341,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO2110.20261212.1830",
       "operationalStatus": "CANCELLED",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO226.20261212.1900",
@@ -72356,8 +72356,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72370,8 +72370,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO226.20261212.1900",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO27.20261212.1945",
@@ -72385,8 +72385,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72399,8 +72399,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO27.20261212.1945",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO28.20261212.1945",
@@ -72414,8 +72414,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72428,8 +72428,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO28.20261212.1945",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     },
     {
       "id": "ido-IDO225.20261212.1900",
@@ -72443,8 +72443,8 @@
       "price": "—",
       "priceSource": "unknown",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "verifiedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "verifiedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "runsOnWeekdays": [
         6
       ],
@@ -72457,8 +72457,8 @@
       "arrivalSource": "official",
       "sourceVoyageId": "IDO225.20261212.1900",
       "operationalStatus": "UNKNOWN",
-      "operationalCheckedAt": "2026-12-12T11:05:35.270Z",
-      "sourceContentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "operationalCheckedAt": "2026-12-12T11:10:32.603Z",
+      "sourceContentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     }
   ],
   "checks": [
@@ -73851,11 +73851,11 @@
     {
       "operator": "İDO",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "checkedAt": "2026-12-12T11:05:35.270Z",
-      "lastSuccessfulUpdate": "2026-12-12T11:05:35.270Z",
+      "checkedAt": "2026-12-12T11:10:32.603Z",
+      "lastSuccessfulUpdate": "2026-12-12T11:10:32.603Z",
       "status": "VERIFIED",
       "recordCount": 47,
-      "contentHash": "21ff617d351fc76f578acef38b6955a852c3fbf0cae7fc26dc4ecd167c239a8b"
+      "contentHash": "ed812f793300cd20420eaf61dbf34ee9428a7b587a9f7496e454e20435903ad5"
     }
   ],
   "review": [
