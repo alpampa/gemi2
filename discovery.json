@@ -1,0 +1,3191 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T16:57:23.783Z",
+  "checks": [
+    {
+      "url": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "CHECKED",
+      "hash": "faa0fffb6265d1882f3f0e4a974372a78dde37e74d62bf01f8464b0303ef7f80"
+    },
+    {
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "CHECKED",
+      "hash": "97d24857c45d18fb5feeb0142b140b6e58c49f478c67e3f89ae55605ffcc4458"
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "CHECKED",
+      "hash": "8f06bc3d6bc7673ea5f8650c70779e7e0843a8f142cdf6edf27e1828eba5336b"
+    },
+    {
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "CHECKED",
+      "hash": "18c9e67aa679ea325f6cf49546e40993863d766dc159cbfa6d41e84ae0d55a94"
+    },
+    {
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "CHECKED",
+      "hash": "056e75b598663275f9975942c3638638bdafa04d4626e9cefc8d69735c306806"
+    },
+    {
+      "url": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "CHECKED",
+      "hash": "2985217c0403136d4198d3edd942125ddd4673732ba6a663f5a82c3d4a498164"
+    },
+    {
+      "url": "https://www.ido.com.tr/tr/sefer-saatleri",
+      "checkedAt": "2026-12-11T16:57:23.556Z",
+      "status": "CHECKED",
+      "hash": "c0219b7e63011bed5415e2c7f790f4bb41e6489918a0dd95c751bf62cca7e369"
+    },
+    {
+      "url": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "checkedAt": "2026-12-11T16:57:23.636Z",
+      "status": "CHECKED",
+      "hash": "5861b150b99a1fadd70567048342f0f9e035753a044228f09a2238d182e3337e"
+    },
+    {
+      "url": "https://www.beyden.net/KURUMSAL/",
+      "checkedAt": "2026-12-11T16:57:23.745Z",
+      "status": "CHECKED",
+      "hash": "72caf31789b2677e50b324cfa14eb09cea881ebe15058cf11cbf730772d382b7"
+    },
+    {
+      "url": "https://prenstur.net/",
+      "checkedAt": "2026-12-11T16:57:23.779Z",
+      "status": "CHECKED",
+      "hash": "14d6d1fd489c0299f6bcb1b46117142544d8894c94103980cf071f0abfb38824"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "8fecf3b84d14bea622ccfb47",
+      "label": "Ücret Tarifeleri",
+      "url": "https://tuhim.ibb.gov.tr/ucret-tarifeler/",
+      "foundOn": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ffb5eaa7e1a1018524ff3a2c",
+      "label": "DENİZ TAŞIMACILIĞI",
+      "url": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "foundOn": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8fecf3b84d14bea622ccfb47",
+      "label": "ÜCRET TARİFELERİ",
+      "url": "https://tuhim.ibb.gov.tr/ucret-tarifeler/",
+      "foundOn": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8fecf3b84d14bea622ccfb47",
+      "label": "Ücret Tarifeleri",
+      "url": "https://tuhim.ibb.gov.tr/ucret-tarifeler/",
+      "foundOn": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ffb5eaa7e1a1018524ff3a2c",
+      "label": "Deniz Araçları",
+      "url": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "foundOn": "https://tuhim.ibb.gov.tr/deniz-araclari/",
+      "checkedAt": "2026-12-11T16:57:18.786Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "78f8f6ed6fa759fceda5c4c2",
+      "label": "101960 · ABBAS İNANDI DENİZ TURİZM İŞLETMESİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "80c3ffb2eb93c12a3dcf9c00",
+      "label": "121265 · ABDİBAŞOĞLU DENİZCİLİK SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "f2f3c7e6d5df682d667163c0",
+      "label": "115814 · ABDURRAHMAN DEDETAŞ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "be08244b79bcf00c47bd1e75",
+      "label": "112998 · ADA YOL DENİZCİLİK GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "ef1b74a5143f380889208697",
+      "label": "112308 · ADAMARİN TURİZM TAŞIMACILIK VE İNŞAAT SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "121a3d28aafaf76f27e0641c",
+      "label": "116001 · ADATUR DENİZ TAŞIMACILIĞI SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "c18fe78af906a2edc0b4219b",
+      "label": "123080 · ADATUR İSTANBUL DENİZ ULAŞIM TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "97878bb84deb49f4d1ce4735",
+      "label": "123929 · ADNAN KETENCİ PANTER DENİZ YOLCU TAŞIMACILIĞI",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "70befb27b5a1af77e7ff67fe",
+      "label": "115922 · ALİ BABA",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "a160bb137de318a966891ef7",
+      "label": "109716 · ALİ CAN DENİZCİLİK ALİ CAN",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "5fd2a8fc5cb144451f6e96c4",
+      "label": "104276 · ALİ REİS DENİZCİLİK DENİZ NAKLİYAT TURİZM SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2c30c5ecdd4269174548b4a8",
+      "label": "123624 · ANADOLULİNES DENİZCİLİK ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2dc6be4d519fece8fa3011d8",
+      "label": "120658 · ARYANA DENİZCİLİK TAŞIMACILIK SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "08ad8a50685e24ee4003bfe7",
+      "label": "106479 · AVŞAR TİCARET-K.MUSA AVŞAROĞLU",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0ff94d93949898ad73deb5cb",
+      "label": "107212 · AYHAN AKYEL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4922fed8a7625436d296ecce",
+      "label": "103272 · AYNACI DENİZCİLİK SEYAHAT ACENTELİĞİ TURİZM TAŞIMACILIK VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "733655844f780cc00b9274f4",
+      "label": "106503 · AYNACIOĞLU DENİZ TAŞIMACILIĞI TURİZM SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "52657800ddf0c762b2283624",
+      "label": "122703 · BATUHAN OSMAN AYNACI DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "d6036691d6c9f647cb942025",
+      "label": "116788 · BAYRAM KULABER BAYRAMOĞLU YOLCU TAŞIMA",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "57d970061e6934a791e1ac67",
+      "label": "120794 · BİROL BORA ÖZKAYNAK RENDA DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "422b877c55eaebd8118eae28",
+      "label": "111698 · BOSTAN DENİZCİLİK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "15b50d254d76dcc929dc18b7",
+      "label": "103957 · BÜYÜK BEŞİKTAŞ TURİZM İŞLETMECİLİĞİ TAŞIMACILIK SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "6a6227423d45d82e14b3c6fa",
+      "label": "117383 · CAFER TEZOL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "ea56f329390c3a161d65c463",
+      "label": "108994 · CEMİL SARISOY",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "80fdab456127ab329acc990e",
+      "label": "109954 · CEMİLE KETENCİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "37bf326946cb5326e6b0cd30",
+      "label": "101149 · CTC NETWORK FİNANSAL YAZILIM LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "ab04fd42473b191efe8273cc",
+      "label": "116667 · CÜNET ERDİL ADA TUR DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "a27a9f3ae06d1aa63a949ddd",
+      "label": "115627 · ÇAKIR USTA DENİZCİLİK BİROL YALÇINKAYA",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "03a1a793edd972bb2b2c018e",
+      "label": "120441 · DELUXE DENİZ TURİZMİ VE İŞLETMECİLİĞİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "992df32741ba21fb4e889188",
+      "label": "110181 · DOĞA YAMÇI",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "5cb98ff51dac0f06873f7010",
+      "label": "102132 · DORUTAY DENİZCİLİK TURİZM VE TAŞIMACILIK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0098fcbae7a3626b1d57cf6f",
+      "label": "103983 · DURSUN GÜLER",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "f731b5404d9af7eb341ac9ac",
+      "label": "113874 · DURSUN GÜLER DENİZCİLİK TURİZM İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "6ed118f540dcd8d7f8fd5a61",
+      "label": "120440 · EFSANE DENİZ TURİZMİ VE İŞLETMECİLİĞİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "f476b5a884a4f5f3f8f8047f",
+      "label": "122992 · EMİNE İNANDI KAYMAZ DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "399d2d2b39a65f486ac15736",
+      "label": "106897 · EMİNÖNÜ DOLMUŞ MOTORU-HAVVA ŞAHİN",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "a58fc6ef96b241185434d44e",
+      "label": "106161 · EMRE DENİZCİLİK TURİZM İNŞAAT SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "9058ce621e7ab35e5be943f6",
+      "label": "116518 · EROL YALÇINKAYA ÇAKIR USTA DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "6f934f19ef2cb28bff854190",
+      "label": "123731 · ESRA FERAH ADA TUR 53",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "9fff4de987c0a8a7113cf907",
+      "label": "116922 · FAZLI KAR",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "abb94a0906838c4a2cdbc009",
+      "label": "109565 · FEHMİ ÖMEROĞLU DENİZCİLİK VE GEMİ İŞLETMECİLİĞİ TURİZM EMLAK TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4b5a75faff29b979119dc8b7",
+      "label": "115675 · FERAH DENİZCİLİK GEMİCİLİK TURİZM ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "144185b0ced13424b3e5dd28",
+      "label": "119861 · FERİYE TURİZM İŞLETMELERİ TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "fc541e6d8cb81e77d0cf3ea1",
+      "label": "120698 · FİLİZ ÖZKAYNAK AYLA DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "fbc0930451f10bcc5bd77746",
+      "label": "104877 · GİRİT TURİZM DENİZCİLİK NAKLİYAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0dda16fa1cf2556a6971e9db",
+      "label": "104383 · HACI ALİ REİS DENİZCİLİK DENİZ NAKLİYAT TURİZM İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "3cddcba933406a9d18df3d8d",
+      "label": "123498 · HALİL İBRAHİM MENEKŞE MİR ŞAHİN GEMİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "1d5f0bd9946295edfa6e7a7b",
+      "label": "106476 · HEPGÜL 2 DENİZ YOLCU TAŞIMACILIK FADİME SATIR",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "277c553d9b37f715f2fcc23d",
+      "label": "123103 · HERO DENİZ TURİZMİ VE İŞLETMECİLİĞİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "425a2f010ad787c0f7942a9d",
+      "label": "111475 · HİDİV DENİZCİLİK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "3af8cda5aac902ac1991ec3b",
+      "label": "116801 · HİLMİ ONUR HÜSREFOĞLU DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "7b1648cc2c25349ece583d1e",
+      "label": "110204 · HURŞİT KARADENİZ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "1878c19df0a0cf805e406ab2",
+      "label": "111642 · HÜSEYİN KAİN",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "3c317c6c7bd11721c8b9aa47",
+      "label": "121177 · IONA MARINE DENİZ TURİZMİ VE İŞLETMECİLİĞİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "21f206918243a546184daaae",
+      "label": "114896 · İDO İSTANBUL DENİZ OTOBÜSLERİ SAN. VE TİC.A.Ş.İDOBÜS TURİZM SEYAHAT ACENTASI YENİKAPI ŞUBESİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "bfcde921eca4df921f56f4a8",
+      "label": "115185 · İMDAT BEY SERVİS MOTORU BAYRAMALİ ÖZDEMİR",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "acf9150ff70d3037f600cc2f",
+      "label": "112187 · İNANDI TURİZM DENİZ TAŞIMACILIK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2b340633116a1eae1605a43a",
+      "label": "103999 · İYİDERE TURİZM TAŞIMACILIK DAYANIKLI TÜKETİM MALLARI SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "b85b54c8bae3adc76a3d88e3",
+      "label": "122822 · JASMINE CPT YATÇILIK TURİZM ORGANİZASYON LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2e82c4822df784473f0bb764",
+      "label": "122704 · KAAN MURAT AYNACI DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "7b73541a46b538925b42035c",
+      "label": "119414 · KADİR OKUMUŞ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "853f230c18ea23cdbe198558",
+      "label": "103299 · KAPTAN EMİN DENİZCİLİK TURİZM ACENTELİK VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "824ec33cafa7d904e3d321e1",
+      "label": "116789 · KAPTAN HASRET DENİZCİLİK SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "5f76a22874ddad9da8c8b710",
+      "label": "109718 · KEMAL CAN",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2125e6f6079197d2ad5d7093",
+      "label": "117770 · KERTERİZ DENİZCİLİK TURİZM İNŞAAT TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "418c0a815f77ea7387cfca58",
+      "label": "119330 · KINALIADA DENİZCİLİK VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "18b4986c0eaebc6107151329",
+      "label": "112555 · KIVANÇ DENİZCİLİK AYNUR YILMAZ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "5350ecccbf3ba31acba37d1d",
+      "label": "107323 · KOŞAR 1 CEMAL KOCATEPE",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "d187cb0fb1ce0c2485e7b126",
+      "label": "109613 · MB DENİZCİLİK GAYRİMENKUL İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2af42670ce2e31a0513f48fa",
+      "label": "102345 · METE DENİZCİLİK TURİZM İNŞAAT VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "88a6f309e003a1fe68ee260d",
+      "label": "104639 · METEOĞLU DENİZCİLİK VE DENİZ TAŞIMACILIĞI TURİZM İNŞAAT SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4d10742a4b2ceb6b44211fe6",
+      "label": "115120 · MİRAY TUR DENİZ YOLCU TAŞIMACILIĞI NAZIM TÜRK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "b7a0b0eeb71a129b9fef229e",
+      "label": "106537 · MUHİTTİN MOLLA",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "be5437c4bd09915188ebf54d",
+      "label": "100392 · MUMCUOĞLU GEMİCİLİK İNŞAAT VE TURİZM TİCARET VE SANAYİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "830baa54bac555db3d700ce6",
+      "label": "114498 · MUSTAFA KEMAL TEZOL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "8ad39a4a1da0bdc7ff33fab3",
+      "label": "109581 · MUSTAFA ŞAHİN DENİZ TAŞIMACILIĞI",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "6dc8425c1fb6f4f4307f16bb",
+      "label": "117154 · MUSTAFA YÜKSEL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "80c3f13f074e2d0ff54f4d19",
+      "label": "114852 · NARLI FERİBOT İŞLETMECİLİĞİ ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "cd8119f2ed15056997fc9abd",
+      "label": "104922 · NEBİOĞLU DENİZ TAŞIMACILIĞI TURİZM HİZMETLERİ İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "b3c6d5d7faa5bf4321e080c6",
+      "label": "106542 · ORHAN HİKMET MOLLA",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "d84a835a4e29ae3c1fb19ae7",
+      "label": "103758 · ÖZ KIRÇILOĞLU DENİZCİLİK NAKLİYAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "28d7c0c28997a617a1723c9e",
+      "label": "112961 · ÖZKARADENİZ NAKLİYAT VE DENİZ TAŞIMACILIĞI SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0ffcf75bde37fcb6b91edcd0",
+      "label": "104784 · PANTER TURİZM DENİZCİLİK NAKLİYAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "3547ae8ac4bdf35edc9c345e",
+      "label": "121349 · PARALİAN DENİZ İŞLERİ SANAYİ TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "7512e9a2cab417b36dbfbba5",
+      "label": "101615 · POLARİS TURİZM VE DENİZCİLİK ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "fb0390fc2ce0d6c726abab68",
+      "label": "122602 · PRESTİJ DENİZ TAŞIMACILIĞI VE TURİZM ORGANİZASYON DANIŞMANLIK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2c08a2fdc18aff9f2bf35024",
+      "label": "115778 · RABİA MORGÜL MEBA GAYRİMENKUL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "7d2f3cba88767741284b86e9",
+      "label": "114225 · RAMAZAN KOÇAL",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "2f4b3ba378dada297a1ba8e0",
+      "label": "101130 · REİSOĞLU DENİZ TAŞIMACILIĞI TURİZM SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "640f106ee02517a915ec2f21",
+      "label": "116534 · RESUL DEDETAŞ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "7abe235698e6d37c3f368236",
+      "label": "116103 · REŞAT ALTUN ALTUN DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "b58ccd9286daa8c83189ece7",
+      "label": "103993 · SANDIKÇIOĞLU DENİZCİLİK TURİZM İŞLETMESİ AHMET SANDIKÇI",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "681db28d6804292e267b820a",
+      "label": "117560 · SARFİT SPOR HİZMETLERİ TURİZM REKLAMCILIK SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "682999b585af94dc6831b980",
+      "label": "106483 · SARIOĞLU DENİZ TAŞIMACILIK AHMET HULUSİ SARIOĞLU",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "835dad15bc49449bc45043df",
+      "label": "106482 · SARIOĞLU GEMİ İŞLETMECİLİĞİ HİZMETLERİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "e8df4adff36a22aa052d6b6f",
+      "label": "112086 · SDS MÜHENDİS DENİZCİLİK LOJİSTİK İNŞAAT TURİZM SANAYİ İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "269fd51bb6cd89872f2f9827",
+      "label": "119592 · SELAHATTİN BİLGİN ÖZKAYNAK ÖZKAYNAK DENİZCİLİK",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "26a1093823f410c5cb6f6ce7",
+      "label": "115798 · SELAM GEMİCİLİK DENİZCİLİK DENİZ NAKLİYAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "aee3495e88438b1ff135cf25",
+      "label": "111748 · SEVEN STAR YAT TRANSPORT LEVENT BAYIR",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "550fd9ad73287a42e237c857",
+      "label": "122024 · SINIRLI SORUMLU MAVİ MARMARA DENİZ YOLCU EŞYA VE TURİZM MOTORLU TAŞIYICILAR KOOPERATİFİ BOSTANCI DEMOKAN ÖZKAYNAK İSKELESİ ŞUBESİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "17e5400d572f91a63dd9623a",
+      "label": "121895 · SINIRLI SORUMLU MAVİ MARMARA DENİZ YOLCU EŞYA VE TURİZM MOTORLU TAŞIYICILAR KOOPERATİFİ BURGAZADA SAİT FAİK ABASIYANIK İSKELESİ ŞUBESİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "3b7d40e1a869fc1b637a2f45",
+      "label": "121897 · SINIRLI SORUMLU MAVİ MARMARA DENİZ YOLCU EŞYA VE TURİZM MOTORLU TAŞIYICILAR KOOPERATİFİ BÜYÜKADA ŞEHİT MURAT YÜKSEL İSKELESİ ŞUBESİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "496dd74aebf20f21570f6556",
+      "label": "121896 · SINIRLI SORUMLU MAVİ MARMARA DENİZ YOLCU EŞYA VE TURİZM MOTORLU TAŞIYICILAR KOOPERATİFİ KINALIADA SÜLEYMAN BAŞ İSKELESİ ŞUBESİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0863d6f6d372fb326fc898cd",
+      "label": "123084 · SULTANİA CRUİSE DENİZCİLİK TURİZM TAŞIMACILIK GIDA SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "1fad7cbe22a0519a1d85f233",
+      "label": "115036 · ŞABAN LOR",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "461ea6b143ca3a1a4c2be8e0",
+      "label": "103287 · ŞAFAK REİS DENİZCİLİK TURİZM SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "17c2d71df39857394f95370b",
+      "label": "109723 · ŞAHİN DENİZ TURİZMİ VE İŞLETMECİLİĞİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "aa576829a348a5ea6e28562a",
+      "label": "106485 · TELLİOĞLU DENİZ İŞLETMECİLİĞİ FAHRETTİN TELLİOĞLU",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4538df838049abc242d97f4c",
+      "label": "121598 · TENEKECİ İNŞAAT NAKLİYAT OTOMOTİV TURİZM GIDA ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "c5af248af9ca5f7344bf5414",
+      "label": "122859 · TERNA TEKNİK DANIŞMANLIK LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "af34c841d94e973bd1786167",
+      "label": "110487 · TEZOL DENİZ TAŞIMACILIĞI TURİZM HİZMETLERİ SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4435a759935b8cb5c229579b",
+      "label": "123208 · TRİTONERA DENİZCİLİK ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "dba154ae90711875ef119689",
+      "label": "103503 · TÜFEKÇİOĞLU DENİZCİLİK TURİZM SANAYİ TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "0a8f88861515cdfd00fb784c",
+      "label": "108709 · UĞUR SİNA ŞEN",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "a3aa2c16a639fe25beaa78a8",
+      "label": "101235 · VARDAR DENİZCİLİK VE TURİZM LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "4fb9bf563c76af22ce4091f7",
+      "label": "120442 · VENÜS DENİZ TURİZMİ VE İŞLETMECİLİĞİ LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "203f2b61f768e71f43a2d7f7",
+      "label": "105015 · YELKEN TURİZM VE DENİZ TAŞIMACILIĞI İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "c31546441be5c7bd728deaad",
+      "label": "106391 · YENİ FIRTINA 1 YUSUF FERAH",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "bd86e164fae28efad4d0069e",
+      "label": "100144 · ZİHNİ DENİZCİLİK VE TİCARET ANONİM ŞİRKETİ",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî oda kaydı; İstanbul adresi aktif İstanbul hattı veya güncel ruhsat kanıtı değildir. Şube/tüzel kişi ve resmî işletmeci kaynağı doğrulanmalı."
+    },
+    {
+      "id": "90606533cf6ba06ee9db6b35",
+      "label": "Üye Giriş",
+      "url": "https://portal.denizticaretodasi.org.tr/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "c5dc904d7acfc2a8298e832a",
+      "label": "Denizcilik Eğitimi ve Kurumları",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/denizcilik-egitimi-ve-kurumlari",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6d05d9857a81671d56fe7954",
+      "label": "IMO Sözleşmeleri",
+      "url": "https://denizcilik.uab.gov.tr/imo-sozlesmelerisayfasi",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e8b582a10f4bdf4411ef2182",
+      "label": "Uluslararası Sözleşmeler",
+      "url": "https://denizcilik.uab.gov.tr/uluslararasi-sozlesmeler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "284622e9f211296b716baf0f",
+      "label": "Kanun",
+      "url": "https://denizcilik.uab.gov.tr/kanun",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1b1a382dd0264e3bd2e0acf7",
+      "label": "Kanun Hükmünde Kararname",
+      "url": "https://denizcilik.uab.gov.tr/kanun-hukmunde-karaname",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "027545c040d3cf374f63356e",
+      "label": "Tüzük",
+      "url": "https://denizcilik.uab.gov.tr/tuzuk-nizamname",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "987e3230b91b61be841c4c06",
+      "label": "Bakanlar Kurulu Kararları",
+      "url": "https://denizcilik.uab.gov.tr/bakanlar-kurulu-karari",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ad9a24091ae343eafef401a4",
+      "label": "Yönetmelik",
+      "url": "https://denizcilik.uab.gov.tr/yonetmelik",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3abe10a7e5380b7414cb59fc",
+      "label": "Tebliğ",
+      "url": "https://denizcilik.uab.gov.tr/teblig",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "efa707ca9761e3cee4ac45aa",
+      "label": "Genelge",
+      "url": "https://denizcilik.uab.gov.tr/genelge",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1ddfd7415b0b1a4ee106a6fa",
+      "label": "Yönerge (Talimat)",
+      "url": "https://denizcilik.uab.gov.tr/yonerge-talimat",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f0c65b38021bdd0c262161ae",
+      "label": "Diğer (Esaslar, Kriterler, Planlar, Standartlar, Kılavuzlar, Listeler)",
+      "url": "https://denizcilik.uab.gov.tr/diger",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "74bf5ce0cdda2a1a6a8cd29a",
+      "label": "Tarifeler",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/tarifeler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2fee95427780f6f29ed94c2a",
+      "label": "Deniz Ticaret Filomuzla İlgili Sayısal Veriler",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/deniz-ticaret-filomuzla-ilgili-sayisal-veriler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6d58cf9be17ba1d5f03f100c",
+      "label": "Türkiye'deki Marinalar",
+      "url": "https://www.denizticaretodasi.org.tr/tr/deniz-turizmi/marinalar",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "c73fc6d7b62184765bba8213",
+      "label": "Deniz Çevresi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/deniz-cevresi",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8afabd0f866a19ab74ce301",
+      "label": "Deniz Ticareti Dergisi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/dergi/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e8ea9898aedbc30bbca9dd64",
+      "label": "Denizcilik Sektör Raporu",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/sektorraporu",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "90606533cf6ba06ee9db6b35",
+      "label": "Üye İşlemleri / Borç Sorgulama",
+      "url": "https://portal.denizticaretodasi.org.tr/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "90606533cf6ba06ee9db6b35",
+      "label": "Üye İşlemleri / Borç Sorgulama",
+      "url": "https://portal.denizticaretodasi.org.tr/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "74bf5ce0cdda2a1a6a8cd29a",
+      "label": "Tarifeler",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/tarifeler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8afabd0f866a19ab74ce301",
+      "label": "Deniz Ticareti Dergisi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/dergi/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "c5dc904d7acfc2a8298e832a",
+      "label": "Denizcilik Eğitimi ve Kurumları",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/denizcilik-egitimi-ve-kurumlari",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6d05d9857a81671d56fe7954",
+      "label": "IMO Sözleşmeleri",
+      "url": "https://denizcilik.uab.gov.tr/imo-sozlesmelerisayfasi",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e8b582a10f4bdf4411ef2182",
+      "label": "Uluslararası Sözleşmeler",
+      "url": "https://denizcilik.uab.gov.tr/uluslararasi-sozlesmeler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "abba305a927959cd6c4db8f2",
+      "label": "UAB Denizcilik Mevzuatı",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31#m_69",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "284622e9f211296b716baf0f",
+      "label": "Kanun",
+      "url": "https://denizcilik.uab.gov.tr/kanun",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1b1a382dd0264e3bd2e0acf7",
+      "label": "Kanun Hükmünde Kararname",
+      "url": "https://denizcilik.uab.gov.tr/kanun-hukmunde-karaname",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "027545c040d3cf374f63356e",
+      "label": "Tüzük",
+      "url": "https://denizcilik.uab.gov.tr/tuzuk-nizamname",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "987e3230b91b61be841c4c06",
+      "label": "Bakanlar Kurulu Kararları",
+      "url": "https://denizcilik.uab.gov.tr/bakanlar-kurulu-karari",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ad9a24091ae343eafef401a4",
+      "label": "Yönetmelik",
+      "url": "https://denizcilik.uab.gov.tr/yonetmelik",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3abe10a7e5380b7414cb59fc",
+      "label": "Tebliğ",
+      "url": "https://denizcilik.uab.gov.tr/teblig",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "efa707ca9761e3cee4ac45aa",
+      "label": "Genelge",
+      "url": "https://denizcilik.uab.gov.tr/genelge",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1ddfd7415b0b1a4ee106a6fa",
+      "label": "Yönerge (Talimat)",
+      "url": "https://denizcilik.uab.gov.tr/yonerge-talimat",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f0c65b38021bdd0c262161ae",
+      "label": "Diğer (Esaslar, Kriterler, Planlar, Standartlar, Kılavuzlar, Listeler)",
+      "url": "https://denizcilik.uab.gov.tr/diger",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "74bf5ce0cdda2a1a6a8cd29a",
+      "label": "Tarifeler",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/tarifeler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2fee95427780f6f29ed94c2a",
+      "label": "Deniz Ticaret Filomuzla İlgili Sayısal Veriler",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/deniz-ticaret-filomuzla-ilgili-sayisal-veriler",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0e52857917ef734b380107ec",
+      "label": "Deniz Turizmi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31#m_72",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6d58cf9be17ba1d5f03f100c",
+      "label": "Türkiye'deki Marinalar",
+      "url": "https://www.denizticaretodasi.org.tr/tr/deniz-turizmi/marinalar",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "c73fc6d7b62184765bba8213",
+      "label": "Deniz Çevresi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/sayfalar/deniz-cevresi",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8afabd0f866a19ab74ce301",
+      "label": "Deniz Ticareti Dergisi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/dergi/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e8ea9898aedbc30bbca9dd64",
+      "label": "Denizcilik Sektör Raporu",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/sektorraporu",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "90606533cf6ba06ee9db6b35",
+      "label": "Üye İşlemleri / Borç Sorgulama",
+      "url": "https://portal.denizticaretodasi.org.tr/",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "31f0fec30dad77dae65b7b65",
+      "label": "Deniz Ticareti Dergisi",
+      "url": "https://www.denizticaretodasi.org.tr/tr/yayinlarimiz/dergi",
+      "foundOn": "https://www.denizticaretodasi.org.tr/tr/meslek-grubu/grup/31",
+      "checkedAt": "2026-12-11T16:57:19.547Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3ad6597a142597d2a0cb2d4c",
+      "label": "Şehir Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/kurumsal/sehir-hatlari-616",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6db0e0ae1a5eb00bbe1c29da",
+      "label": "Seferlerimiz",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar#",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "4edbeee201c3c42aa427ff51",
+      "label": "İç Hat Seferleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d7f6bbf552379bd3d2b964c6",
+      "label": "Boğaz Turları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/bogaz-turlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ca629d93e63c317e7628c25b",
+      "label": "Ücret Tarifeleri",
+      "url": "https://sehirhatlari.istanbul/tr/ucret-tarifeleri",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3f1fdf9b0fd5b32d99183767",
+      "label": "Sefer Haritası",
+      "url": "https://files.sehirhatlari.istanbul/Sefer-Haritasi-Line-Map.pdf",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "dd28823f64f99a5832d45e44",
+      "label": "",
+      "url": "https://twitter.com/sehir_hatlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "43fed6230e4f8379c2886911",
+      "label": "",
+      "url": "https://www.facebook.com/sehirhatlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d10764cd8b4a8b387580ca14",
+      "label": "",
+      "url": "https://www.instagram.com/sehir_hatlari/",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0dc62338708c77c27febdeb1",
+      "label": "",
+      "url": "https://www.youtube.com/user/sehirhatlari1",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6db0e0ae1a5eb00bbe1c29da",
+      "label": "İç Hat Seferleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar#",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "215b85b43d0d082b890c3958",
+      "label": "İstanbul İçi Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar-26",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "cfd6c81cd4ac040277172b09",
+      "label": "Boğaz Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari-52",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2f33a5fc8d1150e9ef981f4f",
+      "label": "Adalar Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari-176",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6bec65149150aa5557934545",
+      "label": "Sefer Tarifeleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "5c0238b2ff4a7f3305f7e4da",
+      "label": "İç Hat Seferleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar#ichatlartarifeleri",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "215b85b43d0d082b890c3958",
+      "label": "İstanbul İçi Hatlar",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar-26",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "cfd6c81cd4ac040277172b09",
+      "label": "Boğaz Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari-52",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2f33a5fc8d1150e9ef981f4f",
+      "label": "Adalar Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari-176",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d7f6bbf552379bd3d2b964c6",
+      "label": "Boğaz Turları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/bogaz-turlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "a9c4b5b8d51f4518afb04eec",
+      "label": "Ücret Tarifeleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar#ucrettarifeleri",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "cfee1391cde5151912f7bad2",
+      "label": "Vapur Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/ucret-tarifeleri/vapur-hatlari-79",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "af3c7a3136ce76974b9171b9",
+      "label": "Boğaz Turları",
+      "url": "https://sehirhatlari.istanbul/tr/ucret-tarifeleri/bogaz-turlari-78",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d2553435231d517a954b6389",
+      "label": "KADIKÖY - KABATAŞ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-kabatas-766",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e972cf7101260d65437f275d",
+      "label": "KADIKÖY - KARAKÖY - EMİNÖNÜ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-eminonu-163",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "b3be5a96f2f84f4231bdfe7b",
+      "label": "ÜSKÜDAR - KARAKÖY - EMİNÖNÜ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudar-karakoy-eminonu-164",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "5611a93f51e7294f98c6685c",
+      "label": "KADIKÖY - BEŞİKTAŞ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-besiktas-165",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0b702af4bdc32e2c9ff6cb97",
+      "label": "KADIKÖY - KARAKÖY - BEŞİKTAŞ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-karakoy-besiktas-768",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "b043be3cf89501874c89f2b6",
+      "label": "ÜSKÜDAR-HALİÇ HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudarhalic-hatti-37",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "365fae6edb6a6466da865a5a",
+      "label": "AŞİYAN - ANADOLU HİSARI - KÜÇÜKSU RİNG HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/asiyan-anadolu-hisari-kucuksu-ring-hatti-2014",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d0aaf93718230de7a673a6a0",
+      "label": "ÜSKÜDAR - AŞİYAN",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/uskudar-asiyan-2015",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "a4183816d537451d99584397",
+      "label": "KADIKÖY - HALİÇ HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/kadikoy-halic-hatti-2017",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e65d3d0b8dffd2067328acd9",
+      "label": "BEŞİKTAŞ - HALİÇ HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/besiktas-halic-hatti-2019",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8a8187443f2b8be5c00029bf",
+      "label": "ÇENGELKÖY - KUZGUNCUK - BEŞİKTAŞ-KABATAŞ HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/cengelkoy-kuzguncuk-besiktaskabatas-hatti-2021",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8f7432d757a09c1ae2998312",
+      "label": "BOSTANCI - MODA - KARAKÖY- KABATAŞ HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/istanbul-ici-hatlar/bostanci-moda-karakoy-kabatas-hatti-2024",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "888a8b2f6065ecf166581d25",
+      "label": "BOĞAZ'dan Geliş - BOĞAZ'a Gidiş",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/bogazdan-gelis-bogaza-gidis-167",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8745e81c3246dd285ebe3ed9",
+      "label": "ANADOLUKAVAĞI - RUMELİKAVAĞI - SARIYER",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/anadolukavagi-rumelikavagi-sariyer-168",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "17165fe8365e6d63eb6ed78e",
+      "label": "KÜÇÜKSU - BEŞİKTAŞ - KABATAŞ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kucuksu-besiktas-kabatas-169",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2b8a8d98ac9909ab7089da7f",
+      "label": "ÇENGELKÖY - İSTİNYE",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/cengelkoy-istinye-170",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8f51d0bc29324ca6b661112",
+      "label": "KADIKÖY - SARIYER",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kadikoy-sariyer-171",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "c35494ddb294f463949df605",
+      "label": "ANADOLUKAVAĞI - ÜSKÜDAR",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/anadolukavagi-uskudar-172",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "a22110299565637083ad9aa6",
+      "label": "ORTAKÖY - ÜSKÜDAR - KADIKÖY",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/ortakoy-uskudar-kadikoy-173",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "78dc6fc1b539bbf6e3af1b1f",
+      "label": "RUMELİKAVAĞI - EMİNÖNÜ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/rumelikavagi-eminonu-174",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "2d22747db923f132f8c7b08e",
+      "label": "KÜÇÜKSU - İSTİNYE",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/kucuksu-istinye-175",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "80a281e6fa2c16f90782795a",
+      "label": "BEBEK - EMİRGAN",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/bebek-emirgan-595",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "39238d2093f5bd3118ac661f",
+      "label": "BEYKOZ - SARIYER",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/beykoz-sariyer-767",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8c5a86f71b67548500e9240a",
+      "label": "ORTAKÖY - BEŞİKTAŞ - EMİNÖNÜ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/ortakoy-besiktas-eminonu-2078",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "69139dc66b8b2d132c3183d6",
+      "label": "İSTİNYE - ÇUBUKLU",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/istinye-cubuklu-3598",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "6ddaa2f3f1d3c38fc602f056",
+      "label": "KABATAŞ-ADALAR",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/kabatasadalar-177",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "bd9bf3fb0281fa7f5c277849",
+      "label": "ADALAR - BEŞİKTAŞ",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/adalar-besiktas-769",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "91e445cbbc70b210b6949b79",
+      "label": "BOSTANCI - ADALAR RİNG HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/bostanci-adalar-ring-hatti-770",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ade5d808826454e87c9fb20f",
+      "label": "BÜYÜKADA -SEDEF ADASI HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/buyukada-sedef-adasi-hatti-895",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8ed9efe5e2a435787542af1d",
+      "label": "MALTEPE - BÜYÜKADA - HEYBELİADA - BURGAZADA - KINALIADA HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/maltepe-buyukada-heybeliada-burgazada-kinaliada-hatti-2020",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "5a539c905a4db3eb708124e7",
+      "label": "TUZLA - PENDİK - BÜYÜKADA HATTI",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/adalar-hatlari/tuzla-pendik-buyukada-hatti-3373",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "42654b0f8f6717ac0593c68a",
+      "label": "Tarife Kitapçığını indirin",
+      "url": "https://files.sehirhatlari.istanbul/tarife.pdf",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3ad6597a142597d2a0cb2d4c",
+      "label": "Şehir Hatları",
+      "url": "https://sehirhatlari.istanbul/tr/kurumsal/sehir-hatlari-616",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "4edbeee201c3c42aa427ff51",
+      "label": "İç Hat Seferleri",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d7f6bbf552379bd3d2b964c6",
+      "label": "Boğaz Turları",
+      "url": "https://sehirhatlari.istanbul/tr/seferler/bogaz-turlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ca629d93e63c317e7628c25b",
+      "label": "Ücret Tarifeleri",
+      "url": "https://sehirhatlari.istanbul/tr/ucret-tarifeleri",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3f1fdf9b0fd5b32d99183767",
+      "label": "Sefer Haritası",
+      "url": "https://files.sehirhatlari.istanbul/Sefer-Haritasi-Line-Map.pdf",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "858552282bba7bd6f4f24ff9",
+      "label": "",
+      "url": "https://itunes.apple.com/tr/app/%C5%9Fehir-hatlar%C4%B1/id783673371?l=tr&mt=8",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "5d1d4a0ffe97e6482be9bde3",
+      "label": "",
+      "url": "https://play.google.com/store/apps/details?id=com.spexco.flexcoder2.sehirhatlari.activities&hl=tr",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "43fed6230e4f8379c2886911",
+      "label": "",
+      "url": "https://www.facebook.com/sehirhatlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d10764cd8b4a8b387580ca14",
+      "label": "",
+      "url": "https://www.instagram.com/sehir_hatlari/",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "dd28823f64f99a5832d45e44",
+      "label": "",
+      "url": "https://twitter.com/sehir_hatlari",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0dc62338708c77c27febdeb1",
+      "label": "",
+      "url": "https://www.youtube.com/user/sehirhatlari1",
+      "foundOn": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "checkedAt": "2026-12-11T16:57:21.257Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "b5e252bd4341c3ed52a0893f",
+      "label": "Deniz Turizm Faaliyetleri",
+      "url": "https://www.turyol.com/Hizmetler/Deniz-Turizm-Faaliyetleri",
+      "foundOn": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "33d01b40965776093c23252d",
+      "label": "Sefer Saatleri",
+      "url": "https://www.turyol.com/Home/Tarifeler",
+      "foundOn": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "7ca928a248fa44ed664358e0",
+      "label": "Bilet Yazdır",
+      "url": "https://www.turyol.com/Home/BiletYazdir",
+      "foundOn": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "5c25aba77d2b024a01de7b1d",
+      "label": "Bilet Sefer Değişikliği",
+      "url": "https://www.turyol.com/GecisKartiDegisikligi/GecisKartiSeferDegistir",
+      "foundOn": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "466820f2cc50d5c72fcda81a",
+      "label": "Gemi Büfe Tarifesi",
+      "url": "https://www.turyol.com/images/GemiBufeTarifesi.jpg",
+      "foundOn": "https://www.turyol.com/Home/Tarifeler",
+      "checkedAt": "2026-12-11T16:57:22.478Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "75c2069ae04ce304eb4963ea",
+      "label": "Üsküdar - Beşiktaş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8ce29d9a6580534c298a778a",
+      "label": "Üsküdar - Kabataş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ef619dd795187ded30a51c5f",
+      "label": "Beşiktaş - Kadıköy",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "17a51aadc600472a706c1981",
+      "label": "Heybeliada - Büyük Ada",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "02e9ba3939d0028594572fa2",
+      "label": "Yalova Adalar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/yalova-adalar",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8dc3c7efe8940dd9f920799",
+      "label": "Uluslararası Sefer Gemilerimiz",
+      "url": "https://www.denturavrasya.com/tr-TR/filomuz/k-20-belgeli-gemiler",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "569aa3e05e52df1a7ea27612",
+      "label": "Deniz Turizmi Turizm İşletme Belgemi Gemilerimiz",
+      "url": "https://www.denturavrasya.com/tr-TR/filomuz/turizm-gemileri",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "75c2069ae04ce304eb4963ea",
+      "label": "Üsküdar - Beşiktaş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8ce29d9a6580534c298a778a",
+      "label": "Üsküdar - Kabataş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ef619dd795187ded30a51c5f",
+      "label": "Beşiktaş - Kadıköy",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "17a51aadc600472a706c1981",
+      "label": "Heybeliada - Büyük Ada",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "02e9ba3939d0028594572fa2",
+      "label": "Yalova Adalar",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/yalova-adalar",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8dc3c7efe8940dd9f920799",
+      "label": "Uluslararası Sefer Gemilerimiz",
+      "url": "https://www.denturavrasya.com/tr-TR/filomuz/k-20-belgeli-gemiler",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "569aa3e05e52df1a7ea27612",
+      "label": "Deniz Turizmi Turizm İşletme Belgemi Gemilerimiz",
+      "url": "https://www.denturavrasya.com/tr-TR/filomuz/turizm-gemileri",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f8a4d919571d52b828a860ef",
+      "label": "Hatlarımız",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "75c2069ae04ce304eb4963ea",
+      "label": "Üsküdar - Beşiktaş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-besiktas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8ce29d9a6580534c298a778a",
+      "label": "Üsküdar - Kabataş",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/uskudar-kabatas",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ef619dd795187ded30a51c5f",
+      "label": "Beşiktaş - Kadıköy",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/besiktaskadikoy",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "17a51aadc600472a706c1981",
+      "label": "Heybeliada - Büyük Ada",
+      "url": "https://www.denturavrasya.com/tr-TR/hatlarimiz/adalar",
+      "foundOn": "https://www.denturavrasya.com/tr-TR/hatlarimiz",
+      "checkedAt": "2026-12-11T16:57:22.805Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1dd33f41cff4dcd2bdbc325c",
+      "label": "Basında Biz+",
+      "url": "https://mavimarmara.net/deniz-tasimaciligina-buyuk-hizmet/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Tarifeler+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Adalar Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d579ee5d8ceca6ce45ad7712",
+      "label": "Büyükada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d579ee5d8ceca6ce45ad7712",
+      "label": "Büyükada – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "507eb14935831aa1731a9e39",
+      "label": "Heybeliada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "507eb14935831aa1731a9e39",
+      "label": "Heybeliada – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ccbd2207745ef47b7444fd33",
+      "label": "Burgazada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0f8c7ee90446f313cd907683",
+      "label": "Burgazada – Kınalıada+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "a7d824b0cab1388216bc90c3",
+      "label": "Kınalıada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0f8c7ee90446f313cd907683",
+      "label": "Kınalıada – Burgazada+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Bostancı Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e050ffdb5b8bc417f7688ba1",
+      "label": "Bostancı – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ed8e1a156c20a5e77d49294b",
+      "label": "Bostancı – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "67215120cda425080320d00e",
+      "label": "Bostancı – Burgazada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "80e7d87480518715ba6d6019",
+      "label": "Bostancı – Kınalıada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-kinaliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Turizm Seferlerimiz+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Beşiktaş Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ac28ed1d15c6d6491e162a41",
+      "label": "Beşiktaş – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "76235b960c48f381c0384735",
+      "label": "Beşiktaş – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kabataş Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f02669049eeb95f4f27eaa4d",
+      "label": "Kabataş – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0c4dc62efc5ec8ae35016a27",
+      "label": "Kabataş – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Eminönü Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "9e854b7372b74104576ad543",
+      "label": "Eminönü – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e38ab01c6604b84b8489b3e3",
+      "label": "Eminönü – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Büyükada Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0a180a3086b63ae0abe1707f",
+      "label": "Büyükada – Beşiktaş+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-besiktas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "4134bb645b59f7a02e83aa6b",
+      "label": "Büyükada – Kabataş+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-kabatas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1a0fd93b3a9dd6f353362415",
+      "label": "Büyükada – Eminönü+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-eminonu/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Heybeliada Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "250b716be60f2a9b9ae3ee16",
+      "label": "Heybeliada – Beşiktaş+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-besiktas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f941a95e42a994194b0b5643",
+      "label": "Heybeliada – Eminönü+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-eminonu/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "01f2d43881440bae87734629",
+      "label": "Heybeliada – Kabataş+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-kabatas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1dd33f41cff4dcd2bdbc325c",
+      "label": "Basında Biz+",
+      "url": "https://mavimarmara.net/deniz-tasimaciligina-buyuk-hizmet/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Tarifeler+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Adalar Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d579ee5d8ceca6ce45ad7712",
+      "label": "Büyükada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "d579ee5d8ceca6ce45ad7712",
+      "label": "Büyükada – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "507eb14935831aa1731a9e39",
+      "label": "Heybeliada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "507eb14935831aa1731a9e39",
+      "label": "Heybeliada – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ccbd2207745ef47b7444fd33",
+      "label": "Burgazada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0f8c7ee90446f313cd907683",
+      "label": "Burgazada – Kınalıada+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "a7d824b0cab1388216bc90c3",
+      "label": "Kınalıada – Bostancı+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-bostanci/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0f8c7ee90446f313cd907683",
+      "label": "Kınalıada – Burgazada+",
+      "url": "https://mavimarmara.net/tarifeler/kinaliada-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Bostancı Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e050ffdb5b8bc417f7688ba1",
+      "label": "Bostancı – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ed8e1a156c20a5e77d49294b",
+      "label": "Bostancı – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "67215120cda425080320d00e",
+      "label": "Bostancı – Burgazada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-burgazada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "80e7d87480518715ba6d6019",
+      "label": "Bostancı – Kınalıada+",
+      "url": "https://mavimarmara.net/tarifeler/bostanci-kinaliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Turizm Seferlerimiz+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Beşiktaş Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ac28ed1d15c6d6491e162a41",
+      "label": "Beşiktaş – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "76235b960c48f381c0384735",
+      "label": "Beşiktaş – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/besiktas-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kabataş Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f02669049eeb95f4f27eaa4d",
+      "label": "Kabataş – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0c4dc62efc5ec8ae35016a27",
+      "label": "Kabataş – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/kabatas-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Eminönü Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "9e854b7372b74104576ad543",
+      "label": "Eminönü – Büyükada+",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-buyukada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "e38ab01c6604b84b8489b3e3",
+      "label": "Eminönü – Heybeliada+",
+      "url": "https://mavimarmara.net/tarifeler/eminonu-heybeliada/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Büyükada Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "0a180a3086b63ae0abe1707f",
+      "label": "Büyükada – Beşiktaş+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-besiktas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "4134bb645b59f7a02e83aa6b",
+      "label": "Büyükada – Kabataş+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-kabatas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1a0fd93b3a9dd6f353362415",
+      "label": "Büyükada – Eminönü+",
+      "url": "https://mavimarmara.net/tarifeler/buyukada-eminonu/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Heybeliada Kalkış+",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "250b716be60f2a9b9ae3ee16",
+      "label": "Heybeliada – Beşiktaş+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-besiktas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "f941a95e42a994194b0b5643",
+      "label": "Heybeliada – Eminönü+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-eminonu/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "01f2d43881440bae87734629",
+      "label": "Heybeliada – Kabataş+",
+      "url": "https://mavimarmara.net/tarifeler/heybeliada-kabatas/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1c39fe20b28de03ea3a55b1c",
+      "label": "Kuşadası - Samos Hemen Sefer Bileti Al",
+      "url": "https://mavimarmara.net/kusadasi-samos/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kalkış: 12:15 Süre: 90 Dakika",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kalkış: 13:15 Süre: 90 Dakika",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kalkış: 14:15 Süre: 90 Dakika",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "79212ebfa54bf2d31e51ee15",
+      "label": "Kalkış: 15:15 Süre: 90 Dakika",
+      "url": "https://mavimarmara.net/#",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "3c39776f45ca6f3406922cf3",
+      "label": "BOSTANCI > ADALAR SEFERLERİ",
+      "url": "https://mavimarmara.net/wp-content/uploads/mavimarmara-2026-yazagecis-tarife-listesi.pdf",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "09cf0951b83ec6d26714e5e7",
+      "label": "TARİFE İNDİR",
+      "url": "https://mavimarmara.net/wp-content/uploads/mavimarmara-2026-kis-tarife-listesi.pdf",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "9da2822a499dac00127f484f",
+      "label": "EMİNÖNÜ > ADALAR TURİZM SEFERLERİ",
+      "url": "https://mavimarmara.net/wp-content/uploads/Besiktas-Kabatas-Sirkeci-Adalar-2025-Kis-Turizm-Seferleri.pdf",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "04d91cbcd3376e9686792735",
+      "label": "TARİFE İNDİR",
+      "url": "https://mavimarmara.net/wp-content/uploads/Besiktas-Adalar-2026-Kis-Tarifesi-1.pdf",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "9da2822a499dac00127f484f",
+      "label": "YEŞİLKÖY > ADALAR TURİZM SEFERLERİ",
+      "url": "https://mavimarmara.net/wp-content/uploads/Besiktas-Kabatas-Sirkeci-Adalar-2025-Kis-Turizm-Seferleri.pdf",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "1dd33f41cff4dcd2bdbc325c",
+      "label": "BASINDA BİZ",
+      "url": "https://mavimarmara.net/deniz-tasimaciligina-buyuk-hizmet/",
+      "foundOn": "https://mavimarmara.net/",
+      "checkedAt": "2026-12-11T16:57:23.389Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "b78a8567a169147c0f7b6ab1",
+      "label": "Sefer Saatleri",
+      "url": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "foundOn": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "checkedAt": "2026-12-11T16:57:23.636Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "8947d4f95fbd456b8a48a30a",
+      "label": "İptal Seferler",
+      "url": "https://budo.burulas.com.tr/tr/Budo/CancelledVoyages",
+      "foundOn": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "checkedAt": "2026-12-11T16:57:23.636Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "b78a8567a169147c0f7b6ab1",
+      "label": "Sefer Saatleri",
+      "url": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "foundOn": "https://budo.burulas.com.tr/tr/Budo/VoyageTime",
+      "checkedAt": "2026-12-11T16:57:23.636Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "16c75ca3e774f500744732d4",
+      "label": "",
+      "url": "https://www.instagram.com/beydendenizcilik/",
+      "foundOn": "https://www.beyden.net/KURUMSAL/",
+      "checkedAt": "2026-12-11T16:57:23.745Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "ff9f761933396d0044dbd872",
+      "label": "",
+      "url": "https://www.facebook.com/BeydenDeniz",
+      "foundOn": "https://www.beyden.net/KURUMSAL/",
+      "checkedAt": "2026-12-11T16:57:23.745Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    },
+    {
+      "id": "147c1a20866c100a55adf78e",
+      "label": "Sefer Saatleri",
+      "url": "https://prenstur.net/index3e95.html?option=com_content&view=article&id=75&Itemid=477",
+      "foundOn": "https://prenstur.net/",
+      "checkedAt": "2026-12-11T16:57:23.779Z",
+      "status": "PENDING_ADMIN_APPROVAL",
+      "reason": "Resmî kaynakta bulunan bağlantı; aktif hat, saat veya ruhsat kanıtı sayılmaz."
+    }
+  ],
+  "pendingOperators": [
+    {
+      "registryId": "122309",
+      "legalName": "S.S. Beşiktaş Ticari Yatlar Deniz Yolcu Taşıma Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "106042",
+      "legalName": "S.S. Boğaziçi Turizm ve Deniz Yolcu Taşıma Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "110193",
+      "legalName": "S.S. Embaktur Tur Yolcu ve Turizm Deniz Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "122056",
+      "legalName": "S.S. Ortur Deniz Turizmi ve Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    },
+    {
+      "registryId": "110332",
+      "legalName": "S.S. Tarihi Mavi Haliç Dolmuş Deniz Motorlu Taşıyıcılar Kooperatifi",
+      "status": "PENDING_ADMIN_APPROVAL"
+    }
+  ]
+}
