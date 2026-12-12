@@ -63,7 +63,6 @@ jobs:
           else export GEMI_COLLECT_MODE="${DISPATCH_MODE:-monitor}"; fi
           npx vitest run src/lib/agents/__tests__/collect-runtime.test.ts --maxWorkers=1
       - name: Kalıcı kanıt ve eski/yeni geçmişini kaydet
-        if: always()
         working-directory: .runtime-data
         run: |
           git config user.name 'gemi2-source-monitor[bot]'
