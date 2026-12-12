@@ -1,14 +1,5 @@
 {
-  "at": "2026-12-12T05:33:01.727Z",
+  "at": "2026-12-12T05:36:16.086Z",
   "tariffChanges": [],
-  "announcementChanges": [
-    {
-      "id": "source-failed-Mavi Marmara-2026-12-12T05:33:01.727Z",
-      "at": "2026-12-12T05:33:01.727Z",
-      "operator": "Mavi Marmara",
-      "type": "UNREACHABLE",
-      "sourceUrl": "https://durum.mavimarmara.net/feed.json",
-      "detail": "Resmî kaynak kontrolü başarısız; inceleme gerekiyor."
-    }
-  ]
+  "announcementChanges": []
 }

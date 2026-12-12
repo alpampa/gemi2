@@ -28746,7 +28746,7 @@
     {
       "operator": "İDO",
       "sourceUrl": "https://api.ido.com.tr/idows/v2/ido/voyages?fromDate=2026-12-12&toDate=2026-12-12&lang=tr&curr=TRY",
-      "checkedAt": "2026-12-12T05:33:01.727Z",
+      "checkedAt": "2026-12-12T05:36:16.086Z",
       "status": "FAILED",
       "recordCount": 0,
       "note": "Error: HTTP 403"
