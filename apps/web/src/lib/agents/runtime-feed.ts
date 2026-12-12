@@ -8,7 +8,9 @@ import type { OperationalEvent } from "./operational-events";
 import type { ChangeEvent, MonitorPrevState, OperatorHealth } from "./monitor-types";
 
 // Sabit depo, yetkili toplayıcı. Asıl kanıt her kayıttaki resmî işletmeci URL'sidir.
-export const RUNTIME_FEED_BASE = "https://raw.githubusercontent.com/alpampa/gemi2/codex/runtime-data/";
+const RUNTIME_REPOSITORY = "https://raw.githubusercontent.com/alpampa/gemi2/";
+export const RUNTIME_FEED_BASE = RUNTIME_REPOSITORY + "codex/runtime-data/";
+const RUNTIME_REFERENCE = "https://api.github.com/repos/alpampa/gemi2/git/ref/heads/codex/runtime-data";
 export interface TariffCheck {
   operator: string; sourceUrl: string; checkedAt: string; lastSuccessfulUpdate?: string;
   status: "VERIFIED" | "FAILED" | "REVIEW_REQUIRED"; recordCount: number;
@@ -51,6 +53,27 @@ export function validateTariffFeed(value: unknown, nowMs: number): TariffFeed | 
 }
 const cache = new Map<string, { at: number; value: unknown }>();
 const pending = new Map<string, Promise<unknown>>();
+let revision: { at: number; sha: string | null } | undefined;
+let pendingRevision: Promise<string | null> | undefined;
+
+/** GitHub Raw dal adresinin CDN süresi eski kontrolü dakikalarca döndürebilir. */
+function getRuntimeRevision(): Promise<string | null> {
+  if (revision && Date.now() - revision.at < 60_000) return Promise.resolve(revision.sha);
+  if (pendingRevision) return pendingRevision;
+  pendingRevision = (async () => {
+    let sha: string | null = null;
+    try {
+      const response = await fetch(RUNTIME_REFERENCE, { next: { revalidate: 60 }, redirect: "error", signal: AbortSignal.timeout(4000) });
+      if (response.ok) {
+        const value: unknown = (await response.json()).object?.sha;
+        if (typeof value === "string" && /^[a-f0-9]{40}$/.test(value)) sha = value;
+      }
+    } catch { /* Dal adresi kullanılır. Satırların özgün tazelik sınırı yine geçerlidir. */ }
+    revision = { at: Date.now(), sha };
+    return sha;
+  })().finally(() => { pendingRevision = undefined; });
+  return pendingRevision;
+}
 export async function readRuntimeFile(name: "tariffs.json" | "monitor.json" | "discovery.json" | "review-decisions.json"): Promise<unknown> {
   if (process.env.NODE_ENV === "test") return null;
   const old = cache.get(name);
@@ -63,7 +86,9 @@ export async function readRuntimeFile(name: "tariffs.json" | "monitor.json" | "d
         const { join } = await import("node:path");
         return JSON.parse(await readFile(join(process.env.GEMI_RUNTIME_DATA_DIR, name), "utf8")) as unknown;
       }
-      const res = await fetch(RUNTIME_FEED_BASE + name + "?v=" + Math.floor(Date.now()/30_000), { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(6000) });
+      const sha = await getRuntimeRevision();
+      const url = sha ? RUNTIME_REPOSITORY + sha + "/" + name : RUNTIME_FEED_BASE + name;
+      const res = await fetch(url, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(6000) });
       if (!res.ok || Number(res.headers.get("content-length") ?? 0) > 12_000_000) return null;
       const text = await res.text();
       if (text.length > 12_000_000) return null;

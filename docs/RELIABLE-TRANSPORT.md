@@ -34,8 +34,10 @@ kanıt olmaktan çıkar. Başarısız deneme başarılı kontrol zamanını yeni
 GitHub planlayıcısı kesin zaman garantisi vermez. Gerçek kontrol damgası ve
 10 dakikalık gecikme uyarısı yönetici panelinde gösterilir; 15 dakikadan eski
 kontrol güncel iptal kanıtı sayılmaz. Tarayıcı 60 saniyede bir yeni yayını
-alır; bu sorgu arka plan taraması olarak raporlanmaz. Raw dosya önbelleği
-örnek başına 30 saniyedir; bütün kayıtlarda özgün kontrol zamanı korunur.
+alır; bu sorgu arka plan taraması olarak raporlanmaz. Veri dalının son commit
+kimliği bir dakika önbelleğe alınır ve dosyalar o commit kimliğiyle okunur.
+Dosya önbelleği örnek başına 30 saniyedir. Dal adresine geri dönüşte de
+bütün kayıtlarda özgün kontrol zamanı ve yayın sınırları korunur.
 
 Vercel'in eski günlük cron'u kaldırıldı. Eski gece üreticileri elle bakım
 işi olarak korundu; üretim sefer listesi bu eski derleme dosyalarını okumaz.
