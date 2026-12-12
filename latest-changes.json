@@ -1,5 +1,994 @@
 {
-  "at": "2026-12-12T05:36:16.086Z",
-  "tariffChanges": [],
+  "at": "2026-12-12T05:41:21.057Z",
+  "tariffChanges": [
+    {
+      "key": "Mavi Marmara|verified-488c26771c7393e1",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "06:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-15286892493ba3e",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "07:25",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-3803b3cbc718aced",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "08:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-8acfc880ef4f9768",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "08:50",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-89dbd60880e71f0a",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "09:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-26425f489bd24e20",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "11:05",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-377dcb9ad1968f04",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "12:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-37caa64293ebbc22",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "13:05",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-41757a131a58f165",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "14:05",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-d1650c9b2c76be03",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "15:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-b9be9012aa846026",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "16:15",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-89105e3c96c7f624",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "17:25",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-d7d39e4f91c9628",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "18:15",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-a1c628d79fd5df0f",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "19:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-67d137519c4ef381",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "20:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-5c274b69d0fca3",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "21:50",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-cb72054f2f45183",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/buyukada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Büyükada",
+        "destination": "Bostancı",
+        "departureTime": "22:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-c00f2481e68945c5",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "06:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-bee45f56632679d8",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "07:10",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-bf6c25578495b043",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "07:45",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-e35edf2393e047cb",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "08:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-4b0486ff99a384e9",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "09:50",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-241fee2b68134d87",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "11:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-da52975d216171e3",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "12:05",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-d496553116def85",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "13:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-f8248aec7ef4c282",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "14:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-1420f0bda68605e7",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "15:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-ea52d0a447aeca82",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "16:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-a946b8a06351c682",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "17:10",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-66f2cfa6c2f47d8c",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "18:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-361d911455ea44a8",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "19:05",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-e5079f17813c23a5",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "20:20",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-2b95b7ec748efc0",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "21:35",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-6531df617e3ed527",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/heybeliada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Heybeliada",
+        "destination": "Bostancı",
+        "departureTime": "23:30",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-214b424468bcca02",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "07:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-e6f0fe654cfac263",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "07:45",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-3be24ac09ea8932c",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "08:45",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-2a0a0f5feaf3966d",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "09:45",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-59459b1127d7dd01",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "11:15",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-aa38f3d7ddfeed87",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "12:45",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-c261b530fe5c9620",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "15:10",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-1ee57406f6760422",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "17:10",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-83b2034a8a946ac8",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "18:15",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-59ec80c471bbb72c",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "19:10",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    },
+    {
+      "key": "Mavi Marmara|verified-b6688c34ab8ec860",
+      "sourceUrl": "https://mavimarmara.net/tarifeler/burgazada-bostanci/",
+      "checkedAt": "2026-12-12T05:41:13.053Z",
+      "before": {
+        "origin": "Burgazada",
+        "destination": "Bostancı",
+        "departureTime": "20:25",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "serviceDate": "2026-12-12",
+        "price": "—"
+      },
+      "after": null
+    }
+  ],
   "announcementChanges": []
 }
